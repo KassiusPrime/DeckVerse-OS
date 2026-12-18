@@ -1,4 +1,4 @@
-import { permanentlyDeleteAcervoEntry } from '../acervoService.js';
+import { permanentlyDeleteAcervoEntry as deleteEntry } from '../acervoService.js';
 export default async function permanentlyDeleteAcervoEntry({ scope, id }) {
-  return permanentlyDeleteAcervoEntry(scope, id);
+  return deleteEntry(scope, id);
 }

@@ -66,6 +66,21 @@ async function runMediaManagerTests() {
     assert.strictEqual(exeRes.error, "INVALID_EXTENSION");
   });
 
+  test("Parser: lista de extensões é estrita em ambos os formatos de nome", () => {
+    for (const stem of ["COL-01-BER_character_guts", "COL-01-BER__character__guts"]) {
+      for (const ext of ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG", "WEBP"]) {
+        const parsed = parseMediaFilename(`${stem}.${ext}`);
+        assert.strictEqual(parsed.valid, true, `${stem}.${ext}`);
+        assert.strictEqual(parsed.extension, `.${ext.toLowerCase()}`);
+      }
+      for (const ext of ["gif", "avif", "svg", "exe", "GIF", "AVIF"]) {
+        const parsed = parseMediaFilename(`${stem}.${ext}`);
+        assert.strictEqual(parsed.valid, false, `${stem}.${ext}`);
+        assert.strictEqual(parsed.error, "INVALID_EXTENSION");
+      }
+    }
+  });
+
   test("Parser: metadata/lore são recusados", () => {
     const metaRes = parseMediaFilename("COL-01-BER__metadata__lore_entry.jpg");
     assert.strictEqual(metaRes.valid, false);

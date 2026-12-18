@@ -180,7 +180,7 @@ export async function inspectAcervoImport({ manifestFile=null, zipFile=null, col
     const zip=await JSZip.loadAsync(zipFile);
     for(const [name,file] of Object.entries(zip.files)){
       if(file.dir || name.includes('__MACOSX') || name.split('/').pop().startsWith('.')) continue;
-      const parsed=parseMediaFilename(name);
+      const parsed=parseMediaFilename(name, { expectedCollectionCode: collection.id });
       const mime=mimeFromName(name);
       if(!mime) continue;
       zipImages.push({name,parsed,file});
