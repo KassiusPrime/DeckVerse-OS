@@ -1,0 +1,139 @@
+name: Codex local batch (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      collection:
+        description: 'ID exato da coleção (vazio = todas)'
+        required: false
+        type: string
+      max_items:
+        description: 'Máximo de itens por execução'
+        required: true
+        default: '10'
+        type: string
+      mode:
+        description: 'Coletar ou coletar e gerar rascunhos'
+        required: true
+        type: choice
+        options: [collect, generate]
+      dry_run:
+        description: 'Sem rede de provedores, sem geração e sem saída'
+        required: true
+        type: boolean
+        default: true
+      manifest_path:
+        description: 'Manifesto revisado dentro do repositório'
+        required: true
+        default: 'artifacts/codex/manifesto-revisado.json'
+        type: string
+      export_snapshot:
+        description: 'Exportar snapshot REST de leitura'
+        type: boolean
+        default: false
+      resume_run_id:
+        description: 'Run ID anterior para restaurar checkpoint (opcional)'
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      COLLECTION: ${{ inputs.collection }}
+      MAX_ITEMS: ${{ inputs.max_items }}
+      MODE: ${{ inputs.mode }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      MANIFEST_PATH: ${{ inputs.manifest_path }}
+      RESUME_RUN_ID: ${{ inputs.resume_run_id }}
+      CODEX_ALLOWED_HOSTS: ${{ secrets.CODEX_ALLOWED_HOSTS }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      EXPORT_SNAPSHOT: ${{ inputs.export_snapshot }}
+      RAWG_API_KEY: ${{ secrets.RAWG_API_KEY }}
+      TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      COMICVINE_API_KEY: ${{ secrets.COMICVINE_API_KEY }}
+      SUPERHERO_API_KEY: ${{ secrets.SUPERHERO_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/codex/requirements-media.txt
+      - name: Restaurar checkpoint anterior
+        if: ${{ inputs.resume_run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: codex-batch
+          path: codex-work
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+      - name: Validar entradas e executar lote
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$MAX_ITEMS" =~ ^[1-9][0-9]*$ ]] || { echo 'max_items inválido'; exit 2; }
+          [[ -z "$RESUME_RUN_ID" || "$RESUME_RUN_ID" =~ ^[0-9]+$ ]] || { echo 'resume_run_id inválido'; exit 2; }
+          [[ -z "$COLLECTION" || "$COLLECTION" =~ ^COL-[A-Z0-9-]+$ ]] || { echo 'collection inválida'; exit 2; }
+          [[ -f "$MANIFEST_PATH" ]] || { echo 'Manifesto revisado ausente'; exit 2; }
+          manifest="$(realpath "$MANIFEST_PATH")"
+          [[ "$manifest" == "$GITHUB_WORKSPACE/"* ]] || { echo 'Manifesto fora do repositório'; exit 2; }
+          args=()
+          if [[ "$DRY_RUN" != true ]]; then
+            [[ -n "$CODEX_ALLOWED_HOSTS" ]] || { echo 'Secret CODEX_ALLOWED_HOSTS ausente'; exit 2; }
+            for host in $CODEX_ALLOWED_HOSTS; do
+              [[ "$host" =~ ^[A-Za-z0-9.-]+$ ]] || { echo 'host inválido'; exit 2; }
+              args+=(--allow-host "$host")
+            done
+            args+=(--online)
+          else
+            args+=(--dry-run)
+          fi
+          if [[ "$EXPORT_SNAPSHOT" == true && "$MODE" == collect ]]; then
+            if [[ "$DRY_RUN" == true ]]; then
+              echo 'Exportação planejada, sem rede em dry-run.'
+            elif [[ -f codex-work/snapshot.json && -n "$RESUME_RUN_ID" ]]; then
+              echo 'Usando snapshot existente; valide-o antes de comparar.'
+            else
+              python scripts/codex/export_snapshot.py --output codex-work/snapshot.json
+            fi
+          fi
+          if [[ "$MODE" == generate ]]; then
+            [[ "$EXPORT_SNAPSHOT" != true ]] || args+=(--export-snapshot codex-work/snapshot.json)
+            [[ -z "$COLLECTION" ]] || args+=(--collection "$COLLECTION")
+            [[ -z "$RESUME_RUN_ID" ]] || args+=(--resume)
+            python scripts/codex/run_batch.py --manifest "$manifest" --checkpoint artifacts/codex/checkpoint-60-diegeticas-v2.json --workdir codex-work --max-items "$MAX_ITEMS" "${args[@]}"
+          elif [[ "$MODE" == collect ]]; then
+            # Filtra o manifesto sem interpolar valores em código Python; seleção determinística.
+            python -c 'import json,os; a=json.load(open(os.environ["MANIFEST_PATH"])); c=os.environ["COLLECTION"]; n=int(os.environ["MAX_ITEMS"]); json.dump([x for x in a if not c or x.get("collection")==c][:n],open(".codex-selected.json","w"),ensure_ascii=False)'
+            if [[ "$DRY_RUN" == true ]]; then
+              python -c 'import json; print("Itens selecionados:",len(json.load(open(".codex-selected.json"))))'
+            else
+              [[ -z "$RESUME_RUN_ID" ]] || args+=(--resume)
+              python scripts/codex/collect_media_and_evidence.py --manifest .codex-selected.json --workdir codex-work "${args[@]}"
+            fi
+          else
+            echo 'Modo inválido'; exit 2
+          fi
+      - name: Guardar checkpoints e mídia em quarentena
+        if: ${{ always() && inputs.dry_run == false }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: codex-batch
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            codex-work/snapshot.json
+            codex-work/batch-state.json
+            codex-work/draft-checkpoint.json
+            codex-work/checkpoint.json
+            codex-work/jobs.json
+            codex-work/images/

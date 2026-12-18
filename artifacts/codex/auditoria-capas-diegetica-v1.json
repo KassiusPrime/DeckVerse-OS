@@ -1,0 +1,174 @@
+{
+  "total": 60,
+  "itens_com_alertas": 56,
+  "falhas": {
+    "collection:COL-01-AOT": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-BCL": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-BER": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-BLC": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-CSM": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-DB": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-DS": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-FATE": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-FMA": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-HXH": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-JJK": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-JOJO": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-MHA": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-NRT": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-OP": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-OPM": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-ROR": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-SDS": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-SL": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-SS": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-TG": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-TOG": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-VS": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-YYH": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-BB": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-CP77": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-DMC": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-DS": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-ER": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-FF": [
+      "metalinguagem proibida: carta, coleção, deckverse"
+    ],
+    "collection:COL-02-GOW": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-LOL": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-MK": [
+      "metalinguagem proibida: carta, coleção"
+    ],
+    "collection:COL-02-SKR": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-TLOU": [
+      "metalinguagem proibida: catálogo, coleção"
+    ],
+    "collection:COL-02-WITCHER": [
+      "metalinguagem proibida: coleção, deckverse"
+    ],
+    "collection:COL-02-ZLD": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-BOYS": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-DUNE": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-GOT": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-HP": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-LOTR": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-MARVEL": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-SW": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-04-AT": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-04-ATLA": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-04-BEN10": [
+      "metalinguagem proibida: catálogo, coleção"
+    ],
+    "collection:COL-04-CASTLEVANIA": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-04-HAZBIN": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-04-INV": [
+      "metalinguagem proibida: catálogo, coleção"
+    ],
+    "collection:COL-04-ARC": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-01-YGO": [
+      "metalinguagem proibida: cartas, catálogo, coleção"
+    ],
+    "collection:COL-02-MH": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-SF": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-02-SONIC": [
+      "metalinguagem proibida: coleção"
+    ],
+    "collection:COL-03-VAMP": [
+      "metalinguagem proibida: coleção, deckverse, importação"
+    ]
+  }
+}

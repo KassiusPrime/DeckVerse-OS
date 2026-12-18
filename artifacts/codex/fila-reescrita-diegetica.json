@@ -1,0 +1,573 @@
+[
+  {
+    "key": "collection:COL-01-AOT",
+    "collection": "COL-01-AOT",
+    "name": "Attack on Titan",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-BCL",
+    "collection": "COL-01-BCL",
+    "name": "Black Clover",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-BER",
+    "collection": "COL-01-BER",
+    "name": "Berserk",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-BLC",
+    "collection": "COL-01-BLC",
+    "name": "Bleach",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-CSM",
+    "collection": "COL-01-CSM",
+    "name": "Chainsaw Man",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-DB",
+    "collection": "COL-01-DB",
+    "name": "Dragon Ball",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-DS",
+    "collection": "COL-01-DS",
+    "name": "Demon Slayer",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-FATE",
+    "collection": "COL-01-FATE",
+    "name": "Fate Series",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-FMA",
+    "collection": "COL-01-FMA",
+    "name": "Fullmetal Alchemist",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-HXH",
+    "collection": "COL-01-HXH",
+    "name": "Hunter x Hunter",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-JJK",
+    "collection": "COL-01-JJK",
+    "name": "Jujutsu Kaisen",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-JOJO",
+    "collection": "COL-01-JOJO",
+    "name": "JoJo's Bizarre Adventure",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-MHA",
+    "collection": "COL-01-MHA",
+    "name": "My Hero Academia",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-NRT",
+    "collection": "COL-01-NRT",
+    "name": "Naruto",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-OP",
+    "collection": "COL-01-OP",
+    "name": "One Piece",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-OPM",
+    "collection": "COL-01-OPM",
+    "name": "One Punch Man",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-ROR",
+    "collection": "COL-01-ROR",
+    "name": "Record of Ragnarok",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-SDS",
+    "collection": "COL-01-SDS",
+    "name": "The Seven Deadly Sins",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-SL",
+    "collection": "COL-01-SL",
+    "name": "Solo Leveling",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-SS",
+    "collection": "COL-01-SS",
+    "name": "Saint Seiya",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-TG",
+    "collection": "COL-01-TG",
+    "name": "Tokyo Ghoul",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-TOG",
+    "collection": "COL-01-TOG",
+    "name": "Tower of God",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-VS",
+    "collection": "COL-01-VS",
+    "name": "Vinland Saga",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-YYH",
+    "collection": "COL-01-YYH",
+    "name": "Yu Yu Hakusho",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-BB",
+    "collection": "COL-02-BB",
+    "name": "Bloodborne",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-CP77",
+    "collection": "COL-02-CP77",
+    "name": "Cyberpunk 2077",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-DMC",
+    "collection": "COL-02-DMC",
+    "name": "Devil May Cry",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-DS",
+    "collection": "COL-02-DS",
+    "name": "Dark Souls",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-ER",
+    "collection": "COL-02-ER",
+    "name": "Elden Ring",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-FF",
+    "collection": "COL-02-FF",
+    "name": "Final Fantasy",
+    "type": "COVER",
+    "reasons": [
+      "carta",
+      "coleção",
+      "deckverse"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-GOW",
+    "collection": "COL-02-GOW",
+    "name": "God of War",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-LOL",
+    "collection": "COL-02-LOL",
+    "name": "League of Legends",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-MK",
+    "collection": "COL-02-MK",
+    "name": "Mortal Kombat",
+    "type": "COVER",
+    "reasons": [
+      "carta",
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-SKR",
+    "collection": "COL-02-SKR",
+    "name": "Skyrim",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-TLOU",
+    "collection": "COL-02-TLOU",
+    "name": "The Last of Us",
+    "type": "COVER",
+    "reasons": [
+      "catálogo",
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-WITCHER",
+    "collection": "COL-02-WITCHER",
+    "name": "The Witcher",
+    "type": "COVER",
+    "reasons": [
+      "coleção",
+      "deckverse"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-ZLD",
+    "collection": "COL-02-ZLD",
+    "name": "The Legend of Zelda",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-BOYS",
+    "collection": "COL-03-BOYS",
+    "name": "The Boys",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-DUNE",
+    "collection": "COL-03-DUNE",
+    "name": "Dune",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-GOT",
+    "collection": "COL-03-GOT",
+    "name": "Game of Thrones",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-HP",
+    "collection": "COL-03-HP",
+    "name": "Harry Potter",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-LOTR",
+    "collection": "COL-03-LOTR",
+    "name": "The Lord of the Rings",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-MARVEL",
+    "collection": "COL-03-MARVEL",
+    "name": "Marvel Comics Universe",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-SW",
+    "collection": "COL-03-SW",
+    "name": "Star Wars",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-04-AT",
+    "collection": "COL-04-AT",
+    "name": "Hora de Aventura",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-04-ATLA",
+    "collection": "COL-04-ATLA",
+    "name": "Avatar: The Last Airbender",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-04-BEN10",
+    "collection": "COL-04-BEN10",
+    "name": "Ben 10",
+    "type": "COVER",
+    "reasons": [
+      "catálogo",
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-04-CASTLEVANIA",
+    "collection": "COL-04-CASTLEVANIA",
+    "name": "Castlevania",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-04-HAZBIN",
+    "collection": "COL-04-HAZBIN",
+    "name": "Hazbin Hotel",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-04-INV",
+    "collection": "COL-04-INV",
+    "name": "Invencível",
+    "type": "COVER",
+    "reasons": [
+      "catálogo",
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-04-ARC",
+    "collection": "COL-04-ARC",
+    "name": "Arcane",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-01-YGO",
+    "collection": "COL-01-YGO",
+    "name": "Yu-Gi-Oh!",
+    "type": "COVER",
+    "reasons": [
+      "cartas",
+      "catálogo",
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-MH",
+    "collection": "COL-02-MH",
+    "name": "Monster Hunter",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-SF",
+    "collection": "COL-02-SF",
+    "name": "Street Fighter",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-02-SONIC",
+    "collection": "COL-02-SONIC",
+    "name": "Sonic the Hedgehog",
+    "type": "COVER",
+    "reasons": [
+      "coleção"
+    ],
+    "status": "aguarda_evidencias"
+  },
+  {
+    "key": "collection:COL-03-VAMP",
+    "collection": "COL-03-VAMP",
+    "name": "Vampirella Universe",
+    "type": "COVER",
+    "reasons": [
+      "coleção",
+      "deckverse",
+      "importação"
+    ],
+    "status": "aguarda_evidencias"
+  }
+]

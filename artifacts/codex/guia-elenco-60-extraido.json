@@ -1,0 +1,427 @@
+{
+  "source": "Auditoria_Completa_60_Obras.pdf",
+  "source_sha256": "d19e0404c01451d1227dd0abb3b6ed04f6523ede84886ac9880b4f5127c681dd",
+  "status": "referencia_extraida_nao_auditada",
+  "collections": [
+    {
+      "collection_id": "COL-01-AOT",
+      "ordinal": 1,
+      "reference_text": "1.  COL-01-AOT  (Attack on Titan)\n\n    • Equipes/Facções: Tropa de Exploração, Guarnição, Polícia Militar,\n      Guerreiros de Marley, Jaegeristas, Família Tybur, Família Reiss.\n    • Personagens/Formas a conferir: Eren (Titã de Ataque, Titã Fundador /\n      Estrondo), Armin (Colossal), Reiner (Blindado), Annie (Fêmea), Bertholdt,\n      Zeke (Bestial), Pieck (Carroça), Porco/Marcel (Mandíbula), Falco (Mandíbula\n      Alado), Lara Tybur (Martelo de Guerra), Ymir Fritz (Fundadora), Levi, Mikasa,\n      Erwin, Hange, Kenny Ackerman, Rod Reiss (Titã), Grisha, Kruger (Coruja),\n      Floch, Yelena, Onyankopon, Theo Magath.\n    • Itens: Equipamento DMT (e DMT Antipessoal), Lança Trovão, Soro de Titã,\n      Chave do Porão.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-BCL",
+      "ordinal": 2,
+      "reference_text": "2.  COL-01-BCL  (Black Clover)\n\n    • Equipes/Facções: Touros Negros, Alvorecer Dourado, Capitães dos\n      Cavaleiros Mágicos, Tríade Negra (Spade), Olho do Sol da Meia-Noite, Elfos\n      (Patry/Licht), Demônios Supremos (Lucifero, Megicula, Beelzebub,\n      Adrammelech, Liebe), Sete Ryuzen (País do Sol).\n    • Personagens/Formas a conferir: Asta (Black Asta, Devil Union, True Devil\n      Union, Zetten), Yuno (Spirit Dive, Star Magic), Noelle (Valkyrie Dress, Saint\n      Stage, Leviathan), Yami, Julius Novachrono / Lucius Zogratis, Mereoleona,\n      Nacht, Zenon, Dante, Vanica, Zagred, Ryuya Ryudo.\n    • Itens: Grimório de Cinco Folhas, Espada Matadora de Demônios (Demon-\n      Slayer), Espada Habitadora de Demônios, Espada Destruidora de Demônios,\n      Espada Cortadora de Demônios (Katana do Yami), Pedras Mágicas.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-BER",
+      "ordinal": 3,
+      "reference_text": "3.  COL-01-BER  (Berserk)\n\n    • Equipes/Facções: Bando do Falcão (Original e Novo Bando do Falcão), Mão\n      de Deus (Femto/Griffith, Void, Slan, Ubik, Conrad), Grupo do Espadachim\n      Negro (Guts, Casca, Puck, Isidro, Farnese, Serpico, Schierke, Ivalera),\n      Apóstolos (Zodd, Grunbeld, Locus, Irvine, Rakshas, Ganishka).\n    • Personagens/Formas a conferir: Guts (Era de Ouro, Espadachim Negro,\n      Armadura Berserker), Skull Knight, Flora, Silat, Daiba, Rickert, Mozgus,\n      Rosine.\n    • Itens: Dragonslayer, Armadura Berserker, Behelit Carmesim (Ovo do Rei),\n      Espada de Ressonância (Sword of Actuation do Skull Knight).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-BLC",
+      "ordinal": 4,
+      "reference_text": "4.  COL-01-BLC  (Bleach)\n\n    • Equipes/Facções: Gotei 13 (todos os Capitães e Tenentes), Divisão Zero /\n      Guarda Real (Ichibei, Oetsu, Senjumaru, Tenjiro, Kirio), Espadas (0 a 9 +\n      Neliel), Wandenreich / Sternritter (Yhwach, Jugram, Uryu, Gerard, Lille Barro,\n      Pernida, Askin, Bambietta, Gremmy, Bazz-B), Visored, Xcution (Fullbringers).\n    • Personagens/Formas a conferir: Ichigo (Shikai, Bankai, Vasto Lorde,\n      Dangai/Mugetsu, True Bankai / Horn of Salvation), Aizen (Hogyoku, Muken),\n      Yamamoto (Bankai), Zaraki (Bankai), Unohana (Yachiru), Shunsui (Bankai),\n      Urahara, Yoruichi, Rei das Almas.\n    • Itens: Hogyoku, Selo Oken, Medallions Quincy, Zanpakutos icônicas\n      (Zangetsu, Ryujin Jakka, Kyoka Suigetsu, Senbonzakura).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-CSM",
+      "ordinal": 5,
+      "reference_text": "5.  COL-01-CSM  (Chainsaw Man)\n\n    • Equipes/Facções: Segurança Pública (Divisão Especial 4), Quatro\n      Cavaleiros do Apocalipse (Makima/Nayuta Controle, Yoru Guerra, Fami\n      Fome, Demônio da Morte), Demônios Primordiais (Escuridão, Queda,\n      Envelhecimento), Híbridos de Armas (Katana Man, Reze/Bomba, Quanxi/\n      Besta, Barem/Lança-Chamas, Whip, Spear, Longsword), Igreja do Chainsaw\n      Man.\n    • Personagens/Formas a conferir: Denji, Pochita (Hero of Hell / True\n      Chainsaw Man), Power (Demônio do Sangue), Aki (Gun Fiend), Asa Mitaka,\n      Yoshida, Kishibe, Kobeni, Himeno, Angel Devil, Beam, Santa Claus, Demônio\n      das Armas (Gun Devil), Demônio do Futuro.\n    • Itens: Contratos e Armas de Yoru (Espada da Medula Espinhal / Manoplas\n      Arma), Motosserra de Pochita.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-DB",
+      "ordinal": 6,
+      "reference_text": "6.  COL-01-DB  (Dragon Ball)\n\n    • Equipes/Facções: Guerreiros Z, Forças Especiais Ginyu, Androides/Red\n      Ribbon, Deuses da Destruição e Anjos (Beerus, Whis, Champa, Vados, Zeno,\n      Daishinkan), Tropa do Orgulho (Jiren, Toppo, Dyspo), Saiyajins do Universo 6\n      (Caulifla, Kale, Cabba, Kefla), Patrulha Galáctica.\n    • Personagens/Formas a conferir: Goku (SSJ, SSJ3, SSJ4, God, Blue,\n      Instinto Superior), Vegeta (Majin, Blue Evolution, Ultra Ego), Gohan (SSJ2,\n      Ultimate, Beast), Piccolo (Orange Piccolo), Freeza (Golden, Black Freeza),\n      Broly (Z e Super), Cell (Perfeito, Cell Max), Majin Boo (Fat, Super, Kid), Goku\n      Black / Zamasu Fundido, Moro, Granola, Gas, Vegito, Gogeta, Trunks do\n      Futuro, Bardock, Cooler, Janemba, Omega Shenron, Gomah (Daima).\n    • Itens: Esferas do Dragão (Terra, Namekusei, Super Esferas), Brincos Potara,\n      Bastão Mágico, Nuvem Voadora, Sementes dos Deuses, Radar do Dragão,\n      Espada Z, Máquina do Tempo.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-DS",
+      "ordinal": 7,
+      "reference_text": "7.  COL-01-DS  (Demon Slayer)\n\n    • Equipes/Facções: Corporação de Caçadores, todos os 9 Hashira (Giyu,\n      Shinobu, Rengoku, Tengen, Muichiro, Mitsuri, Obanai, Sanemi, Gyomei),\n      Doze Kizuki / Luas Superiores (Kokushibo, Doma, Akaza, Hantengu, Gyokko,\n      Gyutaro/Daki, Kaigaku, Nakime) e Inferiores (Rui, Enmu).\n    • Personagens/Formas a conferir: Tanjiro (Marca, Respiração do Sol, Rei\n      Demônio), Nezuko (Despertada), Zenitsu, Inosuke, Kanao, Genya, Yoriichi\n      Tsugikuni, Muzan Kibutsuji (Forma de Combate), Tamayo, Yushiro,\n      Ubuyashiki.\n    • Itens: Lâminas Nichirin (Lâmina Vermelha), Máscara de Urokodaki, Brincos\n      Hanafuda (legado de Yoriichi), Flor do Lírio-Aranha Azul.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-FATE",
+      "ordinal": 8,
+      "reference_text": "8.  COL-01-FATE  (Fate Series)\n\n    • Equipes/Facções: Classes de Servants (Saber, Archer, Lancer, Rider,\n      Caster, Assassin, Berserker, Ruler, Avenger, Alter Ego, Foreigner, Pretender,\n      Beast), Masters de Stay Night/Zero/Apocrypha/Grand Order (Shirou, Rin,\n      Sakura, Kiritsugu, Kirei, Illya, Waver, Fujimaru, Mash).\n    • Personagens/Formas a conferir: Artoria (Saber, Saber Alter, Lancer),\n      Gilgamesh (Archer, Caster), Emiya, Cu Chulainn, Medusa, Medea, Heracles,\n      Iskandar, Karna, Arjuna, Mordred, Jeanne d'Arc (e Jalter), Merlin, Solomon/\n      Goetia, Tiamat, Morgan, Oberon, Enkidu, Musashi, Scathach, First Hassan,\n      Edmond Dantes, Melusine.\n    • Itens: Santo Graal, Excalibur, Avalon, Ea (Espada da Ruptura), Portão da\n      Babilônia, Gae Bolg, Rho Aias, Espada de Joias Zelretch.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-FMA",
+      "ordinal": 9,
+      "reference_text": "9.  COL-01-FMA  (Fullmetal Alchemist)\n\n    • Equipes/Facções: Alquimistas Federais (Edward, Roy Mustang, Alex\n      Armstrong, Kimblee, Shou Tucker), Os Sete Homúnculos (Lust, Gluttony,\n      Envy, Greed/Ling, Sloth, Wrath/Bradley, Pride/Selim) + Pai (Father), Briggs\n      (Olivier Armstrong), Xing (Ling Yao, Lan Fan, May Chang), Ishval (Scar).\n    • Personagens/Formas a conferir: Alphonse Elric, Winry, Riza Hawkeye,\n      Maes Hughes, Izumi Curtis, Van Hohenheim, Truth (A Verdade).\n    • Itens: Pedra Filosofal, Automail de Edward, Luvas de Ignição de Mustang,\n      Relógio de Prata de Alquimista Federal.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-HXH",
+      "ordinal": 10,
+      "reference_text": "10.   COL-01-HXH  (Hunter x Hunter)\n\n    • Equipes/Facções: Zodíacos, Trupe Fantasma (Chrollo, Hisoka, Feitan,\n      Phinks, Machi, Nobunaga, Uvogin, Shalnark, Shizuku, Pakunoda, Franklin,\n      Bonolenov, Kalluto, Kortopi), Família Zoldyck (Killua, Illumi, Silva, Zeno,\n      Alluka/Nanika, Milluki, Kikyo), Formigas Quimera (Meruem, Neferpitou,\n      Shaiapouf, Menthuthuyoupi, Kite), Príncipes de Kakin (Tserriednich,\n      Halkenburg, Benjamin).\n    • Personagens/Formas a conferir: Gon (e Gon Adulto), Killua (Godspeed),\n      Kurapika (Emperor Time), Leorio, Isaac Netero, Ging Freecss, Beyond\n      Netero, Biscuit, Morel, Knov, Knuckle, Shoot, Razor, Pariston, Cheadle.\n    • Itens: Correntes de Kurapika, Skill Hunter (Livro de Chrollo), Cartas de\n      Greed Island (Sopro do Arcanjo), Rosa em Miniatura (Poor Man's Rose).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-JJK",
+      "ordinal": 11,
+      "reference_text": "11.   COL-01-JJK  (Jujutsu Kaisen + Jujutsu Kaisen Modulo)\n\n    • Equipes/Facções: Escola Jujutsu de Tóquio e Quioto, Três Grandes Clãs\n      (Gojo, Zenin, Kamo), Maldições de Grau Especial (Mahito, Jogo, Hanami,\n      Dagon), Grupo de Kenjaku, Jogadores do Jogo do Abate (Kashimo, Hakari,\n      Higuruma, Ryu, Uro, Yorozu, Takaba, Angel/Hana), Família/Elenco de Jujutsu\n      Kaisen Modulo (verificar via APIs os personagens oficiais do spin-off/\n      sequência com      continuity_scope: \"Jujutsu Kaisen Modulo\" , como\n      Tsurugi Okkotsu, Yuka Okkotsu, Maru, Cross, Dabura e demais confirmados).\n    • Personagens/Formas a conferir: Yuji Itadori, Megumi (e Mahoraga),\n      Nobara, Satoru Gojo, Ryomen Sukuna (Heian / Meguna), Yuta Okkotsu (e\n      Rika), Maki Zenin (Despertada), Toji Fushiguro, Suguru Geto, Kenjaku,\n      Choso, Nanami, Todo, Mei Mei, Yuki Tsukumo, Uraume, Tengen.\n    • Itens: Dedos de Sukuna, Prisão Confinadora (Prison Realm), Lança Invertida\n      do Céu, Nuvem Brincalhona (Playful Cloud), Katana da Alma Dividida,\n      Kamutoke, Espada do Executor.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-JOJO",
+      "ordinal": 12,
+      "reference_text": "12.   COL-01-JOJO  (JoJo's Bizarre Adventure)\n\n    • Equipes/Facções: Linhagem Joestar (Jonathan, Joseph, Jotaro, Josuke 4,\n      Giorno, Jolyne, Johnny, Josuke 8, Jodio), Homens do Pilar (Kars, Wamuu,\n      Esidisi), Cruzados das Estrelas, Passione / La Squadra, Vilões Principais (Dio,\n      Kira, Diavolo, Pucci, Funny Valentine, Tooru / Wonder of U).\n    • Personagens/Formas a conferir: Polnareff, Kakyoin, Avdol, Iggy, Rohan,\n      Okuyasu, Koichi, Bucciarati, Mista, Narancia, Weather Report, Gyro Zeppeli,\n      Diego Brando, Enrico Pucci (Made in Heaven), Giorno (GER).\n    • Itens: Máscara de Pedra, Pedra Vermelha de Aja, Flecha Stand (e Flecha\n      Réquiem), Cadáver Santo, Esferas de Aço (Steel Balls), Diário do Céu de\n      DIO.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-MHA",
+      "ordinal": 13,
+      "reference_text": "13.   COL-01-MHA  (My Hero Academia)\n\n    • Equipes/Facções: Turma 1-A, Big Three (Mirio, Nejire, Tamaki), Top 10\n      Heróis Profissionais (All Might, Endeavor, Hawks, Best Jeanist, Mirko,\n      Edgeshot, Star and Stripe), Liga dos Vilões / Frente de Libertação\n      Paranormal (Shigaraki, All For One, Dabi, Toga, Twice, Mr. Compress,\n      Spinner, Re-Destro, Gigantomachia), Shie Hassaikai (Overhaul), Lady\n      Nagant, Stain.\n    • Personagens/Formas a conferir: Deku (Vigilante / Gearshift), Bakugo\n      (Despertado), Todoroki, Ochaco, Aizawa, All Might (Armored All Might).\n    • Itens: Armadura Armored All Might, Balas Destruidoras de Individualidade,\n      Fio de Captura de Aizawa.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-NRT",
+      "ordinal": 14,
+      "reference_text": "14.   COL-01-NRT  (Naruto)\n\n    • Equipes/Facções: Time 7, Sannin Lendários, Todos os Hokages e Kages\n      das Cinco Grandes Nações, Akatsuki completa (Pain/Nagato, Konan, Itachi,\n      Kisame, Deidara, Sasori, Hidan, Kakuzu, Obito/Tobi, Zetsu), Sete\n      Espadachins da Névoa, Clã Otsutsuki (Kaguya, Hagoromo, Hamura, Indra,\n      Asura, Momoshiki, Isshiki), Jinchurikis e Bijuus.\n    • Personagens/Formas a conferir: Naruto (Modo Sábio, KCM, Seis\n      Caminhos, Modo Baryon), Sasuke (Rinnegan), Madara (Jinchuriki do Dez\n      Caudas), Hashirama, Minato, Kakashi (DMS), Might Guy (Oitavo Portão),\n      Rock Lee, Gaara, Killer Bee, Jiraiya, Tsunade, Orochimaru, Kabuto (Modo\n      Sábio), Shikamaru, Hinata, Neji, Shisui, Boruto/Kawaki (se na continuidade).\n    • Itens: Samehada, Espada de Totsuka, Escudo de Yata, Kunai do Deus\n      Voador do Trovão, Armas Tesouro do Sábio dos Seis Caminhos,\n      Kubikiribocho, Pergaminho Proibido.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-OP",
+      "ordinal": 15,
+      "reference_text": "15.   COL-01-OP  (One Piece)\n\n    • Equipes/Facções: Chapéus de Palha completos, Quatro Imperadores\n      antigos e atuais (Barba Branca, Kaido, Big Mom, Shanks, Barba Negra,\n      Luffy, Buggy), Almirantes da Marinha (Akainu, Aokiji, Kizaru, Fujitora,\n      Ryokugyu, Sengoku, Garp), Shichibukai / Cross Guild (Mihawk, Crocodile,\n      Doflamingo, Boa Hancock, Kuma, Law, Moria, Jinbe), Exército Revolucionário\n      (Dragon, Sabo, Ivankov), Pior Geração, Cinco Anciões (Gorosei), Cavaleiros\n      Sagrados, Serafins, Piratas do Roger (Roger, Rayleigh, Gaban).\n    • Personagens/Formas a conferir: Luffy (Gear 4, Gear 5), Imu, Joy Boy,\n      Rocks D. Xebec, Yamato, Katakuri, King, Marco, Ace, Oden, Vegapunk, Loki\n      (Elbaf), Bonney.\n    • Itens: Espadas Grau Supremo (Yoru, Murakumogiri, Ace, Shodai Kitetsu),\n      Enma, Wado Ichimonji, Armas Ancestrais (Pluton, Poseidon, Urano), Road\n      Poneglyphs, Akuma no Mi icônicas (Gomu Gomu / Hito Hito Modelo Nika,\n      Gura Gura, Ope Ope).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-OPM",
+      "ordinal": 16,
+      "reference_text": "16.   COL-01-OPM  (One Punch Man)\n\n    • Equipes/Facções: Heróis Classe S completos (Blast, Tatsumaki, Bang,\n      Atomic Samurai, Child Emperor, Metal Knight, King, Zombieman, Drive\n      Knight, Pig God, Superalloy Darkshine, Watchdog Man, Flashy Flash, Genos,\n      Metal Bat, Tanktop Master, Puri-Puri Prisoner), Associação de Monstros\n      (Orochi, Psykos, Black Sperm / Platinum Sperm, Homeless Emperor, Evil\n      Natural Water, Overgrown Rover, Fuhrer Ugly, Gums, Phoenix Man), Garou\n      (Humano, Monstro, Cósmico), Boros, God, Fubuki, Sonic, Mumen Rider, Amai\n      Mask, Empty Void.\n    • Itens: Cubos Misteriosos (God), Espada do Sol (Sun Blade), Núcleo\n      Cibernético de Genos.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-ROR",
+      "ordinal": 17,
+      "reference_text": "17.   COL-01-ROR  (Record of Ragnarok)\n\n    • Equipes/Facções: Todos os lutadores da Humanidade (Lu Bu, Adão, Sasaki\n      Kojiro, Jack o Estripador, Raiden Tameemon, Buda, Qin Shi Huang, Nikola\n      Tesla, Rei Leônidas, Okita Souji, Simo Hayha, Rasputin, Nostradamus,\n      Kintoki), Deuses (Thor, Zeus, Poseidon, Hércules, Shiva, Zerofuku/Hajun,\n      Hades, Belzebu, Apolo, Susanoo, Loki, Anúbis, Odin), Valquírias (Brunhilde,\n      Göll e irmãs do Volundr).\n    • Itens: Mjolnir (Desperto), Tridente de Poseidon, Bidente de Hades, Luvas de\n      Jack o Estripador, Armadura Super Autômato Beta (Tesla), Volundr.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-SDS",
+      "ordinal": 18,
+      "reference_text": "18.   COL-01-SDS  (The Seven Deadly Sins)\n\n    • Equipes/Facções: Sete Pecados Capitais (Meliodas, Ban, King, Diane,\n      Gowther, Merlin, Escanor), Dez Mandamentos (Zeldris, Estarossa/Mael,\n      Derieri, Monspeet, Gloxinia, Drole, Galand, Melascula, Grayroad, Fraudrin),\n      Quatro Arcanjos (Ludociel, Sariel, Tarmiel, Mael), Rei Demônio, Divindade\n      Suprema, Caos, Arthur Pendragon, Elizabeth, Chandler, Cusack.\n    • Itens: Tesouros Sagrados (Lostvayne, Courechouse, Chastiefol, Gideon,\n      Herritt, Aldan, Rhitta), Espada Excalibur.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-SL",
+      "ordinal": 19,
+      "reference_text": "19.   COL-01-SL  (Solo Leveling)\n\n    • Equipes/Facções: Exército das Sombras (Igris, Beru, Bellion, Tank, Iron,\n      Kaisel, Greed, Tusk, Kamish), Caçadores Nível Nacional (Thomas Andre, Liu\n      Zhigang, Christopher Reed, Siddharth Bachchan), Monarcas completos\n      (Ashborn, Antares, Baran, Rakan, Sillad, Querehsha, Legia, Tarnak,\n      Yogumunt), Governantes, Caçadores Classe S da Coreia (Cha Hae-In, Choi\n      Jong-In, Baek Yoonho, Go Gunhee, Woo Jinchul), Sung Il-Hwan, Sung Suho\n      (Ragnarok).\n    • Itens: Ira de Kamish (Kamish's Wrath), Adagas de Kasaka / Knight Killer /\n      Baruka, Orbe da Avareza, Cálice da Reencarnação, Chave do Templo\n      Cartenon.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-SS",
+      "ordinal": 20,
+      "reference_text": "20.   COL-01-SS  (Saint Seiya)\n\n    • Equipes/Facções: Cavaleiros de Bronze (Seiya, Shiryu, Hyoga, Shun, Ikki),\n      todos os 12 Cavaleiros de Ouro (Mu, Aldebaran, Saga/Kanon, Máscara da\n      Morte, Aiolia, Shaka, Dohko, Milo, Aiolos, Shura, Camus, Afrodite), Generais\n      Marinas de Poseidon, Juízes do Inferno (Radamanthys, Minos, Aiacos),\n      Deuses Gêmeos (Thanatos, Hypnos), Divindades (Atena, Poseidon, Hades,\n      Ares, Apolo), Guerreiros Deuses de Asgard (se incluído).\n    • Itens: Armaduras Divinas (Kamui), Armadura de Sagitário, Báculo Nike de\n      Atena, Escudo de Atena, Tridente de Poseidon, Espada de Hades, Rosário de\n      108 Contas de Shaka.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-TG",
+      "ordinal": 21,
+      "reference_text": "21.   COL-01-TG  (Tokyo Ghoul)\n\n    • Equipes/Facções: Anteiku / :re (Kaneki, Touka, Yoshimura, Yomo, Nishiki,\n      Hinami), CCG e Esquadrão Quinx (Arima, Juzo Suzuya, Amon, Akira Mado,\n      Haise Sasaki, Urie, Mutsuki, Shirazu, Saiko, Shinohara, Kuroiwa), Árvore\n      Aogiri (Eto/Coruja, Tatara, Noro, Ayato, Naki, Takizawa), Palhaços (Furuta,\n      Uta, Roma, Donato, Nico), Família Tsukiyama, Rize.\n    • Itens: Quinques lendárias (IXA, Narukami, Coruja/Owl, Jason's 13th,\n      Doujima, Ginkui, Armadura Arata).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-TOG",
+      "ordinal": 22,
+      "reference_text": "22.   COL-01-TOG  (Tower of God)\n\n    • Equipes/Facções: Grupo do Bam (Bam, Khun Aguero, Rak, Endorsi, Anak,\n      Shibisu, Hatz, Hwaryun, Wangnan, Ehwa), Líderes das Dez Grandes Famílias\n      (Traumerei, Gustang, Eduan, Hon, Yurin, Blossom, etc.), Princesas de Zahard\n      (Yuri, Maschenny, Garam, Adori, Enne), FUG (Luslec, Jinsung Ha, Karaka,\n      White/Hoaqin, Yama, Evankhell), Urek Mazino (Wolhaiksong), Rei Zahard,\n      Rachel, Enryu, Phantaminum.\n    • Itens: Série dos 13 Meses (Black March, Green April, Kranos), Espinho\n      (Thorn de Enryu), Lighthouse, Bong Bong.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-VS",
+      "ordinal": 23,
+      "reference_text": "23.   COL-01-VS  (Vinland Saga)\n\n    • Equipes/Facções: Grupo de Thorfinn (Thorfinn, Einar, Hild, Gudrid, Bug-\n      Eyes, Karli), Jomsvikings (Thors, Thorkell, Floki, Sigurd), Bando de Askeladd\n      (Askeladd, Bjorn), Corte de Canuto (Rei Canuto, Sweyn, Wulf), Fazenda de\n      Ketil (Snake, Arnheid, Olmar, Gardar), Garm.\n    • Itens: Adagas de Thorfinn, Machados Gêmeos de Thorkell, Besta de Hild.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-YGO",
+      "ordinal": 24,
+      "reference_text": "24.   COL-01-YGO  (Yu-Gi-Oh!)\n\n    • Equipes/Facções: Duelistas de Duel Monsters (Yugi/Atem, Kaiba, Joey, Mai,\n      Bakura, Marik, Pegasus, Ishizu, Odion, Dartz) + protagonistas/rivais de GX,\n      5D's, ZEXAL, ARC-V e VRAINS (Jaden, Yusei, Jack Atlas, Yuma, Kite, Yusaku),\n      Deuses Egípcios (Slifer, Obelisco, Dragão Alado de Rá, Horakhty), Monstros\n      Assinatura (Mago Negro, Dragão Branco de Olhos Azuis, Exodia, Dragão\n      Negro de Olhos Vermelhos).\n    • Itens: As 7 Relíquias do Milênio (Enigma, Olho, Anel, Vara, Balança, Chave,\n      Colar), Disco de Duelo.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-01-YYH",
+      "ordinal": 25,
+      "reference_text": "25.   COL-01-YYH  (Yu Yu Hakusho)\n\n    • Equipes/Facções: Time Urameshi (Yusuke, Kuwabara, Hiei, Kurama/Yoko\n      Kurama, Genkai), Time Toguro (Toguro Jovem, Toguro Velho, Bui, Karasu),\n      Três Reis do Makai (Raizen, Mukuro, Yomi), Sensui (e seus Sete), Koenma,\n      Botan, Keiko, Yukina, Chu, Jin, Shishiwakamaru, Suzaku, Shigure.\n    • Itens: Espelho das Trevas, Espada Dimensional de Kuwabara, Orbe de\n      Energia Espiritual de Genkai, Lágrimas de Hirui.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-BB",
+      "ordinal": 26,
+      "reference_text": "26.   COL-02-BB  (Bloodborne)\n\n    • Equipes/Facções: Caçadores (Bom Caçador, Gehrman, Lady Maria,\n      Gascoigne, Eileen, Djura, Henryk, Valtr, Alfred), Igreja da Cura e\n      Byrgenwerth (Ludwig, Laurence, Willem, Micolash, Amelia, Logarius),\n      Grandes Seres (Presença da Lua, Órfão de Kos, Ebrietas, Amygdala, Rom,\n      Mergo's Wet Nurse), Boneca.\n    • Itens: Burial Blade, Holy Moonlight Sword, Rakuyo, Saw Cleaver, Chikage,\n      Terceiro Cordão Umbilical, Sino do Chamado.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-CP77",
+      "ordinal": 27,
+      "reference_text": "27.   COL-02-CP77  (Cyberpunk 2077 + Edgerunners)\n\n    • Equipes/Facções: Protagonistas/Aliados (V, Johnny Silverhand, Panam,\n      Judy, Jackie Welles, River, Kerry, Rogue, Misty, Viktor, Takemura), Phantom\n      Liberty (Songbird/So Mi, Solomon Reed, Alex, Kurt Hansen, Rosalind Myers),\n      Arasaka/Vilões (Adam Smasher, Saburo, Yorinobu, Hanako, Oda, Alt\n      Cunningham), Edgerunners (David Martinez, Lucy, Rebecca, Maine, Kiwi,\n      Faraday).\n    • Itens: Biochip Relic, Implantes Sandevistan (Apogee/Militech), Mantis\n      Blades, Malorian Arms 3516, Canto Mk.6 / Blackwall Cyberdeck.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-DMC",
+      "ordinal": 28,
+      "reference_text": "28.   COL-02-DMC  (Devil May Cry)\n\n    • Equipes/Facções: Linhagem de Sparda (Sparda, Dante, Vergil, Nero, V/\n      Urizen), Aliados (Trish, Lady, Nico, Lucia), Antagonistas (Mundus, Arkham/\n      Jester, Sanctus, Credo, Agnus, Nelo Angelo, Cavaliere Angelo).\n    • Itens: Rebellion, Yamato, Devil Sword Sparda, Devil Sword Dante, Ebony &\n      Ivory, Red Queen, Devil Breakers, Amuleto Perfeito.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-DS",
+      "ordinal": 29,
+      "reference_text": "29.   COL-02-DS  (Dark Souls)\n\n    • Equipes/Facções: Lordes Originais (Gwyn, Bruxa de Izalith, Nito, Seath,\n      Furtive Pygmy), Quatro Cavaleiros de Gwyn (Artorias, Ornstein, Ciaran,\n      Gough), Lordes das Cinzas e Chefes Icônicos (Soul of Cinder, Nameless\n      King, Slave Knight Gael, Darkeater Midir, Sister Friede, Pontiff Sulyvahn,\n      Aldrich, Abyss Watchers, Yhorm, Lothric & Lorian, Vendrick, Fume Knight, Sir\n      Alonne, Manus), NPCs (Solaire, Siegmeyer/Siegward, Patches, Andre, Fire\n      Keeper).\n    • Itens: Fogueira / Espada Espiralada (Coiled Sword), Lordvessel, Alma\n      Sombria (Dark Soul), Espada Grande da Lua (Moonlight Greatsword), Anel\n      de Havel, Estus Flask.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-ER",
+      "ordinal": 30,
+      "reference_text": "30.   COL-02-ER  (Elden Ring + Shadow of the Erdtree)\n\n    • Equipes/Facções: Semideuses e Empíreos (Marika/Radagon, Malenia,\n      Radahn, Morgott, Mohg, Rykard, Ranni, Godrick, Miquella, Messmer o\n      Empalador, Godwyn), Chefes/Aliados (Godfrey/Hoarah Loux, Maliketh,\n      Placidusax, Elden Beast, Rennala, Blaidd, Alexander, Melina, Millicent,\n      Gideon Ofnir, Promised Consort Radahn, Midra, Bayle, Rellana,\n      Romina, St. Trina, Ansbach, Leda).\n    • Itens: Anel Prístino / Grandes Runas, Runa da Morte Destinada, Lâmina\n      Negra de Maliketh, Espada da Lua Negra, Mão de Malenia, Rios de Sangue,\n      Sinos de Invocação (Mimic Tear).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-FF",
+      "ordinal": 31,
+      "reference_text": "31.   COL-02-FF  (Final Fantasy)\n\n    • Equipes/Facções: Núcleos por jogo com               continuity_scope  claro: FFVII\n      (Cloud, Tifa, Aerith, Barret, Zack, Vincent, Yuffie, Sephiroth, Jenova), FFVI\n      (Terra, Kefka, Celes, Locke), FFVIII (Squall, Rinoa, Ultimecia), FFIX (Zidane,\n      Vivi, Kuja), FFX (Tidus, Yuna, Auron, Sin/Jecht), FFXIV (Warrior of Light, Emet-\n      Selch, Y'shtola, Zenos, Venat), FFXV (Noctis, Ardyn), FFXVI (Clive, Jill,\n      Joshua, Cid, Ultima), FFXII/Tactics (Balthier, Ramza), Invocações (Bahamut,\n      Ifrit, Shiva, Odin, Gilgamesh).\n    • Itens: Buster Sword, Masamune, Materia Negra, Gunblade, Cristais\n      Primordiais, Anel dos Lucii.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-GOW",
+      "ordinal": 32,
+      "reference_text": "32.   COL-02-GOW  (God of War)\n\n    • Equipes/Facções: Era Grega (Kratos, Zeus, Ares, Atena, Poseidon, Hades,\n      Cronos, Gaia, Irmãs do Destino, Hércules, Deimos), Era Nórdica (Atreus/Loki,\n      Freya, Mimir, Brok, Sindri, Odin, Thor, Baldur, Heimdall, Tyr, Angrboda,\n      Fenrir, Jormungandr, Surtr, Sigrun, Gna).\n    • Itens: Lâminas do Caos, Machado Leviatã, Lança Draupnir, Lâmina do\n      Olimpo, Caixa de Pandora, Mjolnir, Gjallarhorn, Cabeça de Hélios, Escudo\n      Guardião.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-LOL",
+      "ordinal": 33,
+      "reference_text": "33.   COL-02-LOL  (League of Legends)\n\n    • Equipes/Facções: Regiões principais com representantes de topo:\n      Demacia (Garen, Lux, Sylas, Jarvan, Kayle, Morgana), Noxus (Darius, Swain,\n      LeBlanc, Mordekaiser, Katarina), Ionia (Yasuo, Yone, Zed, Shen, Akali, Ahri,\n      Lee Sin, Irelia), Freljord (Ashe, Sejuani, Lissandra, Volibear, Ornn, Braum),\n      Shurima (Azir, Nasus, Renekton, Xerath), Targon (Aurelion Sol, Pantheon,\n      Leona, Diana, Zoe), Ilhas das Sombras (Viego, Thresh, Hecarim, Yorick),\n      Vazio (Bel'Veth, Vel'Koz, Kai'Sa, Kassadin), Águas de Sentina (Gangplank,\n      Miss Fortune, Pyke), Piltover/Zaun, Darkin (Aatrox, Kayn/Rhaast, Varus),\n      Demônios (Fiddlesticks, Evelynn, Tahm Kench), Kindred, Bard.\n    • Itens: Espada do Rei Destruído, Lâmina do Infinito, Coroa de Targon,\n      Lanterna de Thresh, Martelo de Ornn, Pedras Rúnicas Mundiais.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-MH",
+      "ordinal": 34,
+      "reference_text": "34.   COL-02-MH  (Monster Hunter)\n\n    • Equipes/Facções: Caçadores da Guilda, Palico/Palamute, Almirante,\n      Handler, Dragões Anciões e Monstros Emblemáticos (Rathalos, Rathian,\n      Fatalis, Alatreon, Safi'jiiva, Nergigante, Zinogre, Gore Magala, Shagaru\n      Magala, Brachydios, Lagiacrus, Tigrex, Nargacuga, Rajang, Deviljho,\n      Valstrax, Velkhana, Malzeno, Magnamalo, Arkveld).\n    • Itens: Espada Grande, Espada Longa, Charge Blade, Inseto Glaive,\n      Dragonator, Mantos da Guilda.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-MK",
+      "ordinal": 35,
+      "reference_text": "35.   COL-02-MK  (Mortal Kombat)\n\n    • Equipes/Facções: Plano Terreno (Liu Kang / Deus do Fogo, Raiden, Johnny\n      Cage, Sonya, Jax, Kung Lao, Kenshi, Nightwolf, Stryker, Cassie, Takeda),\n      Ninjas/Clãs (Scorpion, Sub-Zero/Kuai Liang/Bi-Han, Noob Saibot, Smoke,\n      Reptile, Ermac, Rain, Tremor, Cyrax, Sektor), Outworld/Edenia (Shao Kahn,\n      Kitana, Mileena, Jade, Sindel, Kotal Kahn, Shang Tsung, Goro, Baraka, Erron\n      Black, Skarlet), Netherrealm/Titãs (Quan Chi, Shinnok, Kronika, Geras,\n      Havik, Onaga).\n    • Itens: Amuleto de Shinnok, Ampulheta de Kronika, Kamidogu, Martelo da\n      Fúria de Shao Kahn, Espada Sento de Kenshi.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-RE",
+      "ordinal": 36,
+      "reference_text": "36.   COL-02-RE  (Resident Evil)\n\n    • Equipes/Facções: S.T.A.R.S. e Protagonistas (Leon, Claire, Chris, Jill,\n      Rebecca, Barry, Ada Wong, Ethan Winters, Rose Winters, Sherry Birkin,\n      HUNK), Umbrella/Vilões (Albert Wesker, William Birkin, Osmund Saddler,\n      Jack Krauser, Ramon Salazar, Alexia Ashford, Eveline, Mother Miranda, Lady\n      Dimitrescu, Heisenberg), B.O.W.s (Nemesis, Mr. X / Tyrant, Licker, Hunter,\n      Regenerador).\n    • Itens: Vírus T, Vírus G, Las Plagas, Mutamiceto (Megamiceto), Lança-\n      Foguetes Anti-Tyrant, Erva Verde/Vermelha.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-SF",
+      "ordinal": 37,
+      "reference_text": "37.   COL-02-SF  (Street Fighter)\n\n    • Equipes/Facções: Clássicos (Ryu, Ken, Chun-Li, Guile, Cammy, Blanka,\n      Zangief, Dhalsim, E. Honda, Akuma, Gouken, Sakura, Dan), Shadaloo (M.\n      Bison, Vega, Balrog, Sagat, F.A.N.G.), Illuminati (Gill, Urien, Kolin), Nova\n      Geração (Luke, Jamie, Kimberly, Juri, Rashid, Marisa, Manon, JP, Ed, A.K.I.,\n      Rashid, Cody, Poison, Ibuki, Alex, Rose).\n    • Itens: Satsui no Hado (como conceito/forma Evil Ryu/Oni), Psycho Drive.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-SKR",
+      "ordinal": 38,
+      "reference_text": "38.   COL-02-SKR  (Skyrim)\n\n    • Equipes/Facções: Último Dragonborn, Dragões (Alduin, Paarthurnax,\n      Odahviing, Durnehviir), Greybeards (Arngeir), Blades (Delphine, Esbern),\n      Companheiros (Kodlak, Aela, Farkas, Vilkas), Irmandade Sombria (Astrid,\n      Cicero), Guilda dos Ladrões (Mercer Frey, Karliah, Brynjolf), Colégio de\n      Winterhold, Dawnguard/Volkihar (Serana, Harkon, Isran), Guerra Civil (Ulfric,\n      General Tullius), Príncipes Daédricos (Sheogorath, Hermaeus Mora,\n      Mehrunes Dagon, Molag Bal, Azura, Nocturnal, Meridia), Miraak, Sacerdotes-\n      Dragão.\n    • Itens: Elder Scrolls (Pergaminhos Antigos), Wabbajack, Dawnbreaker,\n      Mehrunes' Razor, Mace of Molag Bal, Skeleton Key, Auriel's Bow, Máscaras\n      dos Sacerdotes-Dragão, Wuuthrad.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-SONIC",
+      "ordinal": 39,
+      "reference_text": "39.   COL-02-SONIC  (Sonic the Hedgehog)\n\n    • Equipes/Facções: Time Sonic (Sonic, Tails, Knuckles), Time Dark (Shadow,\n      Rouge, E-123 Omega), Time Rose (Amy, Cream, Big), Chaotix (Vector, Espio,\n      Charmy), Aliados/Rivais (Silver, Blaze, Jet, Tangle, Whisper), Império\n      Eggman (Dr. Eggman, Metal Sonic, Sage, Orbot/Cubot), Chefes/Entidades\n      (Chaos, Biolizard, Mephiles, Solaris, Dark Gaia, Infinite, The End).\n    • Itens: As 7 Esmeraldas do Caos, Esmeralda Mestre, Rubi Fantasma\n      (Phantom Ruby), Anéis de Warp, Caliburn.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-TLOU",
+      "ordinal": 40,
+      "reference_text": "40.   COL-02-TLOU  (The Last of Us)\n\n    • Equipes/Facções: Núcleo Principal (Joel, Ellie, Tommy, Maria, Dina, Jesse,\n      Tess, Bill, Henry, Sam, Riley, Marlene), WLF / Salt Lake (Abby, Owen, Mel,\n      Manny, Nora, Isaac), Serafitas (Lev, Yara), Antagonistas (David), Infectados\n      (Corredor, Estalador, Baiacu, Trôpego, Rei dos Ratos).\n    • Itens: Canivete da Ellie, Violão de Joel, Máscara de Gás, Arco de\n      Sobrevivência.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-WITCHER",
+      "ordinal": 41,
+      "reference_text": "41.   COL-02-WITCHER  (The Witcher)\n\n    • Equipes/Facções: Bruxos (Geralt, Ciri, Vesemir, Lambert, Eskel, Letho),\n      Feiticeiras/Loja (Yennefer, Triss, Philippa, Keira, Fringilla), Aliados (Dandelion/\n      Jaskier, Zoltan, Regis, Shani, Vernon Roche, Iorveth, Dijkstra), Caçada\n      Selvagem (Eredin, Caranthir, Imlerith), Vilões/Entidades (Gaunter O'Dimm,\n      Olgierd von Everec, Dettlaff, Emhyr var Emreis, Radovid, As Moiras/Crones),\n      Monstros (Leshen, Grifo, Fiend, Bruxa).\n    • Itens: Medalhão da Escola do Lobo, Espada de Prata Aerondight, Espada\n      Zireael, Espelho de Gaunter O'Dimm, Rosa de Olgierd.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-02-ZLD",
+      "ordinal": 42,
+      "reference_text": "42.   COL-02-ZLD  (The Legend of Zelda)\n\n    • Equipes/Facções: Trindade Central (Link, Zelda, Ganondorf / Ganon /\n      Demise), Campeões e Sábios (Mipha, Daruk, Revali, Urbosa, Sidon, Tulin,\n      Riju, Yunobo, Rauru, Sonia, Mineru, Impa), Aliados/Companheiros (Midna, Fi,\n      Navi, Tingle, Skull Kid), Chefes/Vilões (Majora, Zant, Ghirahim, Vaati,\n      Girahim, Dark Link, Master Kohga, Phantom Ganon).\n    • Itens: Triforce, Master Sword, Escudo Hylian, Ocarina of Time, Máscara de\n      Majora, Máscara da Divindade Feroz (Fierce Deity), Pedras Secretas (Tears of\n      the Kingdom), Sheikah Slate.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-BOYS",
+      "ordinal": 43,
+      "reference_text": "43.   COL-03-BOYS  (The Boys)\n\n    • Equipes/Facções: The Boys (Billy Butcher, Hughie, Mother's Milk, Frenchie,\n      Kimiko), Os Sete (Homelander, Starlight, Queen Maeve, A-Train, The Deep,\n      Black Noir I e II, Translucent, Stormfront, Sister Sage, Firecracker), Vought/\n      Outros Supers (Stan Edgar, Ashley, Soldier Boy, Victoria Neuman, Ryan\n      Butcher, Crimson Countess, Cindy, Gen V: Marie Moreau, Golden Boy, Cate\n      Dunlap, Sam Riordan).\n    • Itens: Composto V, Temp V (V24), Vírus Anti-Super, Escudo do Soldier Boy.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-DC",
+      "ordinal": 44,
+      "reference_text": "44.   COL-03-DC  (DC Universe)\n\n    • Equipes/Facções e Lacunas Confirmadas:\n    • Todas as Tropas de Lanternas: Verdes (Hal, John, Guy, Kyle, Jessica Cruz,\n      Simon Baz, Kilowog, Alan Scott, Mogo), Sinestro Corps (Sinestro, Arkillo),\n      Vermelhos (Atrocitus, Dex-Starr, Bleez), Azuis (Saint Walker), Índigo\n      (Indigo-1), Safira Estrela/Violeta (Carol Ferris), Laranja (Larfleeze), Negros\n      (Nekron, Black Hand), Brancos (White Lantern Kyle Rayner, Entidade da\n      Vida).\n    • Besouros: Jaime Reyes, Ted Kord, Dan Garrett, Black Beetle.\n    • Flash Family: Barry, Wally, Jay Garrick, Bart/Impulse, Jesse Quick, Reverse-\n      Flash, Zoom, Savitar, Godspeed.\n    • Super Família e Bizarros: Superman, Supergirl, Conner, Jon Kent, Power\n      Girl, Steel, Krypto, Bizarro, Bizarro Girl, Batzarro.\n    • Bat Família: Batman, Nightwing, Red Hood, Tim Drake, Damian, Batgirl/\n      Oracle, Cassandra Cain, Stephanie Brown, Batwoman, Alfred, Azrael,\n      Huntress, Catwoman.\n    • Wonder Família e Amazonas: Wonder Woman, Donna Troy, Cassie\n      Sandsmark, Yara Flor, Hippolyta, Nubia, Antiope, Artemis.\n    • Miss Marte, Canários Negros (Dinah Lance e Dinah Drake), Aves de\n      Rapina (Oracle, Black Canary, Huntress, Lady Blackhawk), Os\n      Zatara (Zatanna e Giovanni Zatara).\n    • Mestres da Ordem e Caos: Doctor Fate / Nabu, Kismet/Amethyst,\n      Klarion, Mordru, Wotan, Child.\n    • Os 7 Perpétuos (Endless): Dream, Death, Destiny, Destruction,\n      Desire, Despair, Delirium.\n    • Cosmologia/Panteões: Presença, Demiurgos (Lucifer, Michael Demiurgos,\n      Gabriel Hornblower, Elaine Belloc), Deuses do Olimpo, Deuses\n      Romanos, Novos Deuses (Darkseid, Highfather, Orion, Mister Miracle, Big\n      Barda, Metron, Steppenwolf, Granny Goodness).\n    • Itens: Anéis de Poder de todas as Tropas, Bateria Central, Elmo do Destino\n      (Nabu), Laço da Verdade, Caixa Materna (Mother Box), Equação Anti-Vida,\n      Lança do Destino, Tridente de Poseidon, Escaravelho Khaji Da (Besouro\n      Azul), Kryptonita (Verde/Dourada/Vermelha), Trono de Mobius, Rubi dos\n      Sonhos.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-DUNE",
+      "ordinal": 45,
+      "reference_text": "45.   COL-03-DUNE  (Dune)\n\n    • Equipes/Facções: Casa Atreides (Paul, Leto, Lady Jessica, Duncan Idaho,\n      Gurney Halleck, Thufir Hawat, Alia, Leto II), Casa Harkonnen (Barão\n      Vladimir, Feyd-Rautha, Rabban, Piter De Vries), Fremen (Chani, Stilgar, Liet-\n      Kynes), Império/Bene Gesserit (Shaddam IV, Princesa Irulan, Gaius Helen\n      Mohiam, Fenring), Guilda Espacial, Verme da Areia (Shai-Hulud).\n    • Itens: Faca Crysknife, Especiaria Melange, Traje Destilador (Stillsuit),\n      Escudo Holtzman, Caixa Gom Jabbar, Ornitóptero.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-GOT",
+      "ordinal": 46,
+      "reference_text": "46.   COL-03-GOT  (Game of Thrones)\n\n    • Equipes/Facções: Casas Stark (Ned, Robb, Jon Snow, Arya, Sansa, Bran),\n      Lannister (Tywin, Jaime, Cersei, Tyrion, Joffrey), Targaryen (Daenerys,\n      Viserys, Aemon, Rhaegar, Drogon/Rhaegal/Viserion), Baratheon (Robert,\n      Stannis, Renly), Tyrell (Olenna, Margaery), Martell (Oberyn), Greyjoy (Theon,\n      Euron), Aliados/Vilões (Brienne, Sandor/Cão, Gregor/Montanha, Mindinho,\n      Varys, Melisandre, Davos, Tormund, Ramsay Bolton, Rei da Noite).\n    • Itens: Trono de Ferro, Espadas de Aço Valiriano (Gelo, Garralonga, Agulha,\n      Cumpridora de Promessas, Lamento de Viúva), Ovos de Dragão, Adaga de\n      Aço Valiriano (Catspaw), Vidro de Dragão.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-HP",
+      "ordinal": 47,
+      "reference_text": "47.   COL-03-HP  (Harry Potter)\n\n    • Equipes/Facções: Trio e Hogwarts (Harry, Rony, Hermione, Dumbledore,\n      Snape, McGonagall, Hagrid, Neville, Luna, Gina, Fred e Jorge, Draco,\n      Cedrico), Ordem da Fênix (Sirius, Lupin, Olho-Tonto Moody, Tonks, Molly,\n      Arthur, Kingsley), Comensais da Morte (Voldemort, Bellatrix, Lucius, Bartô\n      Crouch Jr., Rabicho, Fenrir Greyback), Criaturas (Dobby, Fawkes, Bicuço,\n      Basilisco, Dementador), Grindelwald, Newt Scamander.\n    • Itens: As Relíquias da Morte (Varinha das Varinhas, Pedra da Ressurreição,\n      Capa da Invisibilidade), as 7 Horcruxes, Espada de Gryffindor, Chapéu\n      Seletor, Mapa do Maroto, Vira-Tempo, Penseira, Poção Felix Felicis.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-LD",
+      "ordinal": 48,
+      "reference_text": "48.   COL-03-LD  (Lady Death Universe)\n\n    • Equipes/Facções: Lady Death (Hope), Lucifer, Purgatori, Cremator,\n      Chastity, Evil Ernie, Hellwitch, La Muerta, Matthias, Pagan, Vandala,\n      Satasha, Armageddon, Chaotica.\n    • Itens: Espada Apocalypse, Espada Darkness, Armadura Infernal de Lady\n      Death.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-LOTR",
+      "ordinal": 49,
+      "reference_text": "49.   COL-03-LOTR  (The Lord of the Rings)\n\n    • Equipes/Facções: Sociedade do Anel (Frodo, Sam, Merry, Pippin, Gandalf\n      Cinzento/Branco, Aragorn, Legolas, Gimli, Boromir), Reinos Livres (Elrond,\n      Galadriel, Arwen, Théoden, Éowyn, Éomer, Faramir, Barbárvore, Tom\n      Bombadil), Mordor/Isengard (Sauron, Saruman, Rei Bruxo de Angmar,\n      Nazgûl, Boca de Sauron, Balrog, Laracna, Gollum, Smaug, Morgoth/Feanor\n      se Silmarillion).\n    • Itens: Um Anel, Os Três Anéis Élficos, Andúril (Narsil), Ferroada (Sting),\n      Glamdring, Cajado de Gandalf, Palantír, Frasco de Galadriel, Cota de Mithril,\n      Silmarils.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-MARVEL",
+      "ordinal": 50,
+      "reference_text": "50.   COL-03-MARVEL  (Marvel Comics Universe)\n\n    • Equipes/Facções e Adições Solicitadas: Vingadores, X-Men, Quarteto\n      Fantástico, Guardiões da Galáxia, Thunderbolts, Jovens Vingadores, Agentes\n      da S.M.A.S.H. (A-Bomb, Hulk, Mulher-Hulk, Hulk Vermelho, Skaar), Latvéria\n      (Doutor Destino, Doombots, Kristoff Vernard, Victorious), Academia\n      Estranha / Strange Academy (Doutor Estranho, Clea, Wong, Doyle\n      Dormammu, Emily Bright, Zelma Stanton, Zoe Laveau), X-Force\n      (Wolverine X-Force, Deadpool X-Force, Cable, Dominó, Psylocke,\n      Archangel), Aranhaverso (Aranha Fantasma, Mary Jane Jackpot,\n      Madame Teia, Lagarto, Rhino, Silver Sable, Cabeça de Martelo,\n      Gatuno, Anti-Venom, Agente Anti-Venom), Cósmicos/Abstratos\n      (Nemesis das 7 Joias do Infinito, One Above All, One Below All, Beyonder,\n      Tribunal Vivo, Eternidade, Morte, Oblivion, Galactus e Arautos, Hyperion,\n      Vulcano, Cronos, Nova Rael/Sam Alexander, Yondu, Loki Deus das\n      Histórias / Aquele Que Permanece, Sylvie), Mutantes/Vilões (Lady\n      Letal, Arcanjo, Blob, Tremor/Quake, Maestro, Agente Americano).\n    • Itens: Manopla do Infinito e as 6/7 Joias, Mjolnir, Rompe-Tormentas\n      (Stormbreaker), Escudo do Capitão América, Olho de Agamotto, Livro\n      Darkhold, Livro dos Vishanti, Necroespada All-Black, Nulificador Total\n      (Ultimate Nullifier), Cubo Cósmico / Tesseract, Armadura Destruidor, Lâmina\n      de Ébano, Dez Anéis, Partículas Pym, Espada da Alma (Magia), Bastão do\n      Tribunal Vivo.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-SW",
+      "ordinal": 51,
+      "reference_text": "51.   COL-03-SW  (Star Wars)\n\n    • Equipes/Facções: Ordem Jedi (Luke, Anakin, Obi-Wan, Yoda, Mace Windu,\n      Qui-Gon, Ahsoka, Plo Koon, Cal Kestis, Rey), Sith (Darth Vader, Darth\n      Sidious, Darth Maul, Conde Dooku, Darth Revan, Darth Bane, Darth Nihilus,\n      Kylo Ren), Rebelião/República (Leia, Han Solo, Chewbacca, Lando, R2-D2,\n      C-3PO, Capitão Rex, Bad Batch, Cassian Andor), Mandalorians e Caçadores\n      (Din Djarin, Grogu, Boba Fett, Jango Fett, Bo-Katan, Cad Bane), Império\n      (Grand Admiral Thrawn, Tarkin, General Grievous, Inquisidores).\n    • Itens: Sabre Sombrio (Darksaber), Sabres de Luz icônicos, Estrela da Morte,\n      Millennium Falcon, Holocrons Jedi e Sith, Armadura Beskar, Máscara de\n      Revan.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-TF",
+      "ordinal": 52,
+      "reference_text": "52.   COL-03-TF  (Transformers)\n\n    • Equipes/Facções: Autobots (Optimus Prime, Bumblebee, Ratchet, Ironhide,\n      Jazz, Arcee, Wheeljack, Grimlock / Dinobots, Ultra Magnus, Hot Rod /\n      Rodimus, Jetfire, Elita-1, Metroplex), Decepticons (Megatron, Starscream,\n      Soundwave + Cassettes, Shockwave, Devastator / Constructicons, Bruticus,\n      Tarn, Lockdown, Galvatron), Entidades/Primes (Primus, Unicron, Os Treze\n      Primes: Alpha Trion, Megatronus/Fallen, Vector Prime, Solus Prime).\n    • Itens: Matriz da Liderança, AllSpark, Sabre Estelar (Star Saber), Martelo de\n      Solus Prime, Enigma da Combinação, Energon Negro.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-03-VAMP",
+      "ordinal": 53,
+      "reference_text": "53.   COL-03-VAMP  (Vampirella Universe)\n\n    • Equipes/Facções: Vampirella, Adam Van Helsing, Pendragon, Pantha, Nyx,\n      Lilith, Draculina, Victory, Chaos, Mistress Nyx, Dracula (Dynamite), Von\n      Kreist.\n    • Itens: Anel de Drakulon, Relíquias Caçadoras de Van Helsing.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-04-ARC",
+      "ordinal": 54,
+      "reference_text": "54.   COL-04-ARC  (Arcane)\n\n    • Equipes/Facções: Piltover (Jayce, Viktor, Caitlyn, Mel Medarda, Ambessa\n      Medarda, Heimerdinger, Maddie, Loris), Zaun (Vi, Jinx, Ekko, Silco, Vander/\n      Warwick, Sevika, Singed, Isha, Scar, Firelights).\n    • Itens: Cristais Hextech / Hexcore, Shimmer, Manoplas Atlas (Vi), Martelo de\n      Mercúrio (Jayce), Relógio Z-Drive (Ekko), Fishbones e Pow-Pow (Jinx).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-04-AT",
+      "ordinal": 55,
+      "reference_text": "55.   COL-04-AT  (Hora de Aventura)\n\n    • Equipes/Facções: Núcleo de Ooo (Finn, Jake, Princesa Jujuba, Marceline,\n      BMO, Rei Gelado / Simon Petrikov, Princesa de Fogo, Princesa Caroço, Conde\n      de Limãograb, Dona Tromba, Mordomo Menta, Caçadora Mágica, Fern),\n      Entidades Cósmicas (O Lich, GOLB, Prismo, Coruja Cósmica, Hunson\n      Abadeer, Betty Grof, Orgalorg/Gunter, Fionna e Cake).\n    • Itens: O Enchiridion, Coroa de Gelo, Espada de Grama, Espada Finn,\n      Espada de Sangue Demoníaco, Baixo Machado de Marceline, Amuleto da\n      Noitosfera.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-04-ATLA",
+      "ordinal": 56,
+      "reference_text": "56.   COL-04-ATLA  (Avatar: The Last Airbender + Legado\nAvatar)\n\n    • Equipes/Facções: Equipe Avatar (Aang, Katara, Sokka, Toph, Zuko, Suki,\n      Appa, Momo), Ordem da Lótus Branca (Iroh, Bumi, Jeong Jeong, Pakku,\n      Piandao), Nação do Fogo (Ozai, Azula, Mai, Ty Lee, Zhao, Sozin), Avatares\n      anteriores e espíritos (Roku, Kyoshi, Kuruk, Yangchen, Wan, Korra se\n      expandido, Raava, Vaatu, Koh o Ladrão de Rostos, Hei Bai, Wan Shi Tong),\n      Lótus Vermelha (Zaheer se LOK).\n    • Itens: Planador do Aang, Espada Meteorito de Sokka, Leques de Kyoshi,\n      Pergaminho de Dobra de Água.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-04-BEN10",
+      "ordinal": 57,
+      "reference_text": "57.   COL-04-BEN10  (Ben 10)\n\n    • Equipes/Facções: Equipe Tennyson (Ben, Gwen/Anodita, Kevin Levin, Max\n      Tennyson, Rook Blonko), Encanadores, Vilões (Vilgax, Kevin 11, Zs'Skayr,\n      Aggregor, Malware, Maltruant, Albedo, Charmcaster, Hex, Eon, Dr. Animo,\n      Khyber, Highbreed), Aliados/Cósmicos (Azmuth, Professor Paradoxo, Tetrax),\n      Aliens Essenciais (Chama, Quatro Braços, XLR8, Diamante, Fantasmático,\n      Enormossauro, Eco Eco Supremo, Fogo Fátuo, Friagem, Feedback,\n      Gravattack, Atomix, Clockwork, Alien X).\n    • Itens: Omnitrix (Protótipo, Superomnitrix/Ultimatrix, Omnitrix Oficial),\n      Espada Ascalon, Potis Altiare, Mapa do Infinito, Nemetrix, Aniquilarg,\n      Charms of Bezel.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-04-CASTLEVANIA",
+      "ordinal": 58,
+      "reference_text": "58.   COL-04-CASTLEVANIA  (Castlevania)\n\n    • Equipes/Facções: Clã Belmont (Trevor, Simon, Richter, Julius, Leon, Juste),\n      Aliados (Sypha, Alucard, Maria Renard, Annette, Soma Cruz, Shanoa,\n      Hector, Isaac), Corte das Trevas (Drácula, Morte, Carmilla, Lenore, Striga,\n      Morana, Erzsebet Báthory, Shaft, Olrox, Galamoth).\n    • Itens: Chicote Vampire Killer, Espada de Alucard, Crissaegrim, Pedra\n      Carmesim, Pedra de Ébano, Castelo de Drácula (como entidade/artefato).",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-04-HAZBIN",
+      "ordinal": 59,
+      "reference_text": "59.   COL-04-HAZBIN  (Hazbin Hotel)\n\n    • Equipes/Facções: Hotel (Charlie, Vaggie, Angel Dust, Alastor, Husk, Niffty,\n      Sir Pentious, Cherri Bomb), Overlords / Vees (Vox, Valentino, Velvette,\n      Carmilla Carmine, Zestial, Rosie), Realeza Infernal (Lucifer Morningstar,\n      Lilith), Céu (Adão, Lute, Sera, Emily, São Pedro).\n    • Itens: Armas Angelicais (Lança de Vaggie, Aço Angelical de Carmilla),\n      Microfone-Cajado de Alastor, Guitarra-Machado de Adão.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    },
+    {
+      "collection_id": "COL-04-INV",
+      "ordinal": 60,
+      "reference_text": "60.   COL-04-INV  (Invencível)\n\n    • Equipes/Facções: Família Grayson (Mark/Invencível, Omni-Man/Nolan,\n      Debbie, Oliver), Guardiões Globais (Immortal, War Woman, Red Rush,\n      Monster Girl, Robot/Rex, Rex Splode, Dupli-Kate, Shrinking Rae, Bulletproof,\n      Black Samson), Coalizão dos Planetas (Allen o Alienígena, Thaedus, Battle\n      Beast, Tech Jacket), Império Viltrumita (Thragg, Conquest, Anissa, General\n      Kregg, Lucan), Vilões (Angstrom Levy, Cecil Stedman, Atom Eve,\n      Dinosaurus, Mauler Twins, Machine Head, Powerplex, Variantes Malignas do\n      Invencível).\n    • Itens: Espada de Battle Beast, Armadura Tech Jacket, Rifle Espacial de\n      Space Racer, Armadura de Robot.",
+      "status": "aguarda_extracao_de_aliases_e_comparacao",
+      "review_required": true
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "card_id": "MARVEL:character:spider_man_peter_parker",
+    "collection_id": "COL-03-MARVEL",
+    "entity_kind": "CHARACTER",
+    "continuity_scope": "não determinada; identificação pendente de revisão",
+    "schema_version": "1.0.0",
+    "spoiler_level": 0,
+    "data": {
+      "classification": null,
+      "lineage": null,
+      "power_origin": null,
+      "abilities": null,
+      "chronicle": null,
+      "background_training": null,
+      "intellect_matrix": {
+        "combat_tactics": null,
+        "strategic_vision": null,
+        "erudition_science": null,
+        "management_influence": null,
+        "ingenuity": null
+      }
+    },
+    "evidence": [
+      {
+        "url": "https://supabase.com/dashboard/project/rrujnjraonckjdtpsfol",
+        "excerpt": "Consulta SELECT somente leitura: cards.id=MARVEL:character:spider_man_peter_parker, collection_id=COL-03-MARVEL, name=Spider Man Peter Parker, entity_type=character."
+      }
+    ],
+    "editorial_status": "piloto_tecnico_sem_fonte_canonica",
+    "review_required": true
+  },
+  {
+    "card_id": "card_col_01_aot_1",
+    "collection_id": "COL-01-AOT",
+    "entity_kind": "CHARACTER",
+    "continuity_scope": "não determinada; identificação pendente de revisão",
+    "schema_version": "1.0.0",
+    "spoiler_level": 0,
+    "data": {
+      "classification": null,
+      "lineage": null,
+      "power_origin": null,
+      "abilities": null,
+      "chronicle": null,
+      "background_training": null,
+      "intellect_matrix": {
+        "combat_tactics": null,
+        "strategic_vision": null,
+        "erudition_science": null,
+        "management_influence": null,
+        "ingenuity": null
+      }
+    },
+    "evidence": [
+      {
+        "url": "https://supabase.com/dashboard/project/rrujnjraonckjdtpsfol",
+        "excerpt": "Consulta SELECT somente leitura: cards.id=card_col_01_aot_1, collection_id=COL-01-AOT, name=Eren Yeager, entity_type=character."
+      }
+    ],
+    "editorial_status": "piloto_tecnico_sem_fonte_canonica",
+    "review_required": true
+  },
+  {
+    "card_id": "card_col_02_bb_3",
+    "collection_id": "COL-02-BB",
+    "entity_kind": "CHARACTER",
+    "continuity_scope": "não determinada; identificação pendente de revisão",
+    "schema_version": "1.0.0",
+    "spoiler_level": 0,
+    "data": {
+      "classification": null,
+      "lineage": null,
+      "power_origin": null,
+      "abilities": null,
+      "chronicle": null,
+      "background_training": null,
+      "intellect_matrix": {
+        "combat_tactics": null,
+        "strategic_vision": null,
+        "erudition_science": null,
+        "management_influence": null,
+        "ingenuity": null
+      }
+    },
+    "evidence": [
+      {
+        "url": "https://supabase.com/dashboard/project/rrujnjraonckjdtpsfol",
+        "excerpt": "Consulta SELECT somente leitura: cards.id=card_col_02_bb_3, collection_id=COL-02-BB, name=Gehrman, entity_type=character."
+      }
+    ],
+    "editorial_status": "piloto_tecnico_sem_fonte_canonica",
+    "review_required": true
+  }
+]
