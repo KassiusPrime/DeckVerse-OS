@@ -29,3 +29,13 @@ dist-ssr
 
 .env
 .vite
+
+# Local Codex caches and downloaded dependencies
+.cache/
+
+# Local snapshots, cache and generated Codex drafts
+/codex-local/
+
+# Python bytecode
+__pycache__/
+*.py[cod]

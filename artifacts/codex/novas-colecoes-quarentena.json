@@ -1,0 +1,93 @@
+[
+  {
+    "collection": "proposta",
+    "filename": "Kengan Ashura / Kengan Omega",
+    "name": "Kengan Ashura / Kengan Omega",
+    "type": "COVER",
+    "synopsis": "Nas sombras do mundo empresarial japonês, disputas entre companhias são decididas por lutadores em combates brutais, onde técnica, ambição e resistência valem mais que contratos. A trajetória de Ohma Tokita cruza torneios, rivalidades e conspirações, enquanto uma nova geração de combatentes enfrenta os riscos de um cenário em transformação.",
+    "chars": 342,
+    "status": "quarentena_aguarda_fontes_e_aprovacao",
+    "review_required": true,
+    "source": "rascunho editorial sem fontes verificadas",
+    "scope": "a definir e validar",
+    "priority": "imediata"
+  },
+  {
+    "collection": "proposta",
+    "filename": "Conan, o Bárbaro",
+    "name": "Conan, o Bárbaro",
+    "type": "COVER",
+    "synopsis": "Na Era Hiboriana, Conan parte da Ciméria para uma vida de batalhas, roubos e aventuras por terras governadas por reis ambiciosos e feiticeiros temidos. Entre ruínas ancestrais e cidades traiçoeiras, sua força e astúcia o colocam diante de criaturas monstruosas e poderes que desafiam a compreensão dos homens.",
+    "chars": 309,
+    "status": "quarentena_aguarda_fontes_e_aprovacao",
+    "review_required": true,
+    "source": "rascunho editorial sem fontes verificadas",
+    "scope": "a definir e validar",
+    "priority": "sugerida"
+  },
+  {
+    "collection": "proposta",
+    "filename": "Red Sonja",
+    "name": "Red Sonja",
+    "type": "COVER",
+    "synopsis": "Marcada pela violência e movida por uma vontade indomável, Red Sonja percorre reinos perigosos em busca de sobrevivência, justiça e novas oportunidades. Com a espada em punho, enfrenta guerreiros, tiranos e forças sobrenaturais em aventuras nas quais alianças frágeis podem mudar o destino de cidades inteiras.",
+    "chars": 310,
+    "status": "quarentena_aguarda_fontes_e_aprovacao",
+    "review_required": true,
+    "source": "rascunho editorial sem fontes verificadas",
+    "scope": "a definir e validar",
+    "priority": "sugerida"
+  },
+  {
+    "collection": "proposta",
+    "filename": "Hellboy",
+    "name": "Hellboy",
+    "type": "COVER",
+    "synopsis": "Invocado durante a Segunda Guerra Mundial e criado entre humanos, Hellboy investiga fenômenos ocultos e enfrenta monstros ligados a antigas profecias. Enquanto aliados procuram compreender ameaças sobrenaturais, ele resiste ao destino apocalíptico que outros esperam dele e luta para escolher o próprio caminho.",
+    "chars": 311,
+    "status": "quarentena_aguarda_fontes_e_aprovacao",
+    "review_required": true,
+    "source": "rascunho editorial sem fontes verificadas",
+    "scope": "a definir e validar",
+    "priority": "sugerida"
+  },
+  {
+    "collection": "proposta",
+    "filename": "Spawn",
+    "name": "Spawn",
+    "type": "COVER",
+    "synopsis": "Traído e assassinado, Al Simmons retorna à Terra como Spawn após um pacto infernal que transforma sua existência. Preso entre lembranças de sua vida e poderes ligados ao Inferno, ele enfrenta assassinos, demônios e disputas entre forças celestiais e infernais, tentando preservar o que resta de sua humanidade.",
+    "chars": 310,
+    "status": "quarentena_aguarda_fontes_e_aprovacao",
+    "review_required": true,
+    "source": "rascunho editorial sem fontes verificadas",
+    "scope": "a definir e validar",
+    "priority": "sugerida"
+  },
+  {
+    "collection": "proposta",
+    "filename": "Baki the Grappler",
+    "name": "Baki the Grappler",
+    "type": "COVER",
+    "synopsis": "Baki Hanma dedica a vida a aperfeiçoar o corpo e enfrentar adversários extraordinários, movido pelo desejo de superar seu pai, Yujiro. Em arenas e confrontos sem garantias, artistas marciais de diferentes estilos levam força, técnica e determinação ao limite, numa busca feroz pelo título de mais forte.",
+    "chars": 303,
+    "status": "quarentena_aguarda_fontes_e_aprovacao",
+    "review_required": true,
+    "source": "rascunho editorial sem fontes verificadas",
+    "scope": "a definir e validar",
+    "priority": "sugerida"
+  },
+  {
+    "collection": "proposta",
+    "filename": "Universo Ultimate",
+    "name": "Universo Ultimate",
+    "type": "COVER",
+    "synopsis": "Em uma realidade marcada por novas histórias para figuras conhecidas, heróis e vilões enfrentam conflitos que não seguem necessariamente os mesmos rumos de outros mundos. Entre descobertas científicas, disputas de poder e crises de identidade, decisões pessoais podem transformar o destino de toda uma geração.",
+    "chars": 310,
+    "status": "quarentena_aguarda_fontes_e_aprovacao",
+    "review_required": true,
+    "source": "rascunho editorial sem fontes verificadas",
+    "scope": "sub-bloco; continuidade específica a definir",
+    "priority": "sugerida"
+  }
+]

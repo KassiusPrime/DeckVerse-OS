@@ -1,0 +1,24 @@
+{
+  "total": 62,
+  "itens_com_alertas": 6,
+  "falhas": {
+    "collection:COL-03-DC": [
+      "tamanho 183 fora de (300, 400)"
+    ],
+    "card:card_col_03_boys_7": [
+      "tamanho 21 fora de (220, 260)"
+    ],
+    "card:card_col_04_atla_1": [
+      "tamanho 35 fora de (220, 260)"
+    ],
+    "collection:COL-02-RE": [
+      "tamanho 409 fora de (300, 400)"
+    ],
+    "collection:COL-03-LD": [
+      "tamanho 436 fora de (300, 400)"
+    ],
+    "collection:COL-03-TF": [
+      "tamanho 406 fora de (300, 400)"
+    ]
+  }
+}

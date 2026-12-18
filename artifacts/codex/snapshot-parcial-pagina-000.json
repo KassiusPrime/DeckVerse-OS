@@ -1,0 +1,72 @@
+[
+  {
+    "id": "AOT:boss:armored_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Armored Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:attack_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Attack Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:beast_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Beast Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:cart_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Cart Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:colossal_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Colossal Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:female_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Female Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:founding_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Founding Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:jaw_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Jaw Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:rod_reiss_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "Rod Reiss Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  },
+  {
+    "id": "AOT:boss:war_hammer_titan",
+    "collection_id": "COL-01-AOT",
+    "name": "War Hammer Titan",
+    "is_active": true,
+    "entity_type": "boss"
+  }
+]
