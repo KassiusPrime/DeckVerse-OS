@@ -17,7 +17,7 @@ from pathlib import Path
 from exclusive_file import install_exclusive
 
 PAGE_SIZE=1000
-TABLES={'cards':'id,collection_id,name,is_active','collections':'id,name,synopsis'}
+TABLES={'cards':'id,collection_id,name,is_active,synopsis,entity_type','collections':'id,name,synopsis,is_active','card_forms':'id,card_id,name,is_active,synopsis'}
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -55,7 +55,10 @@ def read_table(url,key,table,opener=None,page_size=PAGE_SIZE):
             if not isinstance(row,dict) or any(k not in row for k in TABLES[table].split(',')) or not isinstance(row['id'],str) or not row['id'] or row['id'] in seen:raise ValueError(f'{table}: registro inválido ou ID duplicado')
             if not isinstance(row['name'],str) or not row['name']:raise ValueError(f'{table}: nome inválido')
             if table=='cards' and (not isinstance(row['collection_id'],str) or not row['collection_id'] or type(row['is_active']) is not bool):raise ValueError('cards: dados inválidos')
-            if table=='collections' and row['synopsis'] is not None and not isinstance(row['synopsis'],str):raise ValueError('collections: synopsis inválida')
+            if type(row['is_active']) is not bool:raise ValueError(f'{table}: is_active inválido')
+            if row['synopsis'] is not None and not isinstance(row['synopsis'],str):raise ValueError(f'{table}: synopsis inválida')
+            if table=='cards' and row['entity_type'] is not None and not isinstance(row['entity_type'],str):raise ValueError('cards: entity_type inválido')
+            if table=='card_forms' and (not isinstance(row['card_id'],str) or not row['card_id']):raise ValueError('card_forms: card_id inválido')
             seen.add(row['id']);records.append(row)
         start=last+1
         if start==total:break
@@ -64,18 +67,24 @@ def read_table(url,key,table,opener=None,page_size=PAGE_SIZE):
 
 def build_snapshot(url,key,opener=None,page_size=PAGE_SIZE):
     cards=read_table(url,key,'cards',opener,page_size); collections=read_table(url,key,'collections',opener,page_size)
+    forms=read_table(url,key,'card_forms',opener,page_size)
     ids={c['id'] for c in collections}
     if any(c['collection_id'] not in ids for c in cards):raise ValueError('cards referenciam coleções invisíveis ou inexistentes')
-    return {'metadata':{'cards':len(cards),'collections':len(collections),'consistency':'páginas REST independentes; verificar RLS e alterações concorrentes'},'cards':cards,'collections':collections}
+    card_ids={c['id'] for c in cards}
+    if any(f['card_id'] not in card_ids for f in forms):raise ValueError('card_forms referenciam cartas invisíveis ou inexistentes')
+    return {'metadata':{'cards':len(cards),'collections':len(collections),'card_forms':len(forms),'consistency':'páginas REST independentes; verificar RLS e alterações concorrentes'},'cards':cards,'collections':collections,'card_forms':forms}
 
 def validate_snapshot(snapshot):
     if not isinstance(snapshot,dict) or not isinstance(snapshot.get('cards'),list) or not isinstance(snapshot.get('collections'),list) or not isinstance(snapshot.get('metadata'),dict):raise ValueError('snapshot inválido')
-    cards=snapshot['cards'];collections=snapshot['collections'];meta=snapshot['metadata']
+    cards=snapshot['cards'];collections=snapshot['collections'];meta=snapshot['metadata'];forms=snapshot.get('card_forms')
+    if not isinstance(forms,list) or meta.get('card_forms')!=len(forms):raise ValueError('formas ou contagem inválidas')
     if meta.get('cards')!=len(cards) or meta.get('collections')!=len(collections):raise ValueError('contagens do snapshot inválidas')
-    for table,rows in (('cards',cards),('collections',collections)):
+    for table,rows in (('cards',cards),('collections',collections),('card_forms',forms)):
         if any(not isinstance(r,dict) or any(k not in r for k in TABLES[table].split(',')) or not isinstance(r.get('id'),str) or not r['id'] for r in rows):raise ValueError('registros do snapshot inválidos')
         if len({r['id'] for r in rows})!=len(rows):raise ValueError('IDs duplicados no snapshot')
-    if any(r['collection_id'] not in {x['id'] for x in collections} for r in cards):raise ValueError('coleção ausente do snapshot')
+    collection_ids={x['id'] for x in collections}; card_ids={x['id'] for x in cards}
+    if any(r['collection_id'] not in collection_ids for r in cards):raise ValueError('coleção ausente do snapshot')
+    if any(r['card_id'] not in card_ids for r in forms):raise ValueError('carta ausente do snapshot')
     return snapshot
 
 def save_exclusive(path,value):

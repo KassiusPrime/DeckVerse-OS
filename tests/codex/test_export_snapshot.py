@@ -15,10 +15,10 @@ class Opener:
     def __init__(self,responses):self.responses=iter(responses);self.requests=[]
     def open(self,request,timeout):self.requests.append(request);return next(self.responses)
 class ExportTests(unittest.TestCase):
-    def card(self,id):return {'id':id,'collection_id':'c','name':id,'is_active':True}
+    def card(self,id):return {'id':id,'collection_id':'c','name':id,'is_active':True,'synopsis':None,'entity_type':'character'}
     def test_pagination_and_exclusive(self):
-        op=Opener([Response([self.card('a'),self.card('b')],'0-1/3'),Response([self.card('c')],'2-2/3'),Response([{'id':'c','name':'C','synopsis':None}],'0-0/1')])
-        out=e.build_snapshot('https://example.supabase.co','test',op,2);self.assertEqual(len(out['cards']),3);self.assertEqual(op.requests[0].get_header('Range'),'0-1');self.assertEqual(op.requests[1].get_header('Range'),'2-3');self.assertTrue(all(r.method=='GET' for r in op.requests))
+        op=Opener([Response([self.card('a'),self.card('b')],'0-1/3'),Response([self.card('c')],'2-2/3'),Response([{'id':'c','name':'C','synopsis':None,'is_active':True}],'0-0/1'),Response([{'id':'f','card_id':'a','name':'F','is_active':True,'synopsis':None}],'0-0/1')])
+        out=e.build_snapshot('https://example.supabase.co','test',op,2);self.assertEqual(len(out['cards']),3);self.assertEqual(out['metadata']['card_forms'],1);e.validate_snapshot(out);self.assertIn('entity_type',op.requests[0].full_url);self.assertIn('is_active',op.requests[2].full_url);self.assertIn('card_forms',op.requests[3].full_url);self.assertEqual(op.requests[0].get_header('Range'),'0-1');self.assertEqual(op.requests[1].get_header('Range'),'2-3');self.assertTrue(all(r.method=='GET' for r in op.requests))
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'s.json';e.save_exclusive(p,out)
             with self.assertRaises(FileExistsError):e.save_exclusive(p,out)

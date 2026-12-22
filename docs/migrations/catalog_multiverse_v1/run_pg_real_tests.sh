@@ -2,11 +2,15 @@
 # APENAS banco LOCAL descartável deckverse_test vazio. Não aceita banco de produção.
 set -eu
 : "${DATABASE_URL:?Configure DATABASE_URL para PostgreSQL local descartável deckverse_test}"
-case "$DATABASE_URL" in *rrujnjraonckjdtpsfol*) echo 'ERRO: produção proibida' >&2; exit 1;; esac
+# Aceitar somente formas equivalentes sem parâmetros/host/credenciais.
+case "$DATABASE_URL" in
+  deckverse_test|postgresql:///deckverse_test) ;;
+  *) echo 'ERRO: use deckverse_test ou postgresql:///deckverse_test; sem host ou parâmetros' >&2; exit 1;;
+esac
 command -v psql >/dev/null 2>&1 || { echo 'ERRO: instale psql' >&2; exit 1; }
 HERE=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
 # Libpq usa URL como PGDATABASE; evita passá-la na linha de comando.
-PGDATABASE=$DATABASE_URL; export PGDATABASE
+PGDATABASE=deckverse_test; export PGDATABASE
 PSQL='psql'
 query() { "$PSQL" -X -v ON_ERROR_STOP=1 -q -t -A "$@"; }
 identity=$(query -c "SELECT current_database() || '|' || COALESCE(inet_server_addr()::text,'unix') || '|' || current_setting('is_superuser');")

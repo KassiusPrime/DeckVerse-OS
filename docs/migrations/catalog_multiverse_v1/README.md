@@ -32,3 +32,5 @@ Executado `npm install --prefix .cache/pgtest --no-save --no-package-lock @elect
 
 ### Runner Termux (ainda não executado)
 `run_pg_real_tests.sh` usa apenas `psql` e `$DATABASE_URL`. É destrutivo: somente use em um cluster local **descartável**, banco vazio `deckverse_test` e superusuário de teste. Verifica banco, endereço informado pelo servidor e schema vazio, mas não pode detectar túneis, proxies ou um cluster de produção exposto localmente. Nunca use túnel/forward nem um cluster compartilhado; cria papéis globais que podem permanecer. Não usar em produção. Os testes reais ainda não foram executados; são necessários antes de confiar na migração.
+
+Relato do usuário: PR #22 (`7fd4f45`) passou no PostgreSQL 18.7 real no Termux, incluindo os cenários do runner. Não reproduzido nesta sandbox. Após ajuste de URL, repetir os testes no Termux. Formas aceitas: `deckverse_test` e `postgresql:///deckverse_test`, sem parâmetros; não usar encaminhamento/túnel para cluster remoto.

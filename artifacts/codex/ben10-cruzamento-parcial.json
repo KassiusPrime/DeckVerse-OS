@@ -21,7 +21,7 @@
       "publisher_id": null,
       "universe_code": null,
       "era_code": null,
-      "approval": "PENDING",
+      "approval": "APPROVED_BY_USER_IDENTITY_ONLY",
       "group": "POSSIBLE_CONFLICT"
     },
     {
@@ -186,7 +186,7 @@
       "publisher_id": null,
       "universe_code": null,
       "era_code": null,
-      "approval": "PENDING",
+      "approval": "APPROVED_BY_USER_IDENTITY_ONLY",
       "group": "POSSIBLE_CONFLICT"
     },
     {
@@ -417,7 +417,7 @@
       "publisher_id": null,
       "universe_code": null,
       "era_code": null,
-      "approval": "PENDING",
+      "approval": "APPROVED_BY_USER_IDENTITY_ONLY",
       "group": "POSSIBLE_CONFLICT"
     },
     {
@@ -1429,7 +1429,7 @@
       "publisher_id": null,
       "universe_code": null,
       "era_code": null,
-      "approval": "PENDING",
+      "approval": "APPROVED_BY_USER_IDENTITY_ONLY",
       "group": "AMBIGUOUS_UNVERIFIED"
     },
     {
@@ -1455,5 +1455,27 @@
       "group": "EXISTING_EXPECTED_LINK"
     }
   ],
-  "confirmed_absent": []
+  "confirmed_absent": [],
+  "user_editorial_decision": {
+    "approved_identities": [
+      "BEN10:boss:vilgax",
+      "BEN10:boss:albedo",
+      "BEN10:character:max_tennyson",
+      "BEN10:form:character:ben_tennyson:xlr8"
+    ],
+    "approved_forms_parent": "card_col_04_ben10_1",
+    "legacy_never_delete": true,
+    "keep_inactive": [
+      "card_col_04_ben10_4",
+      "card_col_04_ben10_6",
+      "card_col_04_ben10_7",
+      "card_col_04_ben10_9",
+      "card_col_04_ben10_10"
+    ],
+    "proposed_deactivation_requires_review": [
+      "card_col_04_ben10_5",
+      "card_col_04_ben10_8"
+    ],
+    "proposal": "ben10-saneamento-proposta.md"
+  }
 }
