@@ -12,12 +12,12 @@ CREATE POLICY collections_admin_read_all ON public.collections FOR SELECT TO aut
 CREATE POLICY cards_public ON public.cards FOR SELECT TO anon,authenticated USING (is_active);
 CREATE POLICY forms_public ON public.card_forms FOR SELECT TO anon,authenticated USING (is_active);
 CREATE POLICY collections_admin ON public.collections FOR UPDATE TO authenticated USING (current_setting('test.is_admin',true)='true') WITH CHECK (current_setting('test.is_admin',true)='true');
-GRANT SELECT, UPDATE, TRUNCATE, TRIGGER, REFERENCES ON public.collections,public.cards,public.card_forms TO anon,authenticated;
+GRANT SELECT, UPDATE, TRUNCATE, TRIGGER, REFERENCES, MAINTAIN ON public.collections,public.cards,public.card_forms TO anon,authenticated;
 \ir 01_up.sql
 DO $$ DECLARE t text; r text; p text; BEGIN
  FOREACH t IN ARRAY ARRAY['collections','cards','card_forms'] LOOP
   FOREACH r IN ARRAY ARRAY['anon','authenticated'] LOOP
-   FOREACH p IN ARRAY ARRAY['TRUNCATE','TRIGGER','REFERENCES'] LOOP
+   FOREACH p IN ARRAY ARRAY['TRUNCATE','TRIGGER','REFERENCES','MAINTAIN'] LOOP
     IF has_table_privilege(r,'public.'||t,p) THEN RAISE EXCEPTION 'privilege remains: % % %',r,t,p; END IF;
    END LOOP;
    IF NOT has_table_privilege(r,'public.'||t,'SELECT') THEN RAISE EXCEPTION 'select lost'; END IF;
