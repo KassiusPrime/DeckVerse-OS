@@ -1,0 +1,547 @@
+{
+  "status": "PARTIAL",
+  "note": "Lista derivada de checkpoint local; 60 IDs ativos comparados com SELECT de 2026-12-21. Nomes são históricos; editoras, universos e eras não pesquisados nesta rodada; não usar como seed.",
+  "collections": [
+    {
+      "collection_id": "COL-01-AOT",
+      "name": "Attack on Titan",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-BCL",
+      "name": "Black Clover",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-BER",
+      "name": "Berserk",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-BLC",
+      "name": "Bleach",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-CSM",
+      "name": "Chainsaw Man",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-DB",
+      "name": "Dragon Ball",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-DS",
+      "name": "Demon Slayer",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-FATE",
+      "name": "Fate Series",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-FMA",
+      "name": "Fullmetal Alchemist",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-HXH",
+      "name": "Hunter x Hunter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-JJK",
+      "name": "Jujutsu Kaisen",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-JOJO",
+      "name": "JoJo's Bizarre Adventure",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-MHA",
+      "name": "My Hero Academia",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-NRT",
+      "name": "Naruto",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-OP",
+      "name": "One Piece",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-OPM",
+      "name": "One Punch Man",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-ROR",
+      "name": "Record of Ragnarok",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-SDS",
+      "name": "The Seven Deadly Sins",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-SL",
+      "name": "Solo Leveling",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-SS",
+      "name": "Saint Seiya",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-TG",
+      "name": "Tokyo Ghoul",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-TOG",
+      "name": "Tower of God",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-VS",
+      "name": "Vinland Saga",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-YGO",
+      "name": "Yu-Gi-Oh!",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-YYH",
+      "name": "Yu Yu Hakusho",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-BB",
+      "name": "Bloodborne",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-CP77",
+      "name": "Cyberpunk 2077",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-DMC",
+      "name": "Devil May Cry",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-DS",
+      "name": "Dark Souls",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-ER",
+      "name": "Elden Ring",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-FF",
+      "name": "Final Fantasy",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-GOW",
+      "name": "God of War",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-LOL",
+      "name": "League of Legends",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-MH",
+      "name": "Monster Hunter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-MK",
+      "name": "Mortal Kombat",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-RE",
+      "name": "Resident Evil",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-SF",
+      "name": "Street Fighter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-SKR",
+      "name": "Skyrim",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-SONIC",
+      "name": "Sonic the Hedgehog",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-TLOU",
+      "name": "The Last of Us",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-WITCHER",
+      "name": "The Witcher",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-ZLD",
+      "name": "The Legend of Zelda",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-BOYS",
+      "name": "The Boys",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-DC",
+      "name": "DC Universe",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-DUNE",
+      "name": "Dune",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-GOT",
+      "name": "Game of Thrones",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-HP",
+      "name": "Harry Potter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-LD",
+      "name": "Lady Death Universe",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-LOTR",
+      "name": "The Lord of the Rings",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-MARVEL",
+      "name": "Marvel Comics Universe",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-SW",
+      "name": "Star Wars",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-TF",
+      "name": "Transformers",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-VAMP",
+      "name": "Vampirella Universe",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-ARC",
+      "name": "Arcane",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-AT",
+      "name": "Hora de Aventura",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-ATLA",
+      "name": "Avatar: The Last Airbender",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-BEN10",
+      "name": "Ben 10",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-CASTLEVANIA",
+      "name": "Castlevania",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-HAZBIN",
+      "name": "Hazbin Hotel",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-INV",
+      "name": "Invencível",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    }
+  ],
+  "publishers": []
+}

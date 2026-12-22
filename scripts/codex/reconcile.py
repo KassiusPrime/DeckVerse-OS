@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from exclusive_file import install_exclusive
 from inventory_legacy import extract
 from audit_checkpoint import validate_entry
 
@@ -64,7 +65,7 @@ def main():
             try:
                 with os.fdopen(fd, 'w', encoding='utf-8') as f:
                     json.dump(result, f, ensure_ascii=False, indent=2); f.flush(); os.fsync(f.fileno())
-                os.link(temp, args.output)
+                install_exclusive(temp, args.output)
             finally: os.unlink(temp)
         print(json.dumps(result['summary'], ensure_ascii=False, indent=2))
     except (OSError, ValueError, KeyError, TypeError) as e:

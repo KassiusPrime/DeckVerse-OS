@@ -11,6 +11,7 @@ import re
 import sys
 import tempfile
 from pathlib import Path
+from exclusive_file import install_exclusive
 
 
 def extract(text):
@@ -47,14 +48,14 @@ def summary(rows):
 
 def save_new(path, rows):
     # Exclusive creation avoids overwriting either a checkpoint or a previous extraction.
-    # The fully written temp file is hard-linked atomically to a previously nonexistent name.
+    # Hard-link when available; fallback is exclusive but not crash-atomic.
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=path.parent, prefix='.inventory-', suffix='.tmp')
     try:
         with os.fdopen(fd, 'w', encoding='utf-8') as f:
             json.dump({'summary': summary(rows), 'candidates': rows}, f, ensure_ascii=False, indent=2)
             f.write('\n'); f.flush(); os.fsync(f.fileno())
-        os.link(temporary, path)
+        install_exclusive(temporary, path)
     finally:
         os.unlink(temporary)
 

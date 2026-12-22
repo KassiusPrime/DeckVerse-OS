@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 from pathlib import Path
+from exclusive_file import install_exclusive
 
 PAGE_SIZE=1000
 TABLES={'cards':'id,collection_id,name,is_active','collections':'id,name,synopsis'}
@@ -82,7 +83,7 @@ def save_exclusive(path,value):
     fd,tmp=tempfile.mkstemp(dir=path.parent,prefix='.snapshot-')
     try:
         with os.fdopen(fd,'w',encoding='utf8') as f:json.dump(value,f,ensure_ascii=False,indent=2);f.write('\n');f.flush();os.fsync(f.fileno())
-        os.link(tmp,path)  # exclusive, atomic; never replace historical snapshot
+        install_exclusive(tmp,path)  # exclusive; fallback may expose partial output on crash
     finally:
         if os.path.exists(tmp):os.unlink(tmp)
 

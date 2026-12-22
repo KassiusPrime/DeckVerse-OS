@@ -1,0 +1,487 @@
+{
+  "total": 60,
+  "items_with_technical_alerts": 0,
+  "items": {
+    "collection:COL-01-AOT": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-BCL": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-BER": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-BLC": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-CSM": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-DB": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-DS": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-FATE": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-FMA": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-HXH": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-JJK": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-JOJO": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-MHA": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-NRT": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-OP": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-OPM": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-ROR": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-SDS": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-SL": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-SS": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-TG": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-TOG": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-VS": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-YYH": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-BB": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-CP77": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-DMC": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-DS": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-ER": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-FF": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-GOW": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-LOL": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-MK": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-SKR": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-TLOU": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-WITCHER": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-ZLD": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-BOYS": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-DC": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-DUNE": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-GOT": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-HP": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-LOTR": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-MARVEL": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-SW": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-04-AT": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-04-ATLA": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-04-BEN10": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-04-CASTLEVANIA": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-04-HAZBIN": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-04-INV": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-04-ARC": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-01-YGO": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-MH": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-RE": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-SF": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-02-SONIC": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-LD": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-TF": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    },
+    "collection:COL-03-VAMP": {
+      "technical_alerts": [],
+      "empty_synopsis": false,
+      "draft_awaiting_approval": true,
+      "approval_status_unknown": false,
+      "owner_decision_required": true,
+      "completed_within_text_scope": false
+    }
+  },
+  "scope": "Validação textual local; não verifica imagem, cânone ou publicação."
+}

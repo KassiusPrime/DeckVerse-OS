@@ -10,7 +10,7 @@ import unicodedata
 from pathlib import Path
 
 LIMITS = {'COVER': (300, 400), 'BOSS': (280, 300), 'CHARACTER': (220, 260), 'ITEM': (200, 240), 'FORM': (180, 210)}
-STATS = re.compile(r'\b(?:atk|def|hp|raridade|ataque|defesa|pontos? de (?:vida|poder))\b', re.I)
+STATS = re.compile(r'\b(?:atk|def|hp|raridade)\b|\b(?:ataque|defesa|pontos? de (?:vida|poder))\s*[:=+\-]?\s*\d+\b', re.I)
 METALANGUAGE = re.compile(r'\b(?:coleç(?:ão|ões)|colec(?:ao|oes)|catálogos?|catalogos?|cartas?|deckverse|continuidade\s+editorial|importaç(?:ão|ões)|importac(?:ao|oes)|selos?)\b', re.I)
 TEMPLATES = re.compile(r'presença viva|ocupa o tabuleiro|instante de ruptura', re.I)
 
@@ -78,6 +78,27 @@ def audit_data(data):
     return len(data), failures
 
 
+def detailed_audit(data):
+    """Classificação local; uma entrada sem aprovação explícita nunca é concluída."""
+    total, failures = audit_data(data)
+    items = {}
+    for key, entry in data.items():
+        errors = failures.get(key, [])
+        missing = not isinstance(entry, dict) or not isinstance(entry.get('synopsis'), str) or not entry['synopsis'].strip()
+        approved = isinstance(entry, dict) and entry.get('review_required') is False
+        pending = isinstance(entry, dict) and entry.get('review_required') is True
+        items[key] = {
+            'technical_alerts': errors,
+            'empty_synopsis': missing,
+            'draft_awaiting_approval': not missing and pending,
+            'approval_status_unknown': not missing and not approved and not pending,
+            'owner_decision_required': not missing and not approved,
+            'completed_within_text_scope': not missing and approved and not errors,
+        }
+    return {'total': total, 'items_with_technical_alerts': len(failures), 'items': items,
+            'scope': 'Validação textual local; não verifica imagem, cânone ou publicação.'}
+
+
 def load_checkpoint(path):
     def unique(pairs):
         result = {}
@@ -99,13 +120,16 @@ def audit(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('checkpoint', type=Path)
+    parser.add_argument('--detailed', action='store_true', help='classificar alertas, textos vazios e aprovação por item')
     args = parser.parse_args()
     try:
-        total, failures = audit(args.checkpoint)
+        data = load_checkpoint(args.checkpoint)
+        total, failures = audit_data(data)
     except (OSError, ValueError) as exc:
         print(f'Erro: {exc}', file=sys.stderr)
         return 2
-    print(json.dumps({'total': total, 'itens_com_alertas': len(failures), 'falhas': failures}, ensure_ascii=False, indent=2))
+    report = detailed_audit(data) if args.detailed else {'total': total, 'itens_com_alertas': len(failures), 'falhas': failures}
+    print(json.dumps(report, ensure_ascii=False, indent=2))
     return 1 if failures else 0
 
 if __name__ == '__main__':
