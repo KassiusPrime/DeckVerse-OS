@@ -8,7 +8,7 @@ def validate(data):
     if not isinstance(data,dict) or not isinstance(data.get('collections'),list) or not isinstance(data.get('publishers'),list):raise ValueError('listas obrigatórias')
     pubs=set(); cols=set(); universe=set(); eras=set(); pending=0
     for p in data['publishers']:
-        if not isinstance(p,dict) or not isinstance(p.get('id'),str) or not p['id'] or p['id'] in pubs:raise ValueError('editora inválida ou duplicada')
+        if not isinstance(p,dict) or not isinstance(p.get('id'),str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',p['id']) or p['id'] in pubs:raise ValueError('editora inválida ou duplicada')
         pubs.add(p['id'])
     for c in data['collections']:
         if not isinstance(c,dict) or not re.fullmatch(r'COL-\d{2}-[A-Z0-9]+',c.get('collection_id','')) or c['collection_id'] in cols:raise ValueError('coleção inválida ou duplicada')

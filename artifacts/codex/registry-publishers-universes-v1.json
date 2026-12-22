@@ -296,7 +296,40 @@
       "publisher_ids": [
         "riot"
       ],
-      "universes": [],
+      "universes": [
+        {
+          "code": "LOL-RUNETERRA",
+          "name": "Runeterra",
+          "publisher_id": "riot",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.riotgames.com/en/faq",
+              "excerpt": "Runeterra is the fantasy universe behind League of Legends and several other Riot games and entertainment projects.",
+              "verification": "page_fetch",
+              "scope": "Mundo Runeterra; código principal local proposto, não classifica cartas."
+            }
+          ],
+          "editorial_note": "Mundo Runeterra; código principal local proposto, não classifica cartas."
+        },
+        {
+          "code": "LOL-STAR-GUARDIAN",
+          "name": "Star Guardian",
+          "publisher_id": "riot",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://support.riotgames.com/en-us/league-of-legends/events/universe-faq",
+              "excerpt": "alternate content like PROJECT and the Star Guardians",
+              "verification": "page_fetch",
+              "scope": "FAQ de 2019; confirmar atualidade e escopo das versões."
+            }
+          ],
+          "editorial_note": "FAQ de 2019; confirmar atualidade e escopo das versões."
+        }
+      ],
       "eras": [],
       "status": "PARTIAL",
       "evidence": [
@@ -305,6 +338,18 @@
           "excerpt": "Riot Games, the developer and publisher known for League of Legends",
           "verification": "page_fetch",
           "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.riotgames.com/en/faq",
+          "excerpt": "Runeterra is the fantasy universe behind League of Legends and several other Riot games and entertainment projects.",
+          "verification": "page_fetch",
+          "scope": "Mundo Runeterra; código principal local proposto, não classifica cartas."
+        },
+        {
+          "url": "https://support.riotgames.com/en-us/league-of-legends/events/universe-faq",
+          "excerpt": "alternate content like PROJECT and the Star Guardians",
+          "verification": "page_fetch",
+          "scope": "FAQ de 2019; confirmar atualidade e escopo das versões."
         }
       ],
       "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
@@ -396,7 +441,40 @@
       "publisher_ids": [
         "dynamite"
       ],
-      "universes": [],
+      "universes": [
+        {
+          "code": "BOYS-COMICS",
+          "name": "The Boys — quadrinhos",
+          "publisher_id": "dynamite",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://dynamite.com/the-boys-11/",
+              "excerpt": "The most talked about comic of the year continues from Dynamite Entertainment",
+              "verification": "page_fetch",
+              "scope": "Ponto principal editorial proposto, não atribuição de todas as cartas."
+            }
+          ],
+          "editorial_note": "Ponto principal editorial proposto, não atribuição de todas as cartas."
+        },
+        {
+          "code": "BOYS-PRIME",
+          "name": "The Boys — série live action",
+          "publisher_id": "dynamite",
+          "continuity_kind": "ADAPTATION",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.aboutamazon.com/news/entertainment/the-boys-wildest-moments-episodes-prime-video",
+              "excerpt": "based on The New York Times best-selling comic of the same name by Garth Ennis and Darick Robertson",
+              "verification": "page_fetch",
+              "scope": "Adaptação é da Prime Video; publisher_id indica vínculo com quadrinhos, não autoria da série; revisar modelo de editora."
+            }
+          ],
+          "editorial_note": "Adaptação é da Prime Video; publisher_id indica vínculo com quadrinhos, não autoria da série; revisar modelo de editora."
+        }
+      ],
       "eras": [],
       "status": "PARTIAL",
       "evidence": [
@@ -405,6 +483,18 @@
           "excerpt": "The most talked about comic of the year continues from Dynamite Entertainment",
           "verification": "page_fetch",
           "scope": "edição #11; não prova continuidade das cartas"
+        },
+        {
+          "url": "https://dynamite.com/the-boys-11/",
+          "excerpt": "The most talked about comic of the year continues from Dynamite Entertainment",
+          "verification": "page_fetch",
+          "scope": "Ponto principal editorial proposto, não atribuição de todas as cartas."
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/entertainment/the-boys-wildest-moments-episodes-prime-video",
+          "excerpt": "based on The New York Times best-selling comic of the same name by Garth Ennis and Darick Robertson",
+          "verification": "page_fetch",
+          "scope": "Adaptação é da Prime Video; publisher_id indica vínculo com quadrinhos, não autoria da série; revisar modelo de editora."
         }
       ],
       "editorial_note": "Edição da Dynamite verificada; séries, outras editoras e adaptações aguardam revisão."
@@ -415,7 +505,40 @@
       "publisher_ids": [
         "dc"
       ],
-      "universes": [],
+      "universes": [
+        {
+          "code": "DC-EARTH-0",
+          "name": "Earth-0 / Prime Earth",
+          "publisher_id": "dc",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.dc.com/blog/2021/09/10/unlocking-the-history-of-the-multiverse",
+              "excerpt": "That would be Earth-0, or “Prime Earth.”",
+              "verification": "page_fetch",
+              "scope": "Fonte datada; não atribui todas as cartas da coleção automaticamente."
+            }
+          ],
+          "editorial_note": "Fonte datada; não atribui todas as cartas da coleção automaticamente."
+        },
+        {
+          "code": "DC-ABSOLUTE",
+          "name": "Absolute Universe",
+          "publisher_id": "dc",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.dc.com/allin",
+              "excerpt": "the dawn of a new world—the Absolute Universe",
+              "verification": "page_fetch",
+              "scope": "Distinção editorial do universo central; verificar personagem por personagem."
+            }
+          ],
+          "editorial_note": "Distinção editorial do universo central; verificar personagem por personagem."
+        }
+      ],
       "eras": [],
       "status": "PARTIAL",
       "evidence": [
@@ -424,6 +547,18 @@
           "excerpt": "For the fourth time in DC history, we have a new Batman #1.",
           "verification": "page_fetch",
           "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.dc.com/blog/2021/09/10/unlocking-the-history-of-the-multiverse",
+          "excerpt": "That would be Earth-0, or “Prime Earth.”",
+          "verification": "page_fetch",
+          "scope": "Fonte datada; não atribui todas as cartas da coleção automaticamente."
+        },
+        {
+          "url": "https://www.dc.com/allin",
+          "excerpt": "the dawn of a new world—the Absolute Universe",
+          "verification": "page_fetch",
+          "scope": "Distinção editorial do universo central; verificar personagem por personagem."
         }
       ],
       "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
@@ -506,7 +641,40 @@
       "publisher_ids": [
         "marvel"
       ],
-      "universes": [],
+      "universes": [
+        {
+          "code": "MRV-616",
+          "name": "Earth-616",
+          "publisher_id": "marvel",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+              "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+              "verification": "page_fetch",
+              "scope": "Texto termina em Earth-616; vínculo por carta não verificado."
+            }
+          ],
+          "editorial_note": "Texto termina em Earth-616; vínculo por carta não verificado."
+        },
+        {
+          "code": "MRV-6160",
+          "name": "Ultimate Universe Earth-6160",
+          "publisher_id": "marvel",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+              "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+              "verification": "page_fetch",
+              "scope": "Ultimate moderno; não confundir Earth-1610."
+            }
+          ],
+          "editorial_note": "Ultimate moderno; não confundir Earth-1610."
+        }
+      ],
       "eras": [
         {
           "code": "MRV-KRAKOA",
@@ -521,6 +689,18 @@
           "excerpt": "Throughout the subsequent Krakoan Age, long-dead X-Men returned",
           "verification": "page_fetch",
           "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+          "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+          "verification": "page_fetch",
+          "scope": "Texto termina em Earth-616; vínculo por carta não verificado."
+        },
+        {
+          "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+          "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+          "verification": "page_fetch",
+          "scope": "Ultimate moderno; não confundir Earth-1610."
         }
       ],
       "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
@@ -568,7 +748,40 @@
       "publisher_ids": [
         "dynamite"
       ],
-      "universes": [],
+      "universes": [
+        {
+          "code": "VAMP-DYNAMITE",
+          "name": "Vampirella — quadrinhos Dynamite",
+          "publisher_id": "dynamite",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://dynamite.com/vampirella-vol.-7-4/",
+              "excerpt": "The immortal comics team of writer CHRISTOPHER PRIEST and artist ERGUN GUNDUZ",
+              "verification": "page_fetch",
+              "scope": "Série documentada, principal apenas como proposta local; não implica continuidade única de todas as publicações."
+            }
+          ],
+          "editorial_note": "Série documentada, principal apenas como proposta local; não implica continuidade única de todas as publicações."
+        },
+        {
+          "code": "VAMP-DARK-WORLD",
+          "name": "The Dark World",
+          "publisher_id": "dynamite",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://dynamite.com/vampirella-672/",
+              "excerpt": "the astral plane known as \"The Dark World\"",
+              "verification": "page_fetch",
+              "scope": "Plano astral, não comprovado como universo independente; proposta sujeita a revisão ou remoção."
+            }
+          ],
+          "editorial_note": "Plano astral, não comprovado como universo independente; proposta sujeita a revisão ou remoção."
+        }
+      ],
       "eras": [],
       "status": "PARTIAL",
       "evidence": [
@@ -577,6 +790,18 @@
           "excerpt": "Vampirella's crippling postpartum depression spirals into a psychotic break",
           "verification": "page_fetch",
           "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://dynamite.com/vampirella-vol.-7-4/",
+          "excerpt": "The immortal comics team of writer CHRISTOPHER PRIEST and artist ERGUN GUNDUZ",
+          "verification": "page_fetch",
+          "scope": "Série documentada, principal apenas como proposta local; não implica continuidade única de todas as publicações."
+        },
+        {
+          "url": "https://dynamite.com/vampirella-672/",
+          "excerpt": "the astral plane known as \"The Dark World\"",
+          "verification": "page_fetch",
+          "scope": "Plano astral, não comprovado como universo independente; proposta sujeita a revisão ou remoção."
         }
       ],
       "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
@@ -588,7 +813,24 @@
         "riot",
         "fortiche"
       ],
-      "universes": [],
+      "universes": [
+        {
+          "code": "ARC-RUNETERRA",
+          "name": "Runeterra — Arcane",
+          "publisher_id": "riot",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.riotgames.com/en/faq",
+              "excerpt": "Its Champions, regions, and stories appear across League of Legends, Wild Rift, Legends of Runeterra, Teamfight Tactics, 2XKO, Riftbound, and the animated series Arcane.",
+              "verification": "page_fetch",
+              "scope": "Código distinto por coleção: não afirmar que Arcane é um universo separado de Runeterra; revisão da continuidade por carta."
+            }
+          ],
+          "editorial_note": "Código distinto por coleção: não afirmar que Arcane é um universo separado de Runeterra; revisão da continuidade por carta."
+        }
+      ],
       "eras": [],
       "status": "PARTIAL",
       "evidence": [
@@ -597,6 +839,12 @@
           "excerpt": "Fortiche Production, the animation studio behind Arcane",
           "verification": "page_fetch",
           "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.riotgames.com/en/faq",
+          "excerpt": "Its Champions, regions, and stories appear across League of Legends, Wild Rift, Legends of Runeterra, Teamfight Tactics, 2XKO, Riftbound, and the animated series Arcane.",
+          "verification": "page_fetch",
+          "scope": "Código distinto por coleção: não afirmar que Arcane é um universo separado de Runeterra; revisão da continuidade por carta."
         }
       ],
       "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
@@ -625,7 +873,40 @@
       "publisher_ids": [
         "cartoon-network"
       ],
-      "universes": [],
+      "universes": [
+        {
+          "code": "BEN-CLASSIC",
+          "name": "Continuidade clássica Ben 10",
+          "publisher_id": "cartoon-network",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+              "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+              "verification": "page_fetch",
+              "scope": "Fonte secundária; título clássico como principal é proposta editorial; verificar fonte primária e cartas."
+            }
+          ],
+          "editorial_note": "Fonte secundária; título clássico como principal é proposta editorial; verificar fonte primária e cartas."
+        },
+        {
+          "code": "BEN-REBOOT-2016",
+          "name": "Ben 10 (2016) reboot",
+          "publisher_id": "cartoon-network",
+          "continuity_kind": "REBOOT",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+              "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+              "verification": "page_fetch",
+              "scope": "Fonte secundária, propõe continuidade distinta; verificar fonte primária."
+            }
+          ],
+          "editorial_note": "Fonte secundária, propõe continuidade distinta; verificar fonte primária."
+        }
+      ],
       "eras": [
         {
           "code": "BEN-OS",
@@ -655,6 +936,18 @@
           "excerpt": "BEN 10 ALIEN FORCE and all related characters and elements are trademarks of and © Cartoon Network.",
           "verification": "page_fetch",
           "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+          "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+          "verification": "page_fetch",
+          "scope": "Fonte secundária; título clássico como principal é proposta editorial; verificar fonte primária e cartas."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+          "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+          "verification": "page_fetch",
+          "scope": "Fonte secundária, propõe continuidade distinta; verificar fonte primária."
         }
       ],
       "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."

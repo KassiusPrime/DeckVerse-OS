@@ -9,3 +9,8 @@ class RegistryTest(unittest.TestCase):
  def test_invalid_completion(self):
   d={'collections':[{'collection_id':'COL-01-AOT','name':'A','publisher_ids':[],'universes':[],'eras':[],'evidence':[],'status':'COMPLETE'}],'publishers':[]}
   with self.assertRaises(ValueError):m.validate(d)
+
+ def test_publisher_slug(self):
+  for slug in ('Upper','bad_slug','-bad','bad-','bad--id','', 'ação'):
+   with self.subTest(slug=slug),self.assertRaises(ValueError):m.validate({'collections':[],'publishers':[{'id':slug}]})
+  self.assertEqual(m.validate({'collections':[],'publishers':[{'id':'dc-2026'}]})['publishers'],1)
