@@ -28,6 +28,11 @@ DO $$ DECLARE t text; r text; priv text; BEGIN
     IF has_table_privilege(r,'public.'||t,priv) THEN RAISE EXCEPTION 'privilege remains: % % %',r,t,priv; END IF;
    END LOOP;
    IF NOT has_table_privilege(r,'public.'||t,'SELECT') THEN RAISE EXCEPTION 'SELECT changed: % %',r,t; END IF;
+   IF t NOT IN ('admin_audit_log','economy_ledger','gacha_rolls','profiles','rosters') THEN
+    FOREACH priv IN ARRAY ARRAY['INSERT','UPDATE','DELETE'] LOOP
+     IF NOT has_table_privilege(r,'public.'||t,priv) THEN RAISE EXCEPTION 'DML changed: % % %',r,t,priv; END IF;
+    END LOOP;
+   END IF;
   END LOOP;
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname='public' AND tablename=t AND policyname='fixture_read') THEN RAISE EXCEPTION 'policy changed: %',t; END IF;
  END LOOP;
