@@ -103,7 +103,7 @@ export default function AcervoHome() {
                     <h2 className="text-sm font-black uppercase tracking-[.14em] text-foreground">{publisher}</h2>
                     <span className="font-mono text-xs text-muted-foreground">{items.length} coleções</span>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                     {items.map((collection) => {
                       const cover = collection.cover_url || collection.image_url;
                       const summary = collection.synopsis || collection.description;
@@ -113,7 +113,7 @@ export default function AcervoHome() {
                           to={`/acervo/${encodeURIComponent(collection.id)}`}
                           className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-xl"
                         >
-                          <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                          <div className="relative aspect-[2/3] overflow-hidden bg-muted">
                             {cover ? (
                               <img
                                 src={cover}

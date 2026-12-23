@@ -61,22 +61,23 @@ function CollectionGridCard({ collection, counts, meta }) {
   return (
     <Link
       to={collectionPath(collection)}
-      className="group relative flex min-h-[245px] flex-col justify-end overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-[0_24px_60px_rgba(0,0,0,.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
+      className="group relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card shadow-md transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_24px_60px_rgba(0,0,0,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
     >
-      <CollectionCover src={image} name={getName(collection)} className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.035]" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/10" />
-      <div className="relative z-10 p-5">
-        <div className="text-[11px] font-extrabold uppercase tracking-[.14em] text-primary/90">{meta?.publisher || collection.category || 'Coleção'}</div>
-        <div className="mt-1 flex items-end justify-between gap-3">
-          <h3 className="min-w-0 truncate text-xl font-black tracking-tight text-white">{getName(collection)}</h3>
-          <ChevronRight className="h-5 w-5 shrink-0 text-white/70 transition group-hover:translate-x-1 group-hover:text-primary" />
-        </div>
-        {summary && <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-white/75">{summary}</p>}
-        <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] font-bold text-white/85">
-          <span className="rounded-full bg-black/55 px-2.5 py-0.5 backdrop-blur">{counts.characters} pers.</span>
-          {counts.bosses > 0 && <span className="rounded-full bg-destructive/30 px-2.5 py-0.5 text-red-200 backdrop-blur">{counts.bosses} bosses</span>}
-          {counts.items > 0 && <span className="rounded-full bg-secondary/25 px-2.5 py-0.5 text-teal-200 backdrop-blur">{counts.items} itens</span>}
-          {counts.forms > 0 && <span className="rounded-full bg-black/55 px-2.5 py-0.5 backdrop-blur">{counts.forms} formas</span>}
+      <CollectionCover src={image} name={getName(collection)} className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/95" />
+      <div className="relative z-10 flex items-center justify-between gap-2 p-3">
+        <span className="truncate rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-primary backdrop-blur-md">
+          {meta?.publisher || collection.category || 'Coleção'}
+        </span>
+        <ChevronRight className="h-4 w-4 shrink-0 text-white/75 transition group-hover:translate-x-0.5 group-hover:text-primary" />
+      </div>
+      <div className="relative z-10 p-3.5 sm:p-4">
+        <h3 className="line-clamp-2 text-base font-black leading-tight tracking-tight text-white sm:text-lg">{getName(collection)}</h3>
+        {summary && <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-white/75">{summary}</p>}
+        <div className="mt-2.5 flex flex-wrap gap-1 text-[10px] font-bold text-white/90">
+          <span className="rounded-md bg-black/65 px-2 py-0.5 backdrop-blur-sm">{counts.characters} pers.</span>
+          {counts.bosses > 0 && <span className="rounded-md bg-destructive/40 px-2 py-0.5 text-red-100 backdrop-blur-sm">{counts.bosses} bosses</span>}
+          {counts.items > 0 && <span className="rounded-md bg-secondary/35 px-2 py-0.5 text-teal-100 backdrop-blur-sm">{counts.items} itens</span>}
         </div>
       </div>
     </Link>
@@ -143,6 +144,7 @@ export default function CollectionsHub() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get('search') || '');
   const [mediaTab, setMediaTab] = useState(() => searchParams.get('media') || 'all');
+  const [publisherFilter, setPublisherFilter] = useState('all');
   const [detailQuery, setDetailQuery] = useState('');
   const [metaFilter, setMetaFilter] = useState('all');
   const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') || 'characters');
@@ -194,14 +196,24 @@ export default function CollectionsHub() {
     return counts;
   }, [uniqueCollections]);
 
+  const availablePublishers = useMemo(() => {
+    if (mediaTab === 'all') return [];
+    const set = new Set();
+    for (const c of uniqueCollections) {
+      if (c._meta.tab === mediaTab && c._meta.publisher) set.add(c._meta.publisher);
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }, [uniqueCollections, mediaTab]);
+
   const filteredCollections = useMemo(() => {
     const needle = normalize(query);
     return uniqueCollections.filter((entry) => {
       if (mediaTab !== 'all' && entry._meta.tab !== mediaTab) return false;
+      if (publisherFilter !== 'all' && entry._meta.publisher !== publisherFilter) return false;
       if (!needle) return true;
       return [getName(entry), entry.id, entry.category, entry._meta.publisher, getSummary(entry)].some((value) => normalize(value).includes(needle));
     });
-  }, [uniqueCollections, query, mediaTab]);
+  }, [uniqueCollections, query, mediaTab, publisherFilter]);
 
   const groupedCollections = useMemo(() => {
     const map = new Map();
@@ -248,6 +260,7 @@ export default function CollectionsHub() {
 
   const chooseMediaTab = (tabId) => {
     setMediaTab(tabId);
+    setPublisherFilter('all');
     const next = new URLSearchParams(searchParams);
     if (tabId === 'all') next.delete('media');
     else next.set('media', tabId);
@@ -329,6 +342,36 @@ export default function CollectionsHub() {
                 );
               })}
             </div>
+
+            {availablePublishers.length > 1 && (
+              <div className="mt-3 flex gap-1.5 overflow-x-auto border-t border-border/50 pt-3 pb-1">
+                <button
+                  type="button"
+                  onClick={() => setPublisherFilter('all')}
+                  className={`shrink-0 rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
+                    publisherFilter === 'all'
+                      ? 'border-secondary bg-secondary/15 text-secondary'
+                      : 'border-border/70 bg-background/50 text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  Todas editoras / estúdios
+                </button>
+                {availablePublishers.map((pub) => (
+                  <button
+                    key={pub}
+                    type="button"
+                    onClick={() => setPublisherFilter(pub)}
+                    className={`shrink-0 rounded-lg border px-3 py-1.5 text-[11px] font-bold transition ${
+                      publisherFilter === pub
+                        ? 'border-secondary bg-secondary/15 text-secondary'
+                        : 'border-border/70 bg-background/50 text-muted-foreground hover:text-foreground'
+                    }`}
+                  >
+                    {pub}
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
 
           <div className="mt-5 flex items-center justify-between gap-3">
@@ -350,7 +393,7 @@ export default function CollectionsHub() {
                     <h2 className="text-xs font-black uppercase tracking-[.16em] text-foreground sm:text-sm">{publisher}</h2>
                     <span className="font-mono text-xs text-muted-foreground">{list.length} {list.length === 1 ? 'coleção' : 'coleções'}</span>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                     {list.map((collection) => (
                       <CollectionGridCard
                         key={collection.id || getName(collection)}
