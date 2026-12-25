@@ -4,12 +4,16 @@ import { collectionMatches, getEntityCollectionCode, slugifyCatalogName } from '
 const normalize = (value) => String(value ?? '').trim().toLowerCase();
 
 export function prettifyFormName(value = '') {
-  return String(value || '')
+  const raw = String(value || '').trim();
+  if (!raw) return 'Forma';
+  const hasExplicitFormatting = /[A-ZÀ-Ý]/.test(raw) && !raw.includes('_') && !/^form[_\s-]/i.test(raw);
+  if (hasExplicitFormatting) return raw.replace(/\s+/g, ' ');
+  return raw
     .replace(/^form[_\s-]*/i, '')
     .replace(/[_-]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+    .replace(/(^|[\s(/])(\p{L})/gu, (_, sep, letter) => `${sep}${letter.toUpperCase()}`);
 }
 
 function directImage(entity) {
@@ -53,6 +57,23 @@ function findLongestBaseEntity(entities = [], collectionCode, entityType, formSl
     }
   }
   return best;
+}
+
+function mergeFormRecords(current, incoming) {
+  const preferIncoming = current.sourceType === 'media-form' && incoming.sourceType !== 'media-form';
+  const primary = preferIncoming ? incoming : current;
+  const secondary = preferIncoming ? current : incoming;
+  return {
+    ...secondary,
+    ...primary,
+    image_url: primary.image_url || secondary.image_url || '',
+    synopsis: primary.synopsis || secondary.synopsis || '',
+    description: primary.description || secondary.description || '',
+    form_type: primary.form_type || secondary.form_type || primary.formType || secondary.formType || '',
+    era: primary.era || secondary.era || primary.version || secondary.version || '',
+    rarity: primary.rarity || secondary.rarity || '',
+    mediaRecordId: primary.mediaRecordId || secondary.mediaRecordId || null,
+  };
 }
 
 export function deriveCatalogForms(snapshot = {}) {
@@ -122,7 +143,7 @@ export function deriveCatalogForms(snapshot = {}) {
     const base = slugifyCatalogName(form.baseName || '');
     const key = `${code}|${form.entityType || 'character'}|${base}|${slug}`;
     const current = deduped.get(key);
-    if (!current || (!current.image_url && form.image_url)) deduped.set(key, form);
+    deduped.set(key, current ? mergeFormRecords(current, form) : form);
   }
 
   return [...deduped.values()].sort((a, b) => {
