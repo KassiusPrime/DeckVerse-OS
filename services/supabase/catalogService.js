@@ -1,7 +1,7 @@
 import { getSupabaseBrowserClient, isSupabaseConfigured } from './client.js';
 import { stripRetiredEntityStats } from '../../src/utils/catalogSynopsisPolicy.js';
 
-const RETIRED_PREFIXES = ['COL-05', 'COL-06'];
+const RETIRED_PREFIXES = ['COL-05'];
 const PAGE_SIZE = 250;
 const normalize = (value) => String(value || '').trim();
 const isRetired = (collectionId) => RETIRED_PREFIXES.some((prefix) => normalize(collectionId).toUpperCase().startsWith(prefix));
