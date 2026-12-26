@@ -1,3 +1,4 @@
+import ThemeSettingsPanel from "./src/components/ThemeSettingsPanel";
 import { db } from "@/deckverseClient";
 
 import React, { useState, useEffect, useRef } from "react";
@@ -415,6 +416,10 @@ export default function Settings() {
         </motion.div>
 
         <div className="space-y-6">
+        <div className="mb-6">
+          <ThemeSettingsPanel />
+        </div>
+
           {/* Language */}
           <section className="border border-border/40 bg-card/30 p-5">
             <div className="flex items-center gap-2 mb-4">
