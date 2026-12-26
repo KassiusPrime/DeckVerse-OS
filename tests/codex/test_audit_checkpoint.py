@@ -18,6 +18,23 @@ class AuditTests(unittest.TestCase):
         self.assertTrue(module.validate_entry('other', self.entry()))
         self.assertTrue(module.validate_entry('x.jpg', self.entry('HP ' + 'a' * 297)))
 
+    def test_narrative_terms_and_quantified_attributes(self):
+        narrative = 'Seu ataque rompe as muralhas; a defesa protege seus aliados. ' * 5
+        self.assertFalse(any('atributos' in x for x in module.validate_entry('x.jpg', self.entry(narrative))))
+        quantified = 'ataque: 42. ' + 'a' * 287 + '.'
+        self.assertTrue(any('atributos' in x for x in module.validate_entry('x.jpg', self.entry(quantified))))
+
+    def test_detailed_approval_and_empty_are_separate(self):
+        good = self.entry()
+        pending = dict(good, review_required=True)
+        approved = dict(good, review_required=False)
+        empty = dict(good, synopsis='', chars=0)
+        # Audit individually to avoid an intentional duplicate-text signal.
+        self.assertTrue(module.detailed_audit({'x.jpg': pending})['items']['x.jpg']['draft_awaiting_approval'])
+        self.assertTrue(module.detailed_audit({'x.jpg': approved})['items']['x.jpg']['completed_within_text_scope'])
+        self.assertTrue(module.detailed_audit({'x.jpg': empty})['items']['x.jpg']['empty_synopsis'])
+        self.assertFalse(module.detailed_audit({'x.jpg': empty})['items']['x.jpg']['completed_within_text_scope'])
+
     def test_duplicate_json_rejected(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / 'db.json'

@@ -1,3 +1,4 @@
+import { matchTeamQuery } from "./src/utils/catalogSearchIndex";
 import { db } from "@/deckverseClient";
 import React, { useState, useMemo, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -558,7 +559,11 @@ export default function Collections() {
           c.clan, c.family, c.house, c.origin, c.title,
           Array.isArray(c.tags) ? c.tags.join(" ") : c.tags
         ].filter(Boolean).join(" "));
-        matchesSearch = searchBlob.includes(q);
+        const matchedTeam = matchTeamQuery(searchQuery);
+        const matchesTeamAlias = matchedTeam
+          ? matchedTeam.terms.some((term) => searchBlob.includes(normSearch(term)))
+          : false;
+        matchesSearch = searchBlob.includes(q) || matchesTeamAlias;
       }
 
       const matchesPersonality = personalityFilter === "all" || (c.personality && c.personality.includes(personalityFilter));
@@ -574,6 +579,25 @@ export default function Collections() {
     });
   }, [rawCollectionCards, searchQuery, personalityFilter, identityFilter, originFilter, classFilter, narrativeRoleFilter, powerTypeFilter, rarityFilter, elementFilter]);
 
+  // Separação dinâmica por entity_type (Personagens / Transformações / Stands)
+  const collectionCharacters = useMemo(
+    () => collectionCards.filter((c) => !["transformation", "stand"].includes(String(c.entity_type || c.entityType || "").toLowerCase())),
+    [collectionCards]
+  );
+  const collectionTransformations = useMemo(
+    () => collectionCards.filter((c) => String(c.entity_type || c.entityType || "").toLowerCase() === "transformation"),
+    [collectionCards]
+  );
+  const collectionStands = useMemo(
+    () => collectionCards.filter((c) => String(c.entity_type || c.entityType || "").toLowerCase() === "stand"),
+    [collectionCards]
+  );
+  const activeSubTabCards = useMemo(() => {
+    if (collectionSubTab === "transformations") return collectionTransformations;
+    if (collectionSubTab === "stands") return collectionStands;
+    return collectionCharacters;
+  }, [collectionSubTab, collectionCharacters, collectionTransformations, collectionStands]);
+
   // Group collection cards hierarchically
   const groupedCollectionCards = useMemo(() => {
     const groups = {
@@ -584,7 +608,7 @@ export default function Collections() {
       Demais: []
     };
 
-    collectionCards.forEach(c => {
+    activeSubTabCards.forEach(c => {
       const role = c.narrative_role || "Coadjuvante";
       if (role === "Protagonista") groups.Protagonista.push(c);
       else if (role === "Antagonista") groups.Antagonista.push(c);
@@ -598,7 +622,7 @@ export default function Collections() {
     });
 
     return groups;
-  }, [collectionCards]);
+  }, [activeSubTabCards]);
 
   // Filtered collection bosses
   const collectionBosses = useMemo(() => {
@@ -863,8 +887,32 @@ export default function Collections() {
                     : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <User className="w-3.5 h-3.5" /> Personagens ({collectionCards.length})
+                <User className="w-3.5 h-3.5" /> Personagens ({collectionCharacters.length})
               </button>
+              {collectionTransformations.length > 0 && (
+                <button
+                  onClick={() => { soundEffects.playClick(); setCollectionSubTab("transformations"); }}
+                  className={`px-4 py-2 rounded-lg text-xs font-mono transition-all flex items-center gap-2 whitespace-nowrap ${
+                    collectionSubTab === "transformations"
+                      ? "bg-violet-950 border border-violet-500/40 text-violet-300 shadow-md"
+                      : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-violet-400" /> Transformações ({collectionTransformations.length})
+                </button>
+              )}
+              {collectionStands.length > 0 && (
+                <button
+                  onClick={() => { soundEffects.playClick(); setCollectionSubTab("stands"); }}
+                  className={`px-4 py-2 rounded-lg text-xs font-mono transition-all flex items-center gap-2 whitespace-nowrap ${
+                    collectionSubTab === "stands"
+                      ? "bg-amber-950 border border-amber-500/40 text-amber-300 shadow-md"
+                      : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  <Zap className="w-3.5 h-3.5 text-amber-400" /> Stands ({collectionStands.length})
+                </button>
+              )}
               <button
                 onClick={() => { soundEffects.playClick(); setCollectionSubTab("bosses"); }}
                 className={`px-4 py-2 rounded-lg text-xs font-mono transition-all flex items-center gap-2 whitespace-nowrap ${
@@ -888,7 +936,7 @@ export default function Collections() {
             </div>
 
             {/* Content for Characters Subtab */}
-            {collectionSubTab === "characters" && (
+            {["characters", "transformations", "stands"].includes(collectionSubTab) && (
               <div>
                 {/* Character Multi-Classification Filters Panel */}
                 <div className="bg-card/60 border border-border/50 rounded-xl p-4 mb-6">

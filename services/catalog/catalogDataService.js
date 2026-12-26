@@ -50,6 +50,8 @@ export async function loadCatalogSnapshot() {
       image_url: form.imageUrl, imageUrl: form.imageUrl,
       synopsis: form.synopsis || '', description: form.description || '', order: form.order,
       collectionCode: form.collectionId, baseName: form.baseName, baseEntityType: form.baseEntityType || 'character',
+      form_type: form.formType || form.form_type || '', formType: form.formType || form.form_type || '',
+      era: form.era || form.version || '', version: form.version || form.era || '',
     });
     formsByCard.set(String(form.cardId), list);
   }
@@ -61,6 +63,7 @@ export async function loadCatalogSnapshot() {
     rarity: entry.rarity, rarityReviewed: entry.rarityReviewed, role: entry.role,
     image_url: entry.imageUrl, imageUrl: entry.imageUrl,
     synopsis: entry.synopsis || '', lore: entry.description || '', description: entry.description || '',
+    era: entry.era || entry.version || '', version: entry.version || entry.era || '',
     forms: formsByCard.get(String(entry.id)) || [],
   }));
 

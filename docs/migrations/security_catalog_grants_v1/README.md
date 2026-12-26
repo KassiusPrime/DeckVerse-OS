@@ -1,0 +1,9 @@
+# Proposta isolada — NÃO aplicada
+
+Somente `collections`, `cards`, `card_forms`: revogar quatro privilégios diretos (TRUNCATE, TRIGGER, REFERENCES e MAINTAIN) de `anon` e `authenticated`, sem alterar SELECT, DML nem policies. O pré-voo lista ACLs explícitos de todas as tabelas public, PUBLIC, grantor e grant option, além de papéis/policies. RLS não controla TRUNCATE. Grants herdados, PUBLIC, ownership, dependências e SECURITY DEFINER exigem análise; a revogação direta não garante ausência de privilégio efetivo. Se houver privilégios por herança/PUBLIC, interromper e rever o plano.
+
+Rollback não é GRANT indiscriminado: salvar ACL original verificável, gerar restauração exata por grantor/privilégio/grantee/grant option, revisar, testar e solicitar autorização. `02_down.sql` interrompe propositalmente até esse procedimento. Aplicação futura requer aprovação explícita, backup e janela. Teste SQL modela SELECT e admin, mas não é a função real `app_private.is_admin()`; teste adicional com autenticação real é obrigatório. Teste é destrutivo em tabelas homônimas, embora transacional: executar **exclusivamente** em cluster local descartável isolado e banco vazio, com roles anon/authenticated criados; nunca produção. Teste não executado nesta sandbox.
+
+Consulta de produção, somente leitura: `information_schema.role_table_grants` retornou 180 linhas, 30 tabelas com os três privilégios diretos para cada um dos dois papéis, incluindo `economy_ledger`, `rosters`, `market_listings`, `profiles` e `game_settings`. Esse levantamento não mede privilégios efetivos herdados nem executa remediação. Ele requer revisão separada para as demais tabelas.
+
+Relato do usuário: em PostgreSQL 18.7, o teste anterior passou após adicionar a policy SELECT de administrador em memória. O usuário relatou que a versão endurecida com TRUNCATE e não-admin passou no PostgreSQL 18.7. A versão que inclui MAINTAIN ainda precisa ser executada em PostgreSQL real.

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -234,4 +232,79 @@ a[href^='/card/'] h3 {
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* === DECKVERSE THEME ENGINE (Material You / Cyber Dark / Manga) === */
+:root,
+[data-theme="cyber-dark"] {
+  --dv-bg: #030305;
+  --dv-surface: rgba(14, 17, 24, 0.88);
+  --dv-surface-elevated: rgba(20, 24, 34, 0.94);
+  --dv-border: rgba(0, 240, 255, 0.18);
+  --dv-accent: #00f0ff;
+  --dv-accent-secondary: #b400ff;
+  --dv-radius-card: 0.75rem;
+  --dv-radius-pill: 0.5rem;
+  --dv-blur: 10px;
+  --dv-wallpaper-scrim: 0.72;
+}
+
+[data-theme="material-you"] {
+  --dv-bg: #0f1116;
+  --dv-surface: color-mix(in srgb, var(--dv-accent) 8%, rgba(20, 22, 29, 0.82));
+  --dv-surface-elevated: color-mix(in srgb, var(--dv-accent) 14%, rgba(26, 29, 38, 0.90));
+  --dv-border: color-mix(in srgb, var(--dv-accent) 26%, transparent);
+  --dv-accent: #80d8ff;
+  --dv-accent-secondary: #d0bcff;
+  --dv-radius-card: 1.5rem;
+  --dv-radius-pill: 9999px;
+  --dv-blur: 18px;
+  --dv-wallpaper-scrim: 0.58;
+}
+
+[data-theme="manga"] {
+  --dv-bg: #f6f4ef;
+  --dv-surface: rgba(255, 255, 255, 0.95);
+  --dv-surface-elevated: #ffffff;
+  --dv-border: #111111;
+  --dv-accent: #ff2e4c;
+  --dv-accent-secondary: #111111;
+  --dv-radius-card: 0.25rem;
+  --dv-radius-pill: 0.25rem;
+  --dv-blur: 0px;
+  --dv-wallpaper-scrim: 0.15;
+}
+
+.dv-wallpaper-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.35s ease, opacity 0.3s ease;
+}
+
+.dv-wallpaper-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+      circle at top right,
+      color-mix(in srgb, var(--dv-accent) 14%, transparent),
+      transparent 48%
+    ),
+    rgba(6, 8, 13, var(--dv-wallpaper-scrim));
+  backdrop-filter: blur(var(--dv-wallpaper-blur, 0px));
+}
+
+.dv-glass-panel {
+  background: var(--dv-surface);
+  border: 1px solid var(--dv-border);
+  border-radius: var(--dv-radius-card);
+  backdrop-filter: blur(var(--dv-blur));
+  -webkit-backdrop-filter: blur(var(--dv-blur));
 }

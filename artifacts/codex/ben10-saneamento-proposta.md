@@ -1,0 +1,9 @@
+# Ben 10 — decisão e saneamento proposto, NÃO APLICAR
+
+Decisão editorial informada pelo usuário: identidades aprovadas `BEN10:boss:vilgax`, `BEN10:boss:albedo`, `BEN10:character:max_tennyson` e formas filhas de `card_col_04_ben10_1`, incluindo `BEN10:form:character:ben_tennyson:xlr8`. Nunca deletar legados. Preservar pai `card_col_04_ben10_1` e manter os legados 4, 6, 7, 9, 10 inativos.
+
+Consulta somente leitura: legados 5 (Vilgax) e 8 (XLR8) ativos; forma Xlr8 ativa ligada ao pai indicado. Para ambos, zero linhas em rosters, market_listings, discord_deck_cards e daily_market_purchases; também zero em card_equipment, gifts, discord_spawn_cards e busca textual das duas referências em JSON sender_assets/receiver_assets de trades. Consultas independentes, não snapshot consistente e podem estar sujeitas a RLS. `economy_ledger` não tem coluna card_id; correlação indireta por transaction_id/reason/source e referências adicionais ou fora do banco não foram auditadas. Zero observado não prova ausência de posse nem ausência de referências, e estados de mercado não foram classificados neste resultado vazio.
+
+Proposta futura condicional: após revisão de schema completo, referências inclusive indiretas/históricas, posse, caches e concorrência, backup verificado e autorização explícita: alterar somente `cards.is_active` true→false nos IDs 5 e 8 e `card_forms.name` Xlr8→XLR8 na forma exata. Comparar valores originais e abortar se divergirem; capturar linhas anteriores, usar transação e auditoria. Se houver posse/uso pendente, bloquear e definir tratamento não destrutivo específico. Jamais alterar inventário ou economia automaticamente.
+
+Rollback proposto: restaurar somente os valores capturados, mediante confirmação de que ainda são os valores aplicados (false e XLR8); abortar em conflito humano; não recriar nem deletar registros. Revalidar marketplace, rosters, caches e efeitos downstream antes e depois.

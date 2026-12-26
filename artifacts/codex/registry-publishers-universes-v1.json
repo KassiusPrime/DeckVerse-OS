@@ -1,0 +1,1577 @@
+{
+  "status": "PARTIAL",
+  "note": "Registro em quarentena, não é seed. Evidências verificadas sustentam apenas afirmações específicas; códigos são propostas locais; prioridades sem fontes completas continuam pendentes.",
+  "collections": [
+    {
+      "collection_id": "COL-01-AOT",
+      "name": "Attack on Titan",
+      "publisher_ids": [
+        "kodansha-usa"
+      ],
+      "universes": [
+        {
+          "code": "AOT-MAIN",
+          "name": "Attack on Titan — mangá",
+          "publisher_id": "kodansha-usa",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://kodansha.us/series/attack-on-titan/",
+              "excerpt": "The survivors took refuge behind giant walls.",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://kodansha.us/series/attack-on-titan/",
+          "excerpt": "The survivors took refuge behind giant walls.",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-01-BCL",
+      "name": "Black Clover",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-BER",
+      "name": "Berserk",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-BLC",
+      "name": "Bleach",
+      "publisher_ids": [
+        "viz-media"
+      ],
+      "universes": [
+        {
+          "code": "BLC-MAIN",
+          "name": "Bleach — mangá",
+          "publisher_id": "viz-media",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.viz.com/bleach",
+              "excerpt": "Part-time student, full-time Soul Reaper, Ichigo is one of the chosen few guardians of the afterlife.",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.viz.com/bleach",
+          "excerpt": "Part-time student, full-time Soul Reaper, Ichigo is one of the chosen few guardians of the afterlife.",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-01-CSM",
+      "name": "Chainsaw Man",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-DB",
+      "name": "Dragon Ball",
+      "publisher_ids": [
+        "viz-media"
+      ],
+      "universes": [
+        {
+          "code": "DB-MAIN",
+          "name": "Dragon Ball — mangá",
+          "publisher_id": "viz-media",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.viz.com/dragon-ball",
+              "excerpt": "Goku and friends battle intergalactic evil",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.viz.com/dragon-ball",
+          "excerpt": "Goku and friends battle intergalactic evil",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-01-DS",
+      "name": "Demon Slayer",
+      "publisher_ids": [
+        "viz-media"
+      ],
+      "universes": [
+        {
+          "code": "DS-MAIN",
+          "name": "Demon Slayer: Kimetsu no Yaiba",
+          "publisher_id": "viz-media",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.viz.com/demon-slayer-kimetsu-no-yaiba",
+              "excerpt": "In Taisho-era Japan, Tanjiro Kamado is a kindhearted boy who makes a living selling charcoal.",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.viz.com/demon-slayer-kimetsu-no-yaiba",
+          "excerpt": "In Taisho-era Japan, Tanjiro Kamado is a kindhearted boy who makes a living selling charcoal.",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "DS-MAIN: Demon Slayer; não confundir DSG-MAIN, Dark Souls cujo ID é COL-02-DS. VIZ é edição regional; outros direitos pendentes."
+    },
+    {
+      "collection_id": "COL-01-FATE",
+      "name": "Fate Series",
+      "publisher_ids": [
+        "type-moon"
+      ],
+      "universes": [
+        {
+          "code": "FATE-STAY-NIGHT",
+          "name": "Fate/stay night",
+          "publisher_id": "type-moon",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://typemoon.com/contents/index.html",
+              "excerpt": "Fate/stay night",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        },
+        {
+          "code": "FATE-PROTOTYPE",
+          "name": "Fate/Prototype",
+          "publisher_id": "type-moon",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://typemoon.com/contents/fate-prototype/",
+              "excerpt": "「Fate/stay night」の原型作品である「Fate/prototype」",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://typemoon.com/contents/index.html",
+          "excerpt": "Fate/stay night",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        },
+        {
+          "url": "https://typemoon.com/contents/fate-prototype/",
+          "excerpt": "「Fate/stay night」の原型作品である「Fate/prototype」",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Prototype é obra precursora, ALTERNATE é classificação editorial proposta, não afirma vínculo canônico; cada rota/obra e seus direitos carecem revisão."
+    },
+    {
+      "collection_id": "COL-01-FMA",
+      "name": "Fullmetal Alchemist",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-HXH",
+      "name": "Hunter x Hunter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-JJK",
+      "name": "Jujutsu Kaisen",
+      "publisher_ids": [
+        "viz-media"
+      ],
+      "universes": [
+        {
+          "code": "JJK-MAIN",
+          "name": "Jujutsu Kaisen — mangá",
+          "publisher_id": "viz-media",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.viz.com/jujutsu-kaisen",
+              "excerpt": "By acting to save his friends, Yuji Itadori is thrust into a demonic war!",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.viz.com/jujutsu-kaisen",
+          "excerpt": "By acting to save his friends, Yuji Itadori is thrust into a demonic war!",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-01-JOJO",
+      "name": "JoJo's Bizarre Adventure",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-MHA",
+      "name": "My Hero Academia",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-NRT",
+      "name": "Naruto",
+      "publisher_ids": [
+        "viz-media"
+      ],
+      "universes": [
+        {
+          "code": "NRT-MAIN",
+          "name": "Naruto — mangá",
+          "publisher_id": "viz-media",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.viz.com/naruto",
+              "excerpt": "The epic adventures of the world’s greatest ninja!",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.viz.com/naruto",
+          "excerpt": "The epic adventures of the world’s greatest ninja!",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-01-OP",
+      "name": "One Piece",
+      "publisher_ids": [
+        "viz-media"
+      ],
+      "universes": [
+        {
+          "code": "OP-MAIN",
+          "name": "One Piece — mangá",
+          "publisher_id": "viz-media",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.viz.com/one-piece",
+              "excerpt": "Join Monkey D. Luffy and his swashbuckling crew in their search for the ultimate treasure, the One Piece.",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.viz.com/one-piece",
+          "excerpt": "Join Monkey D. Luffy and his swashbuckling crew in their search for the ultimate treasure, the One Piece.",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-01-OPM",
+      "name": "One Punch Man",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-ROR",
+      "name": "Record of Ragnarok",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-SDS",
+      "name": "The Seven Deadly Sins",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-SL",
+      "name": "Solo Leveling",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-SS",
+      "name": "Saint Seiya",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-TG",
+      "name": "Tokyo Ghoul",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-TOG",
+      "name": "Tower of God",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-VS",
+      "name": "Vinland Saga",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-YGO",
+      "name": "Yu-Gi-Oh!",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-01-YYH",
+      "name": "Yu Yu Hakusho",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-BB",
+      "name": "Bloodborne",
+      "publisher_ids": [
+        "sony-interactive"
+      ],
+      "universes": [
+        {
+          "code": "BB-MAIN",
+          "name": "Bloodborne — Yharnam",
+          "publisher_id": "sony-interactive",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://blog.playstation.com/2014/06/10/bloodborne-coming-exclusively-to-ps4-in-2015-new-details/",
+              "excerpt": "Bloodborne takes place in an ancient, forgotten city called Yharnam",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://blog.playstation.com/2014/06/10/bloodborne-coming-exclusively-to-ps4-in-2015-new-details/",
+          "excerpt": "Bloodborne takes place in an ancient, forgotten city called Yharnam",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-02-CP77",
+      "name": "Cyberpunk 2077",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-DMC",
+      "name": "Devil May Cry",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-DS",
+      "name": "Dark Souls",
+      "publisher_ids": [
+        "bandai-namco"
+      ],
+      "universes": [
+        {
+          "code": "DSG-MAIN",
+          "name": "Dark Souls — Lordran",
+          "publisher_id": "bandai-namco",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://blog.playstation.com/2018/01/11/dark-souls-remastered-comes-to-ps4-may-25/",
+              "excerpt": "You can return to Lordran to re-experience the original Dark Souls",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://blog.playstation.com/2018/01/11/dark-souls-remastered-comes-to-ps4-may-25/",
+          "excerpt": "You can return to Lordran to re-experience the original Dark Souls",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "DSG-MAIN: Dark Souls, ID real COL-02-DS; não confundir DS-MAIN de Demon Slayer. Lordran é cenário do primeiro jogo; avaliar relação com demais jogos antes de atribuir cartas."
+    },
+    {
+      "collection_id": "COL-02-ER",
+      "name": "Elden Ring",
+      "publisher_ids": [
+        "fromsoftware"
+      ],
+      "universes": [
+        {
+          "code": "ER-MAIN",
+          "name": "Elden Ring — Lands Between",
+          "publisher_id": "fromsoftware",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://blog.playstation.com/2022/01/28/an-interview-with-fromsoftwares-hidetaka-miyazki/",
+              "excerpt": "The forlorn open world of the Lands Between invites players to explore in any direction.",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://blog.playstation.com/2022/01/28/an-interview-with-fromsoftwares-hidetaka-miyazki/",
+          "excerpt": "The forlorn open world of the Lands Between invites players to explore in any direction.",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Proposta parcial não é seed; publisher regional e continuidade de cada carta exigem verificação; não presumir direitos globais nem associações por nome."
+    },
+    {
+      "collection_id": "COL-02-FF",
+      "name": "Final Fantasy",
+      "publisher_ids": [
+        "square-enix"
+      ],
+      "universes": [
+        {
+          "code": "FF-VII",
+          "name": "Final Fantasy VII — Midgar",
+          "publisher_id": "square-enix",
+          "continuity_kind": "ANTHOLOGY_ENTRY",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.square-enix-games.com/en_US/news/final-fantasy-game-should-play-first",
+              "excerpt": "The story starts in Midgar, a city controlled by Shinra Inc",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        },
+        {
+          "code": "FF-XVI",
+          "name": "Final Fantasy XVI — Valisthea",
+          "publisher_id": "square-enix",
+          "continuity_kind": "ANTHOLOGY_ENTRY",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.square-enix-games.com/en_GB/news/final-fantasy-xvi-everything-you-need-to-know",
+              "excerpt": "The game is set in the realm of Valisthea.",
+              "verification": "page_fetch",
+              "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+            }
+          ]
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.square-enix-games.com/en_US/news/final-fantasy-game-should-play-first",
+          "excerpt": "The story starts in Midgar, a city controlled by Shinra Inc",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        },
+        {
+          "url": "https://www.square-enix-games.com/en_GB/news/final-fantasy-xvi-everything-you-need-to-know",
+          "excerpt": "The game is set in the realm of Valisthea.",
+          "verification": "page_fetch",
+          "scope": "Fonte comprova obra/cenário; código, classificação e vínculos por carta são propostas em quarentena."
+        }
+      ],
+      "editorial_note": "Antologia: entradas numeradas diferentes, sem universo MAIN compartilhado; FF-VII e FF-XVI são apenas início, outras entradas pendentes; nenhum default aprovado."
+    },
+    {
+      "collection_id": "COL-02-GOW",
+      "name": "God of War",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-LOL",
+      "name": "League of Legends",
+      "publisher_ids": [
+        "riot"
+      ],
+      "universes": [
+        {
+          "code": "LOL-RUNETERRA",
+          "name": "Runeterra",
+          "publisher_id": "riot",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.riotgames.com/en/faq",
+              "excerpt": "Runeterra is the fantasy universe behind League of Legends and several other Riot games and entertainment projects.",
+              "verification": "page_fetch",
+              "scope": "Mundo Runeterra; código principal local proposto, não classifica cartas."
+            }
+          ],
+          "editorial_note": "Mundo Runeterra; código principal local proposto, não classifica cartas."
+        },
+        {
+          "code": "LOL-STAR-GUARDIAN",
+          "name": "Star Guardian",
+          "publisher_id": "riot",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://support.riotgames.com/en-us/league-of-legends/events/universe-faq",
+              "excerpt": "alternate content like PROJECT and the Star Guardians",
+              "verification": "page_fetch",
+              "scope": "FAQ de 2019; confirmar atualidade e escopo das versões."
+            }
+          ],
+          "editorial_note": "FAQ de 2019; confirmar atualidade e escopo das versões."
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.riotgames.com/en/news/riot-games-announces-new-equity-investment-in-arcane-animation-studio-fortiche-production",
+          "excerpt": "Riot Games, the developer and publisher known for League of Legends",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.riotgames.com/en/faq",
+          "excerpt": "Runeterra is the fantasy universe behind League of Legends and several other Riot games and entertainment projects.",
+          "verification": "page_fetch",
+          "scope": "Mundo Runeterra; código principal local proposto, não classifica cartas."
+        },
+        {
+          "url": "https://support.riotgames.com/en-us/league-of-legends/events/universe-faq",
+          "excerpt": "alternate content like PROJECT and the Star Guardians",
+          "verification": "page_fetch",
+          "scope": "FAQ de 2019; confirmar atualidade e escopo das versões."
+        }
+      ],
+      "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
+    },
+    {
+      "collection_id": "COL-02-MH",
+      "name": "Monster Hunter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-MK",
+      "name": "Mortal Kombat",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-RE",
+      "name": "Resident Evil",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-SF",
+      "name": "Street Fighter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-SKR",
+      "name": "Skyrim",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-SONIC",
+      "name": "Sonic the Hedgehog",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-TLOU",
+      "name": "The Last of Us",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-WITCHER",
+      "name": "The Witcher",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-02-ZLD",
+      "name": "The Legend of Zelda",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-BOYS",
+      "name": "The Boys",
+      "publisher_ids": [
+        "dynamite"
+      ],
+      "universes": [
+        {
+          "code": "BOYS-COMICS",
+          "name": "The Boys — quadrinhos",
+          "publisher_id": "dynamite",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://dynamite.com/the-boys-11/",
+              "excerpt": "The most talked about comic of the year continues from Dynamite Entertainment",
+              "verification": "page_fetch",
+              "scope": "Ponto principal editorial proposto, não atribuição de todas as cartas."
+            }
+          ],
+          "editorial_note": "Ponto principal editorial proposto, não atribuição de todas as cartas."
+        },
+        {
+          "code": "BOYS-PRIME",
+          "name": "The Boys — série live action",
+          "publisher_id": "dynamite",
+          "continuity_kind": "ADAPTATION",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.aboutamazon.com/news/entertainment/the-boys-wildest-moments-episodes-prime-video",
+              "excerpt": "based on The New York Times best-selling comic of the same name by Garth Ennis and Darick Robertson",
+              "verification": "page_fetch",
+              "scope": "Adaptação é da Prime Video; publisher_id indica vínculo com quadrinhos, não autoria da série; revisar modelo de editora."
+            }
+          ],
+          "editorial_note": "Adaptação é da Prime Video; publisher_id indica vínculo com quadrinhos, não autoria da série; revisar modelo de editora."
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://dynamite.com/the-boys-11/",
+          "excerpt": "The most talked about comic of the year continues from Dynamite Entertainment",
+          "verification": "page_fetch",
+          "scope": "edição #11; não prova continuidade das cartas"
+        },
+        {
+          "url": "https://dynamite.com/the-boys-11/",
+          "excerpt": "The most talked about comic of the year continues from Dynamite Entertainment",
+          "verification": "page_fetch",
+          "scope": "Ponto principal editorial proposto, não atribuição de todas as cartas."
+        },
+        {
+          "url": "https://www.aboutamazon.com/news/entertainment/the-boys-wildest-moments-episodes-prime-video",
+          "excerpt": "based on The New York Times best-selling comic of the same name by Garth Ennis and Darick Robertson",
+          "verification": "page_fetch",
+          "scope": "Adaptação é da Prime Video; publisher_id indica vínculo com quadrinhos, não autoria da série; revisar modelo de editora."
+        }
+      ],
+      "editorial_note": "Edição da Dynamite verificada; séries, outras editoras e adaptações aguardam revisão."
+    },
+    {
+      "collection_id": "COL-03-DC",
+      "name": "DC Universe",
+      "publisher_ids": [
+        "dc"
+      ],
+      "universes": [
+        {
+          "code": "DC-EARTH-0",
+          "name": "Earth-0 / Prime Earth",
+          "publisher_id": "dc",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.dc.com/blog/2021/09/10/unlocking-the-history-of-the-multiverse",
+              "excerpt": "That would be Earth-0, or “Prime Earth.”",
+              "verification": "page_fetch",
+              "scope": "Fonte datada; não atribui todas as cartas da coleção automaticamente."
+            }
+          ],
+          "editorial_note": "Fonte datada; não atribui todas as cartas da coleção automaticamente."
+        },
+        {
+          "code": "DC-ABSOLUTE",
+          "name": "Absolute Universe",
+          "publisher_id": "dc",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.dc.com/allin",
+              "excerpt": "the dawn of a new world—the Absolute Universe",
+              "verification": "page_fetch",
+              "scope": "Distinção editorial do universo central; verificar personagem por personagem."
+            }
+          ],
+          "editorial_note": "Distinção editorial do universo central; verificar personagem por personagem."
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.dc.com/blog/2025-09-10/knight-life-a-history-of-ongoing-batman-titles",
+          "excerpt": "For the fourth time in DC history, we have a new Batman #1.",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.dc.com/blog/2021/09/10/unlocking-the-history-of-the-multiverse",
+          "excerpt": "That would be Earth-0, or “Prime Earth.”",
+          "verification": "page_fetch",
+          "scope": "Fonte datada; não atribui todas as cartas da coleção automaticamente."
+        },
+        {
+          "url": "https://www.dc.com/allin",
+          "excerpt": "the dawn of a new world—the Absolute Universe",
+          "verification": "page_fetch",
+          "scope": "Distinção editorial do universo central; verificar personagem por personagem."
+        }
+      ],
+      "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
+    },
+    {
+      "collection_id": "COL-03-DUNE",
+      "name": "Dune",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-GOT",
+      "name": "Game of Thrones",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-HP",
+      "name": "Harry Potter",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-LD",
+      "name": "Lady Death Universe",
+      "publisher_ids": [
+        "coffin",
+        "avatar",
+        "boundless"
+      ],
+      "universes": [
+        {
+          "code": "LD-COFFIN",
+          "name": "Coffin Comics Lady Death Universe",
+          "publisher_id": "coffin",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW"
+        },
+        {
+          "code": "LD-AVATAR-BOUNDLESS",
+          "name": "Avatar Press / Boundless Comics stories",
+          "publisher_id": "boundless",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW"
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://coffincomics.com/faq/",
+          "excerpt": "Lady Death stories were published by Avatar Press / Boundless Comics from 2004 to 2015.",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        }
+      ],
+      "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
+    },
+    {
+      "collection_id": "COL-03-LOTR",
+      "name": "The Lord of the Rings",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-MARVEL",
+      "name": "Marvel Comics Universe",
+      "publisher_ids": [
+        "marvel"
+      ],
+      "universes": [
+        {
+          "code": "MRV-616",
+          "name": "Earth-616",
+          "publisher_id": "marvel",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+              "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+              "verification": "page_fetch",
+              "scope": "Texto termina em Earth-616; vínculo por carta não verificado."
+            }
+          ],
+          "editorial_note": "Texto termina em Earth-616; vínculo por carta não verificado."
+        },
+        {
+          "code": "MRV-6160",
+          "name": "Ultimate Universe Earth-6160",
+          "publisher_id": "marvel",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+              "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+              "verification": "page_fetch",
+              "scope": "Ultimate moderno; não confundir Earth-1610."
+            }
+          ],
+          "editorial_note": "Ultimate moderno; não confundir Earth-1610."
+        }
+      ],
+      "eras": [
+        {
+          "code": "MRV-KRAKOA",
+          "name": "Krakoan Age",
+          "status": "PROPOSED_REVIEW"
+        }
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.marvel.com/articles/comics/krakoan-age-era-year-1-recap-summary",
+          "excerpt": "Throughout the subsequent Krakoan Age, long-dead X-Men returned",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+          "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+          "verification": "page_fetch",
+          "scope": "Texto termina em Earth-616; vínculo por carta não verificado."
+        },
+        {
+          "url": "https://www.marvel.com/articles/comics/meet-the-ultimates-the-heroes-of-the-new-ultimate-universe",
+          "excerpt": "The new Ultimate Universe, Earth-6160, continues to grow with new heroes and villains, each putting a unique twist on their iconic counterparts from the main Marvel Universe,",
+          "verification": "page_fetch",
+          "scope": "Ultimate moderno; não confundir Earth-1610."
+        }
+      ],
+      "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
+    },
+    {
+      "collection_id": "COL-03-SW",
+      "name": "Star Wars",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-03-TF",
+      "name": "Transformers",
+      "publisher_ids": [
+        "skybound",
+        "image"
+      ],
+      "universes": [
+        {
+          "code": "TF-ENERGON-SKYBOUND",
+          "name": "Energon Universe",
+          "publisher_id": "skybound",
+          "continuity_kind": "ALTERNATE",
+          "status": "PROPOSED_REVIEW"
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.skybound.com/article/superstars-robert-kirkman-and-dan-mora-begin-a-new-transformers-era-with",
+          "excerpt": "TRANSFORMERS is the cornerstone of the Energon Universe",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        }
+      ],
+      "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
+    },
+    {
+      "collection_id": "COL-03-VAMP",
+      "name": "Vampirella Universe",
+      "publisher_ids": [
+        "dynamite"
+      ],
+      "universes": [
+        {
+          "code": "VAMP-DYNAMITE",
+          "name": "Vampirella — quadrinhos Dynamite",
+          "publisher_id": "dynamite",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://dynamite.com/vampirella-vol.-7-4/",
+              "excerpt": "The immortal comics team of writer CHRISTOPHER PRIEST and artist ERGUN GUNDUZ",
+              "verification": "page_fetch",
+              "scope": "Série documentada, principal apenas como proposta local; não implica continuidade única de todas as publicações."
+            }
+          ],
+          "editorial_note": "Série documentada, principal apenas como proposta local; não implica continuidade única de todas as publicações."
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://dynamite.com/vampirella-vol.-7-4/",
+          "excerpt": "Vampirella's crippling postpartum depression spirals into a psychotic break",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://dynamite.com/vampirella-vol.-7-4/",
+          "excerpt": "The immortal comics team of writer CHRISTOPHER PRIEST and artist ERGUN GUNDUZ",
+          "verification": "page_fetch",
+          "scope": "Série documentada, principal apenas como proposta local; não implica continuidade única de todas as publicações."
+        }
+      ],
+      "editorial_note": "Dark World é um plano astral interno; removido como universo separado por decisão editorial. Revisão de continuidades editoriais permanece pendente."
+    },
+    {
+      "collection_id": "COL-04-ARC",
+      "name": "Arcane",
+      "publisher_ids": [
+        "riot",
+        "fortiche"
+      ],
+      "universes": [
+        {
+          "code": "ARC-RUNETERRA",
+          "name": "Runeterra — Arcane",
+          "publisher_id": "riot",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://www.riotgames.com/en/faq",
+              "excerpt": "Its Champions, regions, and stories appear across League of Legends, Wild Rift, Legends of Runeterra, Teamfight Tactics, 2XKO, Riftbound, and the animated series Arcane.",
+              "verification": "page_fetch",
+              "scope": "Código distinto por coleção: não afirmar que Arcane é um universo separado de Runeterra; revisão da continuidade por carta."
+            }
+          ],
+          "editorial_note": "Código distinto por coleção: não afirmar que Arcane é um universo separado de Runeterra; revisão da continuidade por carta."
+        }
+      ],
+      "eras": [],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.riotgames.com/en/news/riot-games-announces-new-equity-investment-in-arcane-animation-studio-fortiche-production",
+          "excerpt": "Fortiche Production, the animation studio behind Arcane",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://www.riotgames.com/en/faq",
+          "excerpt": "Its Champions, regions, and stories appear across League of Legends, Wild Rift, Legends of Runeterra, Teamfight Tactics, 2XKO, Riftbound, and the animated series Arcane.",
+          "verification": "page_fetch",
+          "scope": "Código distinto por coleção: não afirmar que Arcane é um universo separado de Runeterra; revisão da continuidade por carta."
+        }
+      ],
+      "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
+    },
+    {
+      "collection_id": "COL-04-AT",
+      "name": "Hora de Aventura",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-ATLA",
+      "name": "Avatar: The Last Airbender",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-BEN10",
+      "name": "Ben 10",
+      "publisher_ids": [
+        "cartoon-network"
+      ],
+      "universes": [
+        {
+          "code": "BEN-CLASSIC",
+          "name": "Continuidade clássica Ben 10",
+          "publisher_id": "cartoon-network",
+          "continuity_kind": "MAIN",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+              "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+              "verification": "page_fetch",
+              "scope": "Fonte secundária; título clássico como principal é proposta editorial; verificar fonte primária e cartas."
+            }
+          ],
+          "editorial_note": "Fonte secundária; título clássico como principal é proposta editorial; verificar fonte primária e cartas."
+        },
+        {
+          "code": "BEN-REBOOT-2016",
+          "name": "Ben 10 (2016) reboot",
+          "publisher_id": "cartoon-network",
+          "continuity_kind": "REBOOT",
+          "status": "PROPOSED_REVIEW",
+          "evidence": [
+            {
+              "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+              "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+              "verification": "page_fetch",
+              "scope": "Fonte secundária, propõe continuidade distinta; verificar fonte primária."
+            }
+          ],
+          "editorial_note": "Fonte secundária, propõe continuidade distinta; verificar fonte primária."
+        }
+      ],
+      "eras": [
+        {
+          "code": "BEN-OS",
+          "name": "Ben 10",
+          "status": "PROPOSED_REVIEW"
+        },
+        {
+          "code": "BEN-AF",
+          "name": "Ben 10 Alien Force",
+          "status": "PROPOSED_REVIEW"
+        },
+        {
+          "code": "BEN-UA",
+          "name": "Ben 10 Ultimate Alien",
+          "status": "PROPOSED_REVIEW"
+        },
+        {
+          "code": "BEN-OV",
+          "name": "Ben 10 Omniverse",
+          "status": "PROPOSED_REVIEW"
+        }
+      ],
+      "status": "PARTIAL",
+      "evidence": [
+        {
+          "url": "https://www.cartoonnetwork.com/legal/trademark.html",
+          "excerpt": "BEN 10 ALIEN FORCE and all related characters and elements are trademarks of and © Cartoon Network.",
+          "verification": "page_fetch",
+          "scope": "somente trecho; não prova demais associações"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+          "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+          "verification": "page_fetch",
+          "scope": "Fonte secundária; título clássico como principal é proposta editorial; verificar fonte primária e cartas."
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Ben_10_(2016_TV_series)",
+          "excerpt": "The series is served as a parallel world, and unlike previous Ben 10 shows, it is set in a different continuity.",
+          "verification": "page_fetch",
+          "scope": "Fonte secundária, propõe continuidade distinta; verificar fonte primária."
+        }
+      ],
+      "editorial_note": "Vínculos e códigos em quarentena; origem das cartas, continuidade e papel editorial ainda exigem revisão."
+    },
+    {
+      "collection_id": "COL-04-CASTLEVANIA",
+      "name": "Castlevania",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-HAZBIN",
+      "name": "Hazbin Hotel",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    },
+    {
+      "collection_id": "COL-04-INV",
+      "name": "Invencível",
+      "publisher_ids": [],
+      "universes": [],
+      "eras": [],
+      "status": "NOT_AUDITED",
+      "evidence": []
+    }
+  ],
+  "publishers": [
+    {
+      "id": "cartoon-network",
+      "name": "Cartoon Network",
+      "kind": "network",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "dc",
+      "name": "DC",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "marvel",
+      "name": "Marvel",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "coffin",
+      "name": "Coffin Comics",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar Press",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "boundless",
+      "name": "Boundless Comics",
+      "kind": "imprint",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "skybound",
+      "name": "Skybound",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "image",
+      "name": "Image Comics",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "riot",
+      "name": "Riot Games",
+      "kind": "studio",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "fortiche",
+      "name": "Fortiche Production",
+      "kind": "studio",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "dynamite",
+      "name": "Dynamite Entertainment",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "viz-media",
+      "name": "VIZ Media",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "kodansha-usa",
+      "name": "Kodansha USA",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "square-enix",
+      "name": "Square Enix",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "bandai-namco",
+      "name": "Bandai Namco Entertainment",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "fromsoftware",
+      "name": "FromSoftware",
+      "kind": "studio",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "sony-interactive",
+      "name": "Sony Interactive Entertainment",
+      "kind": "publisher",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "id": "type-moon",
+      "name": "TYPE-MOON",
+      "kind": "studio",
+      "status": "PROPOSED_REVIEW"
+    }
+  ],
+  "collection_publishers": [
+    {
+      "collection_id": "COL-02-LOL",
+      "publisher_id": "riot",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-BOYS",
+      "publisher_id": "dynamite",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-DC",
+      "publisher_id": "dc",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-LD",
+      "publisher_id": "coffin",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-LD",
+      "publisher_id": "avatar",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-LD",
+      "publisher_id": "boundless",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-MARVEL",
+      "publisher_id": "marvel",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-TF",
+      "publisher_id": "skybound",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-TF",
+      "publisher_id": "image",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-03-VAMP",
+      "publisher_id": "dynamite",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-04-ARC",
+      "publisher_id": "riot",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-04-ARC",
+      "publisher_id": "fortiche",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-04-BEN10",
+      "publisher_id": "cartoon-network",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-DS",
+      "publisher_id": "viz-media",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-02-DS",
+      "publisher_id": "bandai-namco",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-DB",
+      "publisher_id": "viz-media",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-OP",
+      "publisher_id": "viz-media",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-NRT",
+      "publisher_id": "viz-media",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-BLC",
+      "publisher_id": "viz-media",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-JJK",
+      "publisher_id": "viz-media",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-AOT",
+      "publisher_id": "kodansha-usa",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-01-FATE",
+      "publisher_id": "type-moon",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-02-ER",
+      "publisher_id": "fromsoftware",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-02-BB",
+      "publisher_id": "sony-interactive",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    },
+    {
+      "collection_id": "COL-02-FF",
+      "publisher_id": "square-enix",
+      "role": "UNDETERMINED_REVIEW",
+      "status": "PROPOSED_REVIEW"
+    }
+  ]
+}
