@@ -205,8 +205,17 @@ export default function CardDetail() {
         <div className="grid gap-7 lg:grid-cols-[minmax(0,460px)_1fr] lg:gap-10">
           <section>
             <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_70px_rgba(0,0,0,.28)]">
-              <div className="relative aspect-[4/5] bg-muted">
-                {image ? (
+              <div className="relative aspect-[2/3] bg-muted">
+                {forms.length === 1 && !selectedForm?.locked && (entity.image_url || entity.imageUrl || playerArtwork?.effective_url) && forms[0]?.image ? (
+                  <FlipCardImage
+                    frontImage={playerArtwork?.effective_url || entity.image_url || entity.imageUrl || ''}
+                    frontName={getName(entity)}
+                    frontBadge="Forma Base"
+                    backImage={forms[0].image}
+                    backName={forms[0].name}
+                    backBadge={forms[0].formType || "Transformação"}
+                  />
+                ) : image ? (
                   <img
                     key={`${selectedFormId}-${image}`}
                     src={image}
