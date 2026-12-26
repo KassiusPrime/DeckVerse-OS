@@ -13,10 +13,59 @@ export const MATERIAL_SEEDS = [
 const DEFAULT_PREFS = {
   theme: "material-you", // "material-you" | "cyber-dark" | "manga"
   seedHex: "#80d8ff",
+  autoSeedFromWallpaper: true,
   wallpaperUrl: "",
   wallpaperScrim: 0.62,
   wallpaperBlur: 4,
 };
+
+function rgbToHex(r, g, b) {
+  return (
+    "#" +
+    [r, g, b]
+      .map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0"))
+      .join("")
+  );
+}
+
+function extractDominantColor(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 16;
+        canvas.height = 16;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return resolve(null);
+        ctx.drawImage(img, 0, 0, 16, 16);
+        const data = ctx.getImageData(0, 0, 16, 16).data;
+        let r = 0, g = 0, b = 0, count = 0;
+        for (let i = 0; i < data.length; i += 4) {
+          const a = data[i + 3];
+          if (a < 128) continue;
+          const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          if (lum < 25 || lum > 235) continue; // ignora preto/branco puros
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          count += 1;
+        }
+        if (!count) return resolve(null);
+        // Clareia levemente para garantir contraste bom no dark mode
+        const rr = Math.min(245, r / count + 32);
+        const gg = Math.min(245, g / count + 32);
+        const bb = Math.min(245, b / count + 32);
+        resolve(rgbToHex(rr, gg, bb));
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
 
 const ThemeContext = createContext(null);
 
@@ -47,6 +96,19 @@ export function ThemeProvider({ children }) {
       // ignora se o localStorage estiver cheio por imagem grande
     }
   }, [prefs]);
+
+  useEffect(() => {
+    if (!prefs.wallpaperUrl || !prefs.autoSeedFromWallpaper || prefs.theme !== "material-you") return;
+    let cancelled = false;
+    extractDominantColor(prefs.wallpaperUrl).then((hex) => {
+      if (!cancelled && hex && hex !== prefs.seedHex) {
+        setPrefs((prev) => ({ ...prev, seedHex: hex }));
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [prefs.wallpaperUrl, prefs.autoSeedFromWallpaper, prefs.theme]);
 
   const updatePrefs = (patch) => setPrefs((prev) => ({ ...prev, ...patch }));
   const clearWallpaper = () => updatePrefs({ wallpaperUrl: "" });
