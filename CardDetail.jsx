@@ -22,7 +22,6 @@ import { loadCatalogSnapshot } from './services/catalog/catalogDataService.js';
 import { deriveCatalogForms } from './services/catalog/catalogFormsService.js';
 import { getMyCardArtwork, getMyCardOwnership } from './services/supabase/playerArtworkService.js';
 import PlayerCardArtworkEditor from './src/components/player/PlayerCardArtworkEditor.jsx';
-import FlipCardImage from "@/components/wiki/FlipCardImage";
 
 const getName = (entity) => entity?.name || entity?.title || 'Sem nome';
 const getRarity = (entity) => String(entity?.rarity || '').toUpperCase();
