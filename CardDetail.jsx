@@ -483,7 +483,7 @@ function Loading() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,460px)_1fr] lg:px-8">
-        <div className="aspect-[4/5] animate-pulse rounded-3xl border border-border bg-card" />
+        <div className="aspect-[2/3] animate-pulse rounded-3xl border border-border bg-card" />
         <div className="space-y-4">
           <div className="h-10 w-2/3 animate-pulse rounded-xl bg-card" />
           <div className="h-5 w-1/3 animate-pulse rounded-xl bg-card" />

@@ -41,7 +41,7 @@ function EntityCard({ entity, type, onOpen }) {
   const formsCount = type === 'characters' && Array.isArray(entity?.forms) ? entity.forms.length : 0;
   return (
     <button type="button" onClick={() => onOpen(entity)} className="group overflow-hidden rounded-2xl border border-border/80 bg-card text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-[0_18px_50px_rgba(0,0,0,.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70">
-      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+      <div className="relative aspect-[2/3] overflow-hidden bg-muted">
         {image ? <img src={image} alt={name} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.025]" /> : <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_top,hsl(var(--primary)/.16),transparent_64%)]"><ImageOff className="h-8 w-8 text-muted-foreground/25" /></div>}
         <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/92 via-black/38 to-transparent" />
         <div className="absolute left-2.5 top-2.5"><RarityPill entity={entity} /></div>
@@ -131,7 +131,7 @@ export default function Catalog({ initialType }) {
         </section>
 
         <section className="mt-6">
-          {snapshotQuery.isLoading ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">{Array.from({ length: 12 }).map((_, index) => <div key={index} className="aspect-[4/5] animate-pulse rounded-2xl border border-border bg-card" />)}</div> : filteredEntities.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">{filteredEntities.map((entity) => <EntityCard key={entity.id} entity={entity} type={type} onOpen={setSelectedEntity} />)}</div> : <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-dashed border-border bg-card/45 px-6 text-center text-sm text-muted-foreground">Nenhum resultado encontrado.</div>}
+          {snapshotQuery.isLoading ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">{Array.from({ length: 12 }).map((_, index) => <div key={index} className="aspect-[2/3] animate-pulse rounded-2xl border border-border bg-card" />)}</div> : filteredEntities.length ? <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">{filteredEntities.map((entity) => <EntityCard key={entity.id} entity={entity} type={type} onOpen={setSelectedEntity} />)}</div> : <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-dashed border-border bg-card/45 px-6 text-center text-sm text-muted-foreground">Nenhum resultado encontrado.</div>}
         </section>
       </main>
       <EntityDrawer entity={selectedEntity} type={type} onClose={() => setSelectedEntity(null)} />

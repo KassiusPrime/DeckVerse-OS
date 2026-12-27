@@ -44,7 +44,7 @@ export default function CardListItem({ card, isOwned = false, index = 0 }) {
         </div>
 
         {/* Clean Front Visual: Image */}
-        <div className={`aspect-[3/4] bg-muted/20 overflow-hidden relative ${!isOwned ? "brightness-[0.9] contrast-[0.98]" : ""}`}>
+        <div className={`aspect-[2/3] bg-muted/20 overflow-hidden relative ${!isOwned ? "brightness-[0.9] contrast-[0.98]" : ""}`}>
           {displayImage ? (
             <img
               src={displayImage}

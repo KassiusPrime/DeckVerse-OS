@@ -103,7 +103,7 @@ function AssetCard({ entity, kind }) {
             : 'border-border/80 hover:border-primary/50'
       }`}
     >
-      <div className="relative aspect-[3/4] overflow-hidden bg-muted">
+      <div className="relative aspect-[2/3] overflow-hidden bg-muted">
         <Media
           src={image}
           alt={name}

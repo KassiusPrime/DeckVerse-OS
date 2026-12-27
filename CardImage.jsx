@@ -56,7 +56,7 @@ export default function CardImage({ imageUrl, name, rarity = "Common", entityTyp
       {/* Dynamic ambient glow */}
       <div className={`absolute -inset-3 rounded-2xl bg-gradient-to-br from-primary/20 via-accent/10 to-transparent blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-300`} />
 
-      <div className={`relative rounded-xl overflow-hidden border-2 ${border} shadow-2xl ${glow} aspect-[3/4] bg-card/80 backdrop-blur-sm`}>
+      <div className={`relative rounded-xl overflow-hidden border-2 ${border} shadow-2xl ${glow} aspect-[2/3] bg-card/80 backdrop-blur-sm`}>
         
         {/* Cyber Vector Scanline overlay */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%)] bg-[length:100%_4px] z-10 pointer-events-none opacity-20" />
