@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Layers, Search, Sparkles, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Search, Sparkles, X } from 'lucide-react';
 import OmnitrixEmblem, { getOmnitrixMeta } from './OmnitrixEmblem';
 
 export default function Omnitrix3DGallery({

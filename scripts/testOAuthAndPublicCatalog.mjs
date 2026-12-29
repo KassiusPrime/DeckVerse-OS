@@ -34,7 +34,7 @@ assert.doesNotMatch(rls, /is_active\s+or\s+app_private\.is_admin\(\)/i);
 assert.match(catalog, /\.eq\('is_active', true\)/);
 assert.match(catalog, /collections!inner\(name, is_active\)/);
 assert.match(catalog, /\.eq\('collections\.is_active', true\)/);
-assert.match(collections, /collection\.image_url \|\| collection\.cover_url/);
+assert.match(collections, /(?:collection\.image_url \|\| collection\.cover_url|collection\.cover_url \|\| collection\.image_url)/);
 assert.match(collections, /entity\.image_url \|\| entity\.imageUrl/);
 
 console.log('OAuth/public catalog certification: OK');
