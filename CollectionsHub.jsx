@@ -9,6 +9,7 @@ import { CATALOG_TABS, resolveCollectionMeta } from './src/data/catalogTaxonomy.
 
 const PAGE_SIZE = 48;
 const normalize = (value) => String(value ?? '').trim().toLowerCase();
+const normSearch = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const getName = (entity) => entity?.name || entity?.title || 'Sem nome';
 const getSummary = (entity) => entity?.synopsis || entity?.description || '';
 const alphaCompare = (a, b) => getName(a).localeCompare(getName(b), 'pt-BR', { sensitivity: 'base', numeric: true });
@@ -206,23 +207,44 @@ export default function CollectionsHub() {
   }, [uniqueCollections, mediaTab]);
 
   const filteredCollections = useMemo(() => {
-    const needle = normalize(query);
+    const tokens = normSearch(query).split(/\s+/).filter(Boolean);
     return uniqueCollections.filter((entry) => {
       if (mediaTab !== 'all' && entry._meta.tab !== mediaTab) return false;
       if (publisherFilter !== 'all' && entry._meta.publisher !== publisherFilter) return false;
-      if (!needle) return true;
-      return [getName(entry), entry.id, entry.category, entry._meta.publisher, getSummary(entry)].some((value) => normalize(value).includes(needle));
+      if (!tokens.length) return true;
+      const haystack = normSearch(
+        [getName(entry), entry.id, entry.media_type, entry.universe_slug, entry.category, entry._meta.publisher, getSummary(entry)]
+          .filter(Boolean)
+          .join(' ')
+      );
+      return tokens.every((token) => haystack.includes(token));
     });
   }, [uniqueCollections, query, mediaTab, publisherFilter]);
 
   const groupedCollections = useMemo(() => {
+    const tabLabels = new Map(CATALOG_TABS.map((t) => [t.id || t.key, t.label]));
+    const order = [
+      'Animes & Mangás',
+      'Games',
+      'HQs & Quadrinhos',
+      'Animações',
+      'Séries & Cinema',
+      'Literatura, Mitologia & História',
+    ];
     const map = new Map();
     for (const col of filteredCollections) {
-      const pub = col._meta.publisher || 'Outros';
-      if (!map.has(pub)) map.set(pub, []);
-      map.get(pub).push(col);
+      const group = col.media_type || tabLabels.get(col._meta.tab) || 'Outros';
+      if (!map.has(group)) map.set(group, []);
+      map.get(group).push(col);
     }
-    return [...map.entries()].sort(([a], [b]) => a.localeCompare(b, 'pt-BR'));
+    return [...map.entries()].sort(([a], [b]) => {
+      const ia = order.indexOf(a);
+      const ib = order.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return a.localeCompare(b, 'pt-BR');
+    });
   }, [filteredCollections]);
 
   const selectedCharacters = useMemo(() => selectedCollection ? characters.filter((entity) => collectionMatches(entity, selectedCollection)).sort(alphaCompare) : [], [characters, selectedCollection]);
