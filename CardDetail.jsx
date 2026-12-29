@@ -23,6 +23,8 @@ import { deriveCatalogForms } from './services/catalog/catalogFormsService.js';
 import { getMyCardArtwork, getMyCardOwnership } from './services/supabase/playerArtworkService.js';
 import PlayerCardArtworkEditor from './src/components/player/PlayerCardArtworkEditor.jsx';
 import FlipCardImage from "./src/components/wiki/FlipCardImage";
+import Omnitrix3DGallery from "./Omnitrix3DGallery";
+import { fetchCardFormsAndLinkedItem } from "./services/catalog/cardFormsSupabase.js";
 
 const getName = (entity) => entity?.name || entity?.title || 'Sem nome';
 const getRarity = (entity) => String(entity?.rarity || '').toUpperCase();
@@ -157,9 +159,35 @@ export default function CardDetail() {
   }, [id]);
 
   if (snapshotQuery.isLoading) return <Loading />;
+  const dbFormsQuery = useQuery({
+    queryKey: ['card-forms-db', entity?.id],
+    queryFn: () => fetchCardFormsAndLinkedItem(entity),
+    enabled: Boolean(entity?.id),
+    staleTime: 60000,
+  });
+  const dbForms = dbFormsQuery.data?.dbForms || [];
+  const linkedItem = dbFormsQuery.data?.linkedItem || null;
+  const mergedForms = useMemo(() => {
+    const seen = new Set();
+    const out = [];
+    for (const f of dbForms) {
+      if (f?.id && !seen.has(f.id)) {
+        seen.add(f.id);
+        out.push({ ...f, image: f.image_url || f.image || '', formType: f.form_type || f.formType || 'Transformação', locked: false });
+      }
+    }
+    for (const f of forms) {
+      if (f?.id && !seen.has(f.id)) {
+        seen.add(f.id);
+        out.push(f);
+      }
+    }
+    return out;
+  }, [dbForms, forms]);
+
   if (!entity) return <NotFound />;
 
-  const selectedForm = selectedFormId === 'base' ? null : forms.find((form) => form.id === selectedFormId) || null;
+  const selectedForm = selectedFormId === 'base' ? null : mergedForms.find((form) => form.id === selectedFormId) || null;
   const playerArtwork = artworkQuery.data;
   const image = selectedForm?.image || playerArtwork?.effective_url || entity.image_url || entity.imageUrl || '';
   const activeLabel = selectedForm?.name || 'Base';
@@ -206,7 +234,16 @@ export default function CardDetail() {
           <section>
             <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_70px_rgba(0,0,0,.28)]">
               <div className="relative aspect-[2/3] bg-muted">
-                {forms.length === 1 && !selectedForm?.locked && (entity.image_url || entity.imageUrl || playerArtwork?.effective_url) && forms[0]?.image ? (
+                {(mergedForms.length > 1 || entity.emblem_variant || linkedItem) ? (
+                  <Omnitrix3DGallery
+                    card={entity}
+                    forms={mergedForms}
+                    linkedItem={linkedItem}
+                    selectedForm={selectedForm}
+                    currentImage={image}
+                    onSelectForm={(form) => setSelectedFormId(form ? form.id : 'base')}
+                  />
+                ) : forms.length === 1 && !selectedForm?.locked && (entity.image_url || entity.imageUrl || playerArtwork?.effective_url) && forms[0]?.image ? (
                   <FlipCardImage
                     frontImage={playerArtwork?.effective_url || entity.image_url || entity.imageUrl || ''}
                     frontName={getName(entity)}

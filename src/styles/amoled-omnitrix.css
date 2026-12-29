@@ -1,0 +1,62 @@
+/* ===== DECKVERSE OS — TEMA AMOLED TRUE BLACK (#000000) ===== */
+:root,
+html[data-theme="material-you"],
+body {
+  --background: 0 0% 0%;
+  --card: 220 28% 4%;
+  --popover: 220 30% 5%;
+  --muted: 220 20% 9%;
+  --border: 220 18% 14%;
+  background-color: #000000 !important;
+}
+
+.bg-background {
+  background-color: #000000 !important;
+}
+
+.bg-card {
+  background-color: #07090d !important;
+}
+
+/* ===== ANIMAÇÕES VETORIAIS DO OMNITRIX (60FPS GPU) ===== */
+@keyframes dv-omnitrix-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes dv-omnitrix-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.06); }
+}
+
+@keyframes dv-transform-flash {
+  0%   { opacity: 0;   transform: scale(0.35); }
+  22%  { opacity: 0.95; transform: scale(1.18); }
+  100% { opacity: 0;   transform: scale(1.75); }
+}
+
+.dv-omni-ring-spin {
+  transform-origin: 50px 50px;
+  animation: dv-omnitrix-spin 16s linear infinite;
+}
+
+.dv-omni-core-pulse {
+  transform-origin: 50px 50px;
+  animation: dv-omnitrix-pulse 2.4s ease-in-out infinite;
+}
+
+.dv-flash-burst {
+  pointer-events: none;
+  animation: dv-transform-flash 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ===== GALERIA 3D COVERFLOW ===== */
+.dv-stage-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.dv-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease, filter 300ms ease;
+}
