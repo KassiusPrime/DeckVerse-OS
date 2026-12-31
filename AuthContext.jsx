@@ -1,3 +1,4 @@
+import { initNativeShell, isNativeApk, NATIVE_REDIRECT, openNativeOAuth } from "./src/native/capacitorBridge.js";
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { getPublicSiteUrl, getSupabaseBrowserClient, isSupabaseConfigured } from './services/supabase/client.js';
 import { getMyProfile } from './services/supabase/profileService.js';
@@ -30,6 +31,7 @@ export const AuthProvider = ({ children }) => {
     let mounted = true;
     if (!isSupabaseConfigured()) { setIsLoadingAuth(false); return undefined; }
     const supabase = getSupabaseBrowserClient();
+    const cleanupNative = initNativeShell(supabase);
     hydrate().catch((error) => { if (!mounted) return; setAuthError({ type: 'auth_boot_failed', message: error?.message || 'Falha ao carregar a sessão.' }); setIsLoadingAuth(false); });
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!mounted) return;
@@ -42,18 +44,20 @@ export const AuthProvider = ({ children }) => {
         });
       }, 0);
     });
-    return () => { mounted = false; data?.subscription?.unsubscribe?.(); };
+    return () => { mounted = false; cleanupNative?.(); data?.subscription?.unsubscribe?.(); };
   }, [hydrate]);
 
-  const getRedirectUrl = () => (window.Capacitor?.isNativePlatform?.() ? window.location.origin : getPublicSiteUrl()) + '/auth/callback';
+  const getRedirectUrl = () => (isNativeApk() ? NATIVE_REDIRECT : `${getPublicSiteUrl()}/auth/callback`);
 
   const signInWithProvider = useCallback(async (provider) => {
     if (!isSupabaseConfigured()) throw new Error('SUPABASE_NOT_CONFIGURED');
     const supabase = getSupabaseBrowserClient();
-    const opts = { redirectTo: getRedirectUrl() };
+    const native = isNativeApk();
+    const opts = { redirectTo: getRedirectUrl(), skipBrowserRedirect: native };
     if (provider === 'discord') opts.scopes = 'identify email';
     const { data, error } = await supabase.auth.signInWithOAuth({ provider, options: opts });
     if (error) throw error;
+    if (native && data?.url) await openNativeOAuth(data.url);
     return data;
   }, []);
 

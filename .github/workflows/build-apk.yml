@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versao (ex: v1.0.1)'
+        description: 'Versao (ex: v1.0.6)'
         required: true
-        default: 'v1.0.1'
+        default: 'v1.0.6'
 permissions:
   contents: write
 jobs:
@@ -25,10 +25,29 @@ jobs:
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_APP_VERSION: ${{ github.event.inputs.version || github.ref_name }}
         run: npm ci || npm install && npm run build
-      - name: Build APK
+      - name: Build APK com Deep Link e Icone
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor/browser @capacitor/status-bar @capacitor/assets
           npx cap add android || true
+          mkdir -p resources
+          [ -f resources/icon.png ] || cp public/icon-512.png resources/icon.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#030305' --iconBackgroundColorDark '#030305' --splashBackgroundColor '#030305' --splashBackgroundColorDark '#030305' || true
+          python3 - <<'PY'
+          from pathlib import Path
+          m = Path("android/app/src/main/AndroidManifest.xml")
+          txt = m.read_text(encoding="utf-8")
+          intent = '''
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.deckverse.os" android:host="auth" />
+            </intent-filter>
+          '''
+          if 'android:scheme="com.deckverse.os"' not in txt:
+              txt = txt.replace("</activity>", intent + "\n        </activity>", 1)
+              m.write_text(txt, encoding="utf-8")
+          PY
           npx cap sync android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
           VER="${{ github.event.inputs.version || github.ref_name }}"
@@ -38,5 +57,5 @@ jobs:
         with:
           tag_name: ${{ github.event.inputs.version || github.ref_name }}
           name: DeckVerse OS ${{ github.event.inputs.version || github.ref_name }}
-          body: "Atualizacao automatica do DeckVerse OS (Android APK)."
+          body: "OAuth nativo via Chrome Custom Tabs + Deep Link, botao Voltar Android, StatusBar Vantablack e icone adaptativo."
           files: DeckVerse-OS-*-android-arm64-v8a.apk
