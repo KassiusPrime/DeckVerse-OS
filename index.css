@@ -336,7 +336,7 @@ html, body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transpare
 button, a, [role="button"] { touch-action: manipulation; }
 button:not(:disabled):active, a:active { transform: scale(0.97); transition: transform 80ms ease; }
 @media (max-width: 768px) {
-  button, [role="button"] { min-height: 40px; }
+  button, [role="button"] { min-height: 44px; }
   input, select, textarea { font-size: 16px !important; }
 }
 ::-webkit-scrollbar { width: 6px; height: 6px; }

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Gem, Loader2, SlidersHorizontal, Sparkles, Stars, Zap } from 'lucide-react';
@@ -24,6 +24,7 @@ export default function Gacha() {
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const executionLock = useRef(false);
 
   const metaQuery = useQuery({ queryKey: ['metagame-state'], queryFn: getMetaGameState, enabled: isAuthenticated, staleTime: 5_000 });
   const flagQuery = useQuery({ queryKey: ['feature-flag', 'gacha_v2'], queryFn: isGachaV2Enabled, staleTime: 10_000 });
@@ -34,11 +35,13 @@ export default function Gacha() {
   const options = useMemo(() => [...new Set([1, 5, 10, maxBatch].filter((value) => value <= maxBatch))], [maxBatch]);
 
   const execute = async () => {
+    if (executionLock.current) return;
     if (!isAuthenticated) return navigateToLogin();
     if (!enabled) {
       setError('O Gacha v2 está desabilitado pela Feature Flag.');
       return;
     }
+    executionLock.current = true;
     setBusy(true);
     setError('');
     try {
@@ -48,6 +51,7 @@ export default function Gacha() {
     } catch (err) {
       setError(friendlyGachaError(err));
     } finally {
+      executionLock.current = false;
       setBusy(false);
     }
   };

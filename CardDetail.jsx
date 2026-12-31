@@ -158,7 +158,6 @@ export default function CardDetail() {
     setEraFilter('all');
   }, [id]);
 
-  if (snapshotQuery.isLoading) return <Loading />;
   const dbFormsQuery = useQuery({
     queryKey: ['card-forms-db', entity?.id],
     queryFn: () => fetchCardFormsAndLinkedItem(entity),
@@ -185,6 +184,7 @@ export default function CardDetail() {
     return out;
   }, [dbForms, forms]);
 
+  if (snapshotQuery.isLoading) return <Loading />;
   if (!entity) return <NotFound />;
 
   const selectedForm = selectedFormId === 'base' ? null : mergedForms.find((form) => form.id === selectedFormId) || null;
@@ -234,7 +234,7 @@ export default function CardDetail() {
           <section>
             <div className="overflow-hidden rounded-3xl border border-border bg-card shadow-[0_24px_70px_rgba(0,0,0,.28)]">
               <div className="relative aspect-[2/3] bg-muted">
-                {(mergedForms.length > 1 || entity.emblem_variant || linkedItem) ? (
+                {(mergedForms.length > 1 || entity.emblem_variant || linkedItem || entity.linked_item_id) ? (
                   <Omnitrix3DGallery
                     card={entity}
                     forms={mergedForms}

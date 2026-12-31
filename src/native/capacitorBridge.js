@@ -17,7 +17,7 @@ export function initNativeShell(supabase) {
   StatusBar?.setBackgroundColor?.({ color: '#030305' }).catch(() => {});
   StatusBar?.setStyle?.({ style: 'DARK' }).catch(() => {});
 
-  const urlSub = App?.addListener?.('appUrlOpen', async ({ url }) => {
+  const handleAuthUrl = async (url) => {
     if (!url || !url.startsWith('com.deckverse.os://')) return;
     Browser?.close?.().catch(() => {});
     try {
@@ -39,6 +39,9 @@ export function initNativeShell(supabase) {
       console.warn('[DeckVerse APK] OAuth callback error:', e);
     }
   });
+
+  const urlSub = App?.addListener?.('appUrlOpen', ({ url }) => handleAuthUrl(url));
+  App?.getLaunchUrl?.().then((res) => res?.url && handleAuthUrl(res.url)).catch(() => {});
 
   const backSub = App?.addListener?.('backButton', ({ canGoBack }) => {
     if (canGoBack && window.location.pathname !== '/') {
