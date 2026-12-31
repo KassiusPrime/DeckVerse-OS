@@ -38,7 +38,7 @@ export function initNativeShell(supabase) {
     } catch (e) {
       console.warn('[DeckVerse APK] OAuth callback error:', e);
     }
-  });
+  };
 
   const urlSub = App?.addListener?.('appUrlOpen', ({ url }) => handleAuthUrl(url));
   App?.getLaunchUrl?.().then((res) => res?.url && handleAuthUrl(res.url)).catch(() => {});
