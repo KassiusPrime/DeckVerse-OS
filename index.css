@@ -330,3 +330,14 @@ img, video, canvas, svg {
 .grid > *, .flex > * {
   min-width: 0;
 }
+
+/* DECKVERSE_MOBILE_UX_V2 */
+html, body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { touch-action: manipulation; }
+button:not(:disabled):active, a:active { transform: scale(0.97); transition: transform 80ms ease; }
+@media (max-width: 768px) {
+  button, [role="button"] { min-height: 40px; }
+  input, select, textarea { font-size: 16px !important; }
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: rgba(0,240,255,.25); border-radius: 9999px; }

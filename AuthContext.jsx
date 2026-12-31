@@ -45,11 +45,35 @@ export const AuthProvider = ({ children }) => {
     return () => { mounted = false; data?.subscription?.unsubscribe?.(); };
   }, [hydrate]);
 
-  const signInWithDiscord = useCallback(async () => {
+  const getRedirectUrl = () => (window.Capacitor?.isNativePlatform?.() ? window.location.origin : getPublicSiteUrl()) + '/auth/callback';
+
+  const signInWithProvider = useCallback(async (provider) => {
     if (!isSupabaseConfigured()) throw new Error('SUPABASE_NOT_CONFIGURED');
     const supabase = getSupabaseBrowserClient();
-    const redirectTo = `${getPublicSiteUrl()}/auth/callback`;
-    const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo, scopes: 'identify email' } });
+    const opts = { redirectTo: getRedirectUrl() };
+    if (provider === 'discord') opts.scopes = 'identify email';
+    const { data, error } = await supabase.auth.signInWithOAuth({ provider, options: opts });
+    if (error) throw error;
+    return data;
+  }, []);
+
+  const signInWithDiscord, signInWithProvider, signInWithEmail, signInWithMagicLink = useCallback(() => signInWithProvider('discord'), [signInWithProvider]);
+
+  const signInWithEmail = useCallback(async (email, password, isSignUp = false) => {
+    if (!isSupabaseConfigured()) throw new Error('SUPABASE_NOT_CONFIGURED');
+    const supabase = getSupabaseBrowserClient();
+    const fn = isSignUp
+      ? supabase.auth.signUp({ email, password, options: { emailRedirectTo: getRedirectUrl() } })
+      : supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await fn;
+    if (error) throw error;
+    return data;
+  }, []);
+
+  const signInWithMagicLink = useCallback(async (email) => {
+    if (!isSupabaseConfigured()) throw new Error('SUPABASE_NOT_CONFIGURED');
+    const supabase = getSupabaseBrowserClient();
+    const { data, error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: getRedirectUrl() } });
     if (error) throw error;
     return data;
   }, []);
@@ -69,7 +93,7 @@ export const AuthProvider = ({ children }) => {
   const isAccountBlocked = BLOCKED_STATUSES.has(accountStatus);
   const isAdmin = isAuthenticated && profile?.role === 'admin' && accountStatus === 'active';
 
-  const value = useMemo(() => ({ session, user, profile, accountStatus, isAccountBlocked, isAuthenticated, isAdmin, isLoadingAuth, isLoadingPublicSettings: false, authError, supabaseConfigured: isSupabaseConfigured(), signInWithDiscord, logout, refreshProfile, navigateToLogin: () => { window.location.assign('/login'); }, checkAppState: hydrate }), [session, user, profile, accountStatus, isAccountBlocked, isAuthenticated, isAdmin, isLoadingAuth, authError, signInWithDiscord, logout, refreshProfile, hydrate]);
+  const value = useMemo(() => ({ session, user, profile, accountStatus, isAccountBlocked, isAuthenticated, isAdmin, isLoadingAuth, isLoadingPublicSettings: false, authError, supabaseConfigured: isSupabaseConfigured(), signInWithDiscord, signInWithProvider, signInWithEmail, signInWithMagicLink, logout, refreshProfile, navigateToLogin: () => { window.location.assign('/login'); }, checkAppState: hydrate }), [session, user, profile, accountStatus, isAccountBlocked, isAuthenticated, isAdmin, isLoadingAuth, authError, signInWithDiscord, signInWithProvider, signInWithEmail, signInWithMagicLink, logout, refreshProfile, hydrate]);
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
