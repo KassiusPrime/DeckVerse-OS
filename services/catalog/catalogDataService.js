@@ -38,7 +38,7 @@ export async function loadCatalogSnapshot() {
   const collections = (catalog.collections || []).map((entry) => ({
     id: entry.id, code: entry.id, collectionCode: entry.id, name: entry.name,
     synopsis: entry.synopsis || '', description: entry.description || '', category: entry.category, media_type: entry.media_type || '', universe_slug: entry.universe_slug || '',
-    image_url: entry.coverUrl, cover_url: entry.coverUrl,
+    image_url: entry.coverUrl, cover_url: entry.coverUrl, tags: Array.isArray(entry.tags) ? entry.tags : [],
   }));
 
   const formsByCard = new Map();
@@ -63,7 +63,7 @@ export async function loadCatalogSnapshot() {
     rarity: entry.rarity, rarityReviewed: entry.rarityReviewed, role: entry.role,
     image_url: entry.imageUrl, imageUrl: entry.imageUrl,
     synopsis: entry.synopsis || '', lore: entry.description || '', description: entry.description || '',
-    era: entry.era || entry.version || '', version: entry.version || entry.era || '',
+    era: entry.era || entry.version || '', version: entry.version || entry.era || '', tags: Array.isArray(entry.tags) ? entry.tags : [], continuity: entry.continuity || 'Principal', sub_group: entry.sub_group || 'Geral', is_non_canonical: Boolean(entry.is_non_canonical),
     forms: formsByCard.get(String(entry.id)) || [],
   }));
 
