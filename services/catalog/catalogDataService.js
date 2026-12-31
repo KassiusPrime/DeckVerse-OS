@@ -33,6 +33,33 @@ export function resolveIndexedImage(entity, entityType, mediaLookup) {
   return mediaLookup.byFilenameKey.get(`${collectionCode}|${entityType}|${slug}`) || '';
 }
 
+
+const BEN10_INHERITANCE = {
+  'COL-04-BEN10:character:ben_forca_alien_15': ['COL-04-BEN10:character:ben_forca_alien_15', 'COL-04-BEN10:character:ben_classico_10'],
+  'COL-04-BEN10:character:ben_supremacia_16': ['COL-04-BEN10:character:ben_supremacia_16', 'COL-04-BEN10:character:ben_forca_alien_15', 'COL-04-BEN10:character:ben_classico_10'],
+  'COL-04-BEN10:character:ben_omniverse_16': ['COL-04-BEN10:character:ben_omniverse_16', 'COL-04-BEN10:character:ben_supremacia_16', 'COL-04-BEN10:character:ben_forca_alien_15', 'COL-04-BEN10:character:ben_classico_10', 'COL-04-BEN10:character:ben_10000_classico'],
+  'COL-04-BEN10:character:ben_10000_classico': ['COL-04-BEN10:character:ben_10000_classico', 'COL-04-BEN10:character:ben_classico_10'],
+  'COL-04-BEN10:character:ben_10000_futuro': ['COL-04-BEN10:character:ben_10000_futuro', 'COL-04-BEN10:character:ben_omniverse_16', 'COL-04-BEN10:character:ben_supremacia_16', 'COL-04-BEN10:character:ben_forca_alien_15', 'COL-04-BEN10:character:ben_classico_10', 'COL-04-BEN10:character:ben_10000_classico'],
+};
+
+function resolveCardForms(cardId, formsByCard) {
+  const sources = BEN10_INHERITANCE[cardId];
+  if (!sources) return formsByCard.get(cardId) || [];
+  const seen = new Set();
+  const merged = [];
+  for (const srcId of sources) {
+    for (const f of formsByCard.get(srcId) || []) {
+      const isUltimate = /suprem|ultimate/i.test(f.form_type || f.name || '');
+      if (cardId === 'COL-04-BEN10:character:ben_omniverse_16' && isUltimate) continue;
+      const key = String(f.name || f.id).toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      merged.push(f);
+    }
+  }
+  return merged;
+}
+
 export async function loadCatalogSnapshot() {
   const catalog = await loadPublicCatalog();
   const collections = (catalog.collections || []).map((entry) => ({
@@ -64,7 +91,7 @@ export async function loadCatalogSnapshot() {
     image_url: entry.imageUrl, imageUrl: entry.imageUrl,
     synopsis: entry.synopsis || '', lore: entry.description || '', description: entry.description || '',
     era: entry.era || entry.version || '', version: entry.version || entry.era || '', tags: Array.isArray(entry.tags) ? entry.tags : [], continuity: entry.continuity || 'Principal', sub_group: entry.sub_group || 'Geral', is_non_canonical: Boolean(entry.is_non_canonical), linked_item_id: entry.linked_item_id || '', linkedItemId: entry.linked_item_id || '', emblem_variant: entry.emblem_variant || '', accent_color: entry.accent_color || '',
-    forms: formsByCard.get(String(entry.id)) || [],
+    forms: resolveCardForms(String(entry.id), formsByCard),
   }));
 
   return {
