@@ -57,7 +57,7 @@ export const AuthProvider = ({ children }) => {
     return data;
   }, []);
 
-  const signInWithDiscord, signInWithProvider, signInWithEmail, signInWithMagicLink = useCallback(() => signInWithProvider('discord'), [signInWithProvider]);
+  const signInWithDiscord = useCallback(() => signInWithProvider('discord'), [signInWithProvider]);
 
   const signInWithEmail = useCallback(async (email, password, isSignUp = false) => {
     if (!isSupabaseConfigured()) throw new Error('SUPABASE_NOT_CONFIGURED');
