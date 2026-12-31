@@ -1,3 +1,4 @@
+import AppUpdateChecker from "./src/components/AppUpdateChecker";
 import React from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -72,4 +73,5 @@ function AnimatedRoutes() {
 }
 
 function ProductRuntime() { const location = useLocation(); const { isLoadingAuth, isAccountBlocked } = useAuth(); const isAuthCallback = location.pathname === '/auth/callback'; if (isLoadingAuth && !isAuthCallback) return <RouteLoading />; if (isAccountBlocked && !isAuthCallback) return <AccountBlocked />; return <><AnimatedRoutes /><BottomNav /><CommandPalette /></>; }
-export default function App() { return <AppErrorBoundary><AuthProvider><QueryClientProvider client={queryClientInstance}><Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><ProductRuntime /></Router><TacticalToastContainer /></QueryClientProvider></AuthProvider></AppErrorBoundary>; }
+export default function App() { return <AppErrorBoundary><AuthProvider><QueryClientProvider client={queryClientInstance}><Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <AppUpdateChecker /><ProductRuntime /></Router><TacticalToastContainer /></QueryClientProvider></AuthProvider></AppErrorBoundary>; }
