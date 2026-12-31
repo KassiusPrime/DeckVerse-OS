@@ -63,7 +63,7 @@ export async function loadCatalogSnapshot() {
     rarity: entry.rarity, rarityReviewed: entry.rarityReviewed, role: entry.role,
     image_url: entry.imageUrl, imageUrl: entry.imageUrl,
     synopsis: entry.synopsis || '', lore: entry.description || '', description: entry.description || '',
-    era: entry.era || entry.version || '', version: entry.version || entry.era || '', tags: Array.isArray(entry.tags) ? entry.tags : [], continuity: entry.continuity || 'Principal', sub_group: entry.sub_group || 'Geral', is_non_canonical: Boolean(entry.is_non_canonical),
+    era: entry.era || entry.version || '', version: entry.version || entry.era || '', tags: Array.isArray(entry.tags) ? entry.tags : [], continuity: entry.continuity || 'Principal', sub_group: entry.sub_group || 'Geral', is_non_canonical: Boolean(entry.is_non_canonical), linked_item_id: entry.linked_item_id || '', linkedItemId: entry.linked_item_id || '', emblem_variant: entry.emblem_variant || '', accent_color: entry.accent_color || '',
     forms: formsByCard.get(String(entry.id)) || [],
   }));
 

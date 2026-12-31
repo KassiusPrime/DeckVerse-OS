@@ -47,7 +47,7 @@ export function toPublicCard(row) {
     rarityReviewed: Boolean(rarity), role: row.role || '', imageUrl: row.image_url || '',
     synopsis: row.synopsis || '', description: row.description || '',
     era: row.era || '', version: row.era || row.version || '',
-    collectionId: row.collection_id, collectionName: row.collections?.name || '', tags: Array.isArray(row.tags) ? row.tags : [], continuity: row.continuity || 'Principal', sub_group: row.sub_group || 'Geral', is_non_canonical: Boolean(row.is_non_canonical),
+    collectionId: row.collection_id, collectionName: row.collections?.name || '', tags: Array.isArray(row.tags) ? row.tags : [], continuity: row.continuity || 'Principal', sub_group: row.sub_group || 'Geral', is_non_canonical: Boolean(row.is_non_canonical), linked_item_id: row.linked_item_id || '', linkedItemId: row.linked_item_id || '', emblem_variant: row.emblem_variant || '', accent_color: row.accent_color || '',
   });
 }
 
@@ -63,19 +63,44 @@ export function toPublicForm(row) {
 }
 
 
-const CACHE_KEY = 'DECKVERSE_CATALOG_CACHE_V2';
-function readCatalogCache() {
+const IDB_NAME = 'DeckVerseCatalogDB';
+const IDB_STORE = 'cache';
+const IDB_KEY = 'catalog_v3';
+
+function openCatalogDB() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') return reject(new Error('no-idb'));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function readCatalogCache() {
   try {
-    const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(CACHE_KEY) : null;
-    if (!raw) return null;
-    return JSON.parse(raw)?.data || null;
+    try { localStorage.removeItem('DECKVERSE_CATALOG_CACHE_V2'); } catch {}
+    const db = await openCatalogDB();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, 'readonly');
+      const get = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      get.onsuccess = () => resolve(get.result?.data || null);
+      get.onerror = () => resolve(null);
+    });
   } catch { return null; }
 }
-function writeCatalogCache(data) {
+
+async function writeCatalogCache(data) {
   try {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
-    }
+    const db = await openCatalogDB();
+    await new Promise((resolve) => {
+      const tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put({ ts: Date.now(), data }, IDB_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+    });
   } catch {}
 }
 
@@ -110,7 +135,7 @@ export async function loadPublicCatalog() {
   const collectionsPrimary = () => supabase.from('collections').select('id, name, synopsis, description, category, cover_url, tags').eq('is_active', true).order('name').order('id');
   const collectionsLegacy = () => supabase.from('collections').select('id, name, description, category, cover_url').eq('is_active', true).order('name').order('id');
 
-  const cardsExtended = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, synopsis, description, era, tags, continuity, sub_group, is_non_canonical, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
+  const cardsExtended = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, synopsis, description, era, tags, continuity, sub_group, is_non_canonical, linked_item_id, emblem_variant, accent_color, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
   const cardsPrimary = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, synopsis, description, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
   const cardsLegacy = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, description, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
 
@@ -118,7 +143,7 @@ export async function loadPublicCatalog() {
   const formsPrimary = () => supabase.from('card_forms').select('id, card_id, name, rarity, image_url, synopsis, description, order_index, cards!inner(name, entity_type, collection_id, is_active, collections!inner(is_active))').eq('is_active', true).eq('cards.is_active', true).eq('cards.collections.is_active', true).order('order_index').order('id');
   const formsLegacy = () => supabase.from('card_forms').select('id, card_id, name, rarity, image_url, description, order_index, cards!inner(name, entity_type, collection_id, is_active, collections!inner(is_active))').eq('is_active', true).eq('cards.is_active', true).eq('cards.collections.is_active', true).order('order_index').order('id');
 
-  const cached = readCatalogCache();
+  const cached = await readCatalogCache();
   if (cached?.collections?.length && cached?.cards?.length) {
     Promise.all([
       fetchWithSchemaFallback([collectionsPrimary, collectionsLegacy], 'coleções'),

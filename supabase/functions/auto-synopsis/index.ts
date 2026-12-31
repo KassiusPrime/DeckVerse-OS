@@ -28,7 +28,7 @@ Campos:
 Retorne apenas JSON: {"synopsis":"...","tags":["..."],"sub_group":"..."}`;
 
     const aiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_KEY}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${GEMINI_KEY}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -40,11 +40,18 @@ Retorne apenas JSON: {"synopsis":"...","tags":["..."],"sub_group":"..."}`;
     );
 
     const aiJson = await aiRes.json();
-    const rawText = aiJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    if (!aiRes.ok) {
+      return new Response(JSON.stringify({ ok: false, reason: "gemini_error", status: aiRes.status, detail: aiJson }), { status: 200 });
+    }
+
+    const rawText = (aiJson?.candidates?.[0]?.content?.parts?.[0]?.text || "{}")
+      .replace(/```json\s*/gi, "")
+      .replace(/```/g, "")
+      .trim();
     const parsed = JSON.parse(rawText);
 
     if (!parsed?.synopsis) {
-      return new Response(JSON.stringify({ ok: false, reason: "empty_ai" }), { status: 200 });
+      return new Response(JSON.stringify({ ok: false, reason: "empty_ai", aiJson }), { status: 200 });
     }
 
     const updateData = isCollection
@@ -55,7 +62,10 @@ Retorne apenas JSON: {"synopsis":"...","tags":["..."],"sub_group":"..."}`;
           sub_group: parsed.sub_group || record.sub_group || "Geral",
         };
 
-    await supabase.from(table).update(updateData).eq("id", record.id);
+    const { error } = await supabase.from(table).update(updateData).eq("id", record.id);
+    if (error) {
+      return new Response(JSON.stringify({ ok: false, reason: "db_error", error }), { status: 200 });
+    }
     return new Response(JSON.stringify({ ok: true, id: record.id }), { status: 200 });
   } catch (err) {
     return new Response(JSON.stringify({ error: String(err) }), { status: 500 });
