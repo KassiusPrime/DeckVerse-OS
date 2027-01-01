@@ -59,6 +59,12 @@ jobs:
           from pathlib import Path
           m = Path("android/app/src/main/AndroidManifest.xml")
           t = m.read_text(encoding="utf-8")
+          xml_dir = Path("android/app/src/main/res/xml")
+          xml_dir.mkdir(parents=True, exist_ok=True)
+          (xml_dir / "locales_config.xml").write_text('<?xml version="1.0" encoding="utf-8"?>\n<locale-config xmlns:android="http://schemas.android.com/apk/res/android">\n  <locale android:name="pt-BR"/><locale android:name="pt-PT"/><locale android:name="en-US"/><locale android:name="en-AU"/><locale android:name="es-419"/><locale android:name="es-ES"/><locale android:name="fr-FR"/><locale android:name="fr-CA"/><locale android:name="de-DE"/><locale android:name="it-IT"/><locale android:name="ru-RU"/><locale android:name="ja-JP"/><locale android:name="ko-KR"/><locale android:name="zh-CN"/><locale android:name="hi-IN"/><locale android:name="ar"/><locale android:name="sw"/>\n</locale-config>\n', encoding="utf-8")
+          if 'android:supportsRtl' not in t:
+              t = t.replace('<application', '<application android:supportsRtl="true" android:enableOnBackInvokedCallback="true" android:localeConfig="@xml/locales_config"', 1)
+          m.write_text(t, encoding="utf-8")
           if 'android:scheme="com.deckverse.os"' not in t:
               intent = '\n            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="com.deckverse.os" android:host="auth" android:path="/callback" /></intent-filter>'
               m.write_text(t.replace("</activity>", intent + "\n        </activity>", 1), encoding="utf-8")

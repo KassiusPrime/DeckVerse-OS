@@ -30,6 +30,8 @@ export function setUiPrefs(patch) {
   const next = { ...getUiPrefs(), ...patch };
   try {
     localStorage.setItem(KEY, JSON.stringify(next));
+    applyDomPrefs(next);
+    if (typeof document !== 'undefined') document.documentElement.dataset.reduceMotion = next.reduceMotion ? 'true' : 'false';
     window.dispatchEvent(new CustomEvent(EVENT, { detail: next }));
   } catch {}
   return next;
@@ -51,3 +53,11 @@ export function useUiPrefs() {
   }, []);
   return [prefs, setUiPrefs, applyUiPreset];
 }
+
+function applyDomPrefs(p) {
+  if (typeof document === 'undefined') return;
+  document.documentElement.dataset.reduceMotion = p.reduceMotion ? 'true' : 'false';
+}
+applyDomPrefs(getUiPrefs());
+
+if (typeof document !== 'undefined') document.documentElement.dataset.reduceMotion = getUiPrefs().reduceMotion ? 'true' : 'false';

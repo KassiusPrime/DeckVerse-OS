@@ -344,3 +344,13 @@ button:not(:disabled):active, a:active { transform: scale(0.97); transition: tra
 
 :root{--dv-bottom-nav-height:calc(67px + env(safe-area-inset-bottom,0px));}
 .dv-screen{min-height:100vh;min-height:100dvh;}
+
+/* DECKVERSE_NATIVE_POLISH */
+html, body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+button, a, [role="button"] { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+html[data-reduce-motion="true"] *, html[data-reduce-motion="true"] *::before, html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
