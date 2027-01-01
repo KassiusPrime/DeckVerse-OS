@@ -668,30 +668,7 @@ export default function CollectionsHub() {
           </label>
         </section>
 
-        <section className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
-          {paginatedList.map((entity, index) => (
-            <AssetCard
-              key={entity.id || `${getName(entity)}-${index}`}
-              entity={entity}
-              kind={activeTab === 'characters' ? 'character' : activeTab === 'forms' ? 'form' : activeTab === 'items' ? 'item' : 'boss'}
-            />
-          ))}
-        </section>
-
-        {hasMore && (
-          <div className="mt-6 flex flex-col items-center gap-2">
-            <p className="font-mono text-xs text-muted-foreground">
-              Exibindo {paginatedList.length} de {visibleList.length}
-            </p>
-            <button
-              type="button"
-              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-              className="min-h-11 rounded-xl border border-primary/50 bg-primary/10 px-6 text-xs font-black uppercase tracking-wider text-primary transition hover:bg-primary hover:text-primary-foreground"
-            >
-              Carregar mais
-            </button>
-          </div>
-          {subGroups.length > 1 && (
+        {subGroups.length > 1 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               <button type="button" onClick={() => setSubGroupFilter('all')}
                 className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${subGroupFilter === 'all' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card/80 text-muted-foreground hover:text-foreground'}`}>
@@ -720,6 +697,30 @@ export default function CollectionsHub() {
               ))}
             </div>
           )}
+
+        <section className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+          {paginatedList.map((entity, index) => (
+            <AssetCard
+              key={entity.id || `${getName(entity)}-${index}`}
+              entity={entity}
+              kind={activeTab === 'characters' ? 'character' : activeTab === 'forms' ? 'form' : activeTab === 'items' ? 'item' : 'boss'}
+            />
+          ))}
+        </section>
+
+        {hasMore && (
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <p className="font-mono text-xs text-muted-foreground">
+              Exibindo {paginatedList.length} de {visibleList.length}
+            </p>
+            <button
+              type="button"
+              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+              className="min-h-11 rounded-xl border border-primary/50 bg-primary/10 px-6 text-xs font-black uppercase tracking-wider text-primary transition hover:bg-primary hover:text-primary-foreground"
+            >
+              Carregar mais
+            </button>
+          </div>
         )}
 
         {!visibleList.length && (
