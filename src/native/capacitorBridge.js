@@ -31,6 +31,7 @@ export function initNativeShell(supabase) {
 
   const handleAuthUrl = async (url) => {
     if (!url || !url.startsWith('com.deckverse.os://')) return;
+    window.dispatchEvent(new CustomEvent('deckverse:oauth-info', { detail: 'Callback recebido no APK, validando sessão…' }));
     Browser?.close?.().catch(() => {});
     try {
       const parsed = new URL(url.replace('com.deckverse.os://', 'https://deckverse.local/'));
