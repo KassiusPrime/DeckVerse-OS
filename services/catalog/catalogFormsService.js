@@ -91,6 +91,9 @@ export function deriveCatalogForms(snapshot = {}) {
     const entityForms = Array.isArray(baseEntity?.forms) ? baseEntity.forms : [];
     for (const rawForm of entityForms) {
       const form = typeof rawForm === 'string' ? { name: rawForm } : (rawForm || {});
+      const originCardId = form.cardId || form.card_id || null;
+      const currentBaseId = baseEntity?.id || baseEntity?.card_id || null;
+      if (originCardId && currentBaseId && originCardId !== currentBaseId) continue;
       const formName = form.name || form.version_name || form.title || form.formName || form.formId || form.id || 'Forma';
       const stateSlug = slugifyCatalogName(form.slug || form.stateSlug || formName);
       const mediaSlug = form.mediaSlug || (baseSlug && stateSlug ? `${baseSlug}_form_${stateSlug}` : stateSlug);
