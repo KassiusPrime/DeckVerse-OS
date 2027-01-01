@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
     const resolvedSession = nextSession ?? (await supabase.auth.getSession()).data.session;
     setSession(resolvedSession || null); setUser(resolvedSession?.user || null);
     if (resolvedSession?.user) {
-      try { setProfile(await getMyProfile()); }
+      try { setProfile(await Promise.race([getMyProfile(), new Promise((_, rej) => window.setTimeout(() => rej(new Error('profile_timeout')), 6000))])); }
       catch (error) { console.warn('[DeckVerse Auth] profile hydration failed', error); setProfile(null); }
     } else setProfile(null);
     setIsLoadingAuth(false);
@@ -32,6 +32,7 @@ export const AuthProvider = ({ children }) => {
     if (!isSupabaseConfigured()) { setIsLoadingAuth(false); return undefined; }
     const supabase = getSupabaseBrowserClient();
     const cleanupNative = initNativeShell(supabase);
+    const bootGuard = window.setTimeout(() => { if (mounted) setIsLoadingAuth(false); }, 6000);
     hydrate().catch((error) => { if (!mounted) return; setAuthError({ type: 'auth_boot_failed', message: error?.message || 'Falha ao carregar a sessão.' }); setIsLoadingAuth(false); });
     const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       if (!mounted) return;
@@ -44,7 +45,7 @@ export const AuthProvider = ({ children }) => {
         });
       }, 0);
     });
-    return () => { mounted = false; cleanupNative?.(); data?.subscription?.unsubscribe?.(); };
+    return () => { mounted = false; window.clearTimeout(bootGuard); cleanupNative?.(); data?.subscription?.unsubscribe?.(); };
   }, [hydrate]);
 
   const getRedirectUrl = () => (isNativeApk() ? NATIVE_REDIRECT : `${getPublicSiteUrl()}/auth/callback`);

@@ -65,7 +65,7 @@ export function toPublicForm(row) {
 
 const IDB_NAME = 'DeckVerseCatalogDB';
 const IDB_STORE = 'cache';
-const IDB_KEY = 'catalog_v7';
+const IDB_KEY = 'catalog_v8';
 
 function openCatalogDB() {
   return new Promise((resolve, reject) => {

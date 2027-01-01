@@ -43,6 +43,12 @@ export function initNativeShell(supabase) {
 
   const urlSub = App?.addListener?.('appUrlOpen', ({ url }) => void handleAuthUrl(url));
   App?.getLaunchUrl?.().then((r) => r?.url && handleAuthUrl(r.url)).catch(() => {});
+  const browserSub = Browser?.addListener?.('browserFinished', () => {
+    window.dispatchEvent(new Event('deckverse:oauth-closed'));
+    supabase?.auth?.getSession?.().then(({ data }) => {
+      if (data?.session?.user && window.location.pathname === '/login') window.location.replace('/profile');
+    }).catch(() => {});
+  });
   const backSub = App?.addListener?.('backButton', () => {
     for (const fn of [...backHandlers].reverse()) { if (fn() === true) return; }
     if (window.location.pathname !== '/') window.history.back();
@@ -50,6 +56,7 @@ export function initNativeShell(supabase) {
   });
   return () => {
     urlSub?.then?.((h) => h.remove()).catch(() => {});
+    browserSub?.then?.((h) => h.remove()).catch(() => {});
     backSub?.then?.((h) => h.remove()).catch(() => {});
   };
 }

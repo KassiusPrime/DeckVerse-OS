@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { Gamepad2, Github, Globe, LogIn, Mail, ShieldCheck, Sparkles } from 'lucide-react';
 import DeckVerseLogo from './DeckVerseLogo';
@@ -15,10 +15,29 @@ export default function Login() {
 
   if (isAuthenticated) return <Navigate to="/profile" replace />;
 
+  useEffect(() => {
+    if (!busy || busy === 'email') return undefined;
+    const clearBusy = () => setBusy('');
+    const onVisible = () => { if (document.visibilityState === 'visible') setBusy(''); };
+    const timer = window.setTimeout(clearBusy, 8000);
+    window.addEventListener('focus', clearBusy);
+    window.addEventListener('deckverse:oauth-closed', clearBusy);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', clearBusy);
+      window.removeEventListener('deckverse:oauth-closed', clearBusy);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [busy]);
+
   const handleOAuth = async (provider, label) => {
     setBusy(provider); setError(''); setInfo('');
     try {
-      await signInWithProvider(provider);
+      const data = await signInWithProvider(provider);
+      if (!data?.url && !isAuthenticated) {
+        setBusy('');
+      }
     } catch (err) {
       const msg = String(err?.message || '');
       setError(msg.toLowerCase().includes('not enabled')
