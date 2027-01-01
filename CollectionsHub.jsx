@@ -1,3 +1,4 @@
+import { UI_PRESETS, useUiPrefs } from './src/utils/uiPrefs.js';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -59,27 +60,60 @@ function CollectionCover({ src, name, className = '' }) {
 function CollectionGridCard({ collection, counts, meta }) {
   const image = collection.cover_url || collection.image_url || '';
   const summary = getSummary(collection);
-  return (
-    <Link
-      to={collectionPath(collection)}
-      className="group relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card shadow-md transition duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-[0_24px_60px_rgba(0,0,0,.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70"
-    >
-      <CollectionCover src={image} name={getName(collection)} className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/95" />
-      <div className="relative z-10 flex items-center justify-between gap-2 p-3">
-        <span className="truncate rounded-full border border-white/15 bg-black/60 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[.12em] text-primary backdrop-blur-md">
-          {meta?.publisher || collection.category || 'Coleção'}
-        </span>
-        <ChevronRight className="h-4 w-4 shrink-0 text-white/75 transition group-hover:translate-x-0.5 group-hover:text-primary" />
-      </div>
-      <div className="relative z-10 p-3.5 sm:p-4">
-        <h3 className="line-clamp-2 text-base font-black leading-tight tracking-tight text-white sm:text-lg">{getName(collection)}</h3>
-        {summary && <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-white/75">{summary}</p>}
-        <div className="mt-2.5 flex flex-wrap gap-1 text-[10px] font-bold text-white/90">
-          <span className="rounded-md bg-black/65 px-2 py-0.5 backdrop-blur-sm">{counts.characters} pers.</span>
-          {counts.bosses > 0 && <span className="rounded-md bg-destructive/40 px-2 py-0.5 text-red-100 backdrop-blur-sm">{counts.bosses} bosses</span>}
-          {counts.items > 0 && <span className="rounded-md bg-secondary/35 px-2 py-0.5 text-teal-100 backdrop-blur-sm">{counts.items} itens</span>}
+  const [prefs] = useUiPrefs();
+  const isOverlay = prefs.cardLayout === 'overlay';
+  const isCompact = prefs.gridColumns === '3';
+  const badgeLabel = meta?.publisher || collection.category || 'Coleção';
+
+  if (isOverlay) {
+    return (
+      <Link to={collectionPath(collection)}
+        className="group relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-2xl border border-primary/35 bg-card shadow-[0_8px_30px_rgba(0,0,0,.45)] transition duration-300 hover:-translate-y-1 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70">
+        <CollectionCover src={image} name={getName(collection)} className="absolute inset-0 h-full w-full object-cover object-top transition duration-700 group-hover:scale-[1.04]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/95" />
+        <div className="relative z-10 flex items-center justify-between gap-2 p-2.5">
+          <span className="truncate rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-[.1em] text-primary backdrop-blur-md">{badgeLabel}</span>
+          <ChevronRight className="h-4 w-4 shrink-0 text-white/80" />
         </div>
+        <div className="relative z-10 p-3">
+          <h3 className="line-clamp-2 text-sm font-black leading-tight text-white sm:text-base">{getName(collection)}</h3>
+          {prefs.showSynopsis && summary && <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-white/75">{summary}</p>}
+          {prefs.showBadges && (
+            <div className="mt-2 flex flex-wrap gap-1 text-[10px] font-bold text-white/90">
+              <span className="rounded-md bg-black/70 px-1.5 py-0.5">{counts.characters} pers.</span>
+              {counts.bosses > 0 && <span className="rounded-md bg-destructive/45 px-1.5 py-0.5 text-red-100">{counts.bosses} {counts.bosses === 1 ? 'boss' : 'bosses'}</span>}
+              {counts.items > 0 && <span className="rounded-md bg-secondary/40 px-1.5 py-0.5 text-teal-100">{counts.items} {counts.items === 1 ? 'item' : 'itens'}</span>}
+            </div>
+          )}
+        </div>
+      </Link>
+    );
+  }
+
+  return (
+    <Link to={collectionPath(collection)}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border/80 bg-card shadow-md transition duration-300 hover:-translate-y-0.5 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted/20">
+        <CollectionCover src={image} name={getName(collection)} className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]" />
+        {!isCompact && (
+          <span className="absolute left-2 top-2 max-w-[82%] truncate rounded-full border border-white/15 bg-black/70 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-[.1em] text-primary backdrop-blur-md">{badgeLabel}</span>
+        )}
+      </div>
+      <div className={`flex flex-1 flex-col justify-between border-t border-border/70 bg-card ${isCompact ? 'p-2' : 'p-3'}`}>
+        <div>
+          <div className="flex items-start justify-between gap-1">
+            <h3 className={`line-clamp-2 font-black leading-snug tracking-tight text-foreground ${isCompact ? 'text-xs' : 'text-sm sm:text-base'}`}>{getName(collection)}</h3>
+            {!isCompact && <ChevronRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />}
+          </div>
+          {prefs.showSynopsis && summary && !isCompact && <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-muted-foreground">{summary}</p>}
+        </div>
+        {prefs.showBadges && !isCompact && (
+          <div className="mt-2.5 flex flex-wrap gap-1 text-[10px] font-bold">
+            <span className="rounded-md bg-muted px-1.5 py-0.5 text-foreground/90">{counts.characters} pers.</span>
+            {counts.bosses > 0 && <span className="rounded-md bg-destructive/20 px-1.5 py-0.5 text-red-300">{counts.bosses} {counts.bosses === 1 ? 'boss' : 'bosses'}</span>}
+            {counts.items > 0 && <span className="rounded-md bg-primary/15 px-1.5 py-0.5 text-primary">{counts.items} {counts.items === 1 ? 'item' : 'itens'}</span>}
+          </div>
+        )}
       </div>
     </Link>
   );

@@ -1,3 +1,4 @@
+import InterfaceStylePanel from "./src/components/InterfaceStylePanel";
 import ThemeSettingsPanel from "./src/components/ThemeSettingsPanel";
 import { db } from "@/deckverseClient";
 
@@ -417,7 +418,8 @@ export default function Settings() {
 
         <div className="space-y-6">
         <div className="mb-6">
-          <ThemeSettingsPanel />
+          <InterfaceStylePanel />
+      <ThemeSettingsPanel />
         </div>
 
           {/* Language */}
