@@ -2,6 +2,11 @@ export const NATIVE_REDIRECT = 'com.deckverse.os://auth/callback';
 export const isNativeApk = () => Boolean(typeof window !== 'undefined' && window.Capacitor?.isNativePlatform?.());
 const backHandlers = new Set();
 
+function reportOAuthError(msg) {
+  try { sessionStorage.setItem('dv_oauth_error', msg); } catch {}
+  window.dispatchEvent(new CustomEvent('deckverse:oauth-error', { detail: msg }));
+}
+
 export function registerNativeBackHandler(fn) {
   if (typeof fn !== 'function') return () => {};
   backHandlers.add(fn);
@@ -9,9 +14,13 @@ export function registerNativeBackHandler(fn) {
 }
 
 export async function openNativeOAuth(url) {
+  try { sessionStorage.removeItem('dv_oauth_error'); } catch {}
   const Browser = window.Capacitor?.Plugins?.Browser;
-  if (isNativeApk() && Browser?.open) await Browser.open({ url, presentationStyle: 'fullscreen' });
-  else window.location.assign(url);
+  if (isNativeApk() && Browser?.open) {
+    await Browser.open({ url, presentationStyle: 'fullscreen' });
+  } else {
+    window.location.assign(url);
+  }
 }
 
 export function initNativeShell(supabase) {
@@ -21,11 +30,15 @@ export function initNativeShell(supabase) {
   StatusBar?.setStyle?.({ style: 'DARK' }).catch(() => {});
 
   const handleAuthUrl = async (url) => {
-    if (!url || !url.startsWith('com.deckverse.os://auth/callback')) return;
+    if (!url || !url.startsWith('com.deckverse.os://')) return;
     Browser?.close?.().catch(() => {});
     try {
       const parsed = new URL(url.replace('com.deckverse.os://', 'https://deckverse.local/'));
-      if (parsed.searchParams.get('error')) { window.location.assign('/login'); return; }
+      const err = parsed.searchParams.get('error_description') || parsed.searchParams.get('error');
+      if (err) {
+        reportOAuthError(`Erro do provedor: ${decodeURIComponent(err.replace(/\+/g, ' '))}`);
+        return;
+      }
       const code = parsed.searchParams.get('code');
       if (code && supabase) {
         const { error } = await supabase.auth.exchangeCodeForSession(code);
@@ -35,10 +48,18 @@ export function initNativeShell(supabase) {
       }
       const h = new URLSearchParams(parsed.hash.replace(/^#/, ''));
       if (h.get('access_token') && h.get('refresh_token') && supabase) {
-        await supabase.auth.setSession({ access_token: h.get('access_token'), refresh_token: h.get('refresh_token') });
+        const { error } = await supabase.auth.setSession({
+          access_token: h.get('access_token'),
+          refresh_token: h.get('refresh_token'),
+        });
+        if (error) throw error;
         window.location.replace('/profile');
+        return;
       }
-    } catch (e) { console.warn('[DeckVerse APK] OAuth error:', e); window.location.assign('/login'); }
+      reportOAuthError(`Callback recebido sem código/token: ${url.slice(0, 90)}`);
+    } catch (e) {
+      reportOAuthError(`Falha na sessão APK: ${e?.message || String(e)}`);
+    }
   };
 
   const urlSub = App?.addListener?.('appUrlOpen', ({ url }) => void handleAuthUrl(url));
@@ -54,6 +75,7 @@ export function initNativeShell(supabase) {
     if (window.location.pathname !== '/') window.history.back();
     else App?.exitApp?.();
   });
+
   return () => {
     urlSub?.then?.((h) => h.remove()).catch(() => {});
     browserSub?.then?.((h) => h.remove()).catch(() => {});

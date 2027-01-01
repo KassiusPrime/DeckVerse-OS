@@ -66,7 +66,7 @@ jobs:
               t = t.replace('<application', '<application android:supportsRtl="true" android:enableOnBackInvokedCallback="true" android:localeConfig="@xml/locales_config"', 1)
           m.write_text(t, encoding="utf-8")
           if 'android:scheme="com.deckverse.os"' not in t:
-              intent = '\n            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="com.deckverse.os" android:host="auth" android:path="/callback" /></intent-filter>'
+              intent = '\n            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="com.deckverse.os" android:host="auth" /></intent-filter>'
               m.write_text(t.replace("</activity>", intent + "\n        </activity>", 1), encoding="utf-8")
           rb = Path("android/build.gradle")
           rt = rb.read_text(encoding="utf-8")

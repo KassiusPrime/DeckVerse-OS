@@ -9,7 +9,7 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [mode, setMode] = useState('login');
-  const [error, setError] = useState('');
+  const [error, setError] = useState(() => { try { return sessionStorage.getItem('dv_oauth_error') || ''; } catch { return ''; } });
   const [info, setInfo] = useState('');
   const [busy, setBusy] = useState('');
 
@@ -21,11 +21,14 @@ export default function Login() {
     const onVisible = () => { if (document.visibilityState === 'visible') setBusy(''); };
     const timer = window.setTimeout(clearBusy, 8000);
     window.addEventListener('focus', clearBusy);
+    const onOAuthErr = (e) => { setError(String(e?.detail || 'Erro no login OAuth.')); setBusy(''); };
+    window.addEventListener('deckverse:oauth-error', onOAuthErr);
     window.addEventListener('deckverse:oauth-closed', clearBusy);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('focus', clearBusy);
+      window.removeEventListener('deckverse:oauth-error', onOAuthErr);
       window.removeEventListener('deckverse:oauth-closed', clearBusy);
       document.removeEventListener('visibilitychange', onVisible);
     };
