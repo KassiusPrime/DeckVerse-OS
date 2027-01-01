@@ -40,6 +40,7 @@ export function getSupabaseBrowserClient() {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,
+        flowType: 'pkce',
       storageKey: 'deckverse-auth-v11',
     },
     global: {

@@ -59,7 +59,7 @@ export default function Gacha() {
   const pulls = Array.isArray(result?.pulls) ? result.pulls : [];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="dv-screen bg-background text-foreground">
       <Navbar />
       <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 sm:px-6 lg:px-8">
         <section className="overflow-hidden rounded-[2rem] border border-primary/25 bg-card p-6 sm:p-9">

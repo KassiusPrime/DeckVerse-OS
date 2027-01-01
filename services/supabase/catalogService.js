@@ -47,7 +47,7 @@ export function toPublicCard(row) {
     rarityReviewed: Boolean(rarity), role: row.role || '', imageUrl: row.image_url || '',
     synopsis: row.synopsis || '', description: row.description || '',
     era: row.era || '', version: row.era || row.version || '',
-    collectionId: row.collection_id, collectionName: row.collections?.name || '', tags: Array.isArray(row.tags) ? row.tags : [], continuity: row.continuity || 'Principal', sub_group: row.sub_group || 'Geral', is_non_canonical: Boolean(row.is_non_canonical), linked_item_id: row.linked_item_id || '', linkedItemId: row.linked_item_id || '', emblem_variant: row.emblem_variant || '', accent_color: row.accent_color || '',
+    collectionId: row.collection_id, collectionName: row.collections?.name || '', tags: Array.isArray(row.tags) ? row.tags : [], aliases: Array.isArray(row.aliases) ? row.aliases : [], continuity: row.continuity || 'Principal', sub_group: row.sub_group || 'Geral', is_non_canonical: Boolean(row.is_non_canonical), linked_item_id: row.linked_item_id || '', linkedItemId: row.linked_item_id || '', emblem_variant: row.emblem_variant || '', accent_color: row.accent_color || '',
   });
 }
 
@@ -65,7 +65,7 @@ export function toPublicForm(row) {
 
 const IDB_NAME = 'DeckVerseCatalogDB';
 const IDB_STORE = 'cache';
-const IDB_KEY = 'catalog_v3';
+const IDB_KEY = 'catalog_v4';
 
 function openCatalogDB() {
   return new Promise((resolve, reject) => {
@@ -135,7 +135,7 @@ export async function loadPublicCatalog() {
   const collectionsPrimary = () => supabase.from('collections').select('id, name, synopsis, description, category, cover_url, tags').eq('is_active', true).order('name').order('id');
   const collectionsLegacy = () => supabase.from('collections').select('id, name, description, category, cover_url').eq('is_active', true).order('name').order('id');
 
-  const cardsExtended = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, synopsis, description, era, tags, continuity, sub_group, is_non_canonical, linked_item_id, emblem_variant, accent_color, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
+  const cardsExtended = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, synopsis, description, era, tags, aliases, continuity, sub_group, is_non_canonical, linked_item_id, emblem_variant, accent_color, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
   const cardsPrimary = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, synopsis, description, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
   const cardsLegacy = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, description, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');
 

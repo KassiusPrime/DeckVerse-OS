@@ -210,7 +210,7 @@ export default function CardDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="dv-screen bg-background text-foreground">
       <Navbar />
       <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 sm:px-6 sm:pt-10 lg:px-8">
         <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -517,7 +517,7 @@ export default function CardDetail() {
 
 function Loading() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="dv-screen bg-background">
       <Navbar />
       <main className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,460px)_1fr] lg:px-8">
         <div className="aspect-[2/3] animate-pulse rounded-3xl border border-border bg-card" />
@@ -533,7 +533,7 @@ function Loading() {
 
 function NotFound() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="dv-screen bg-background">
       <Navbar />
       <main className="mx-auto flex min-h-[65vh] max-w-xl flex-col items-center justify-center px-5 text-center">
         <ImageOff className="h-10 w-10 text-muted-foreground/40" />

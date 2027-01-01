@@ -1,3 +1,4 @@
+import { registerNativeBackHandler } from './src/native/capacitorBridge.js';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, Search, Sparkles, X } from 'lucide-react';
@@ -12,6 +13,7 @@ export default function Omnitrix3DGallery({
   currentImage = '',
 }) {
   const [open, setOpen] = useState(false);
+  React.useEffect(() => (open ? registerNativeBackHandler(() => { setOpen(false); return true; }) : undefined), [open]);
   const [flashKey, setFlashKey] = useState(0);
   const [focusIdx, setFocusIdx] = useState(0);
   const [typeFilter, setTypeFilter] = useState('Todos');

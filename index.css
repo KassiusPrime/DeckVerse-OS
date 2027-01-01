@@ -341,3 +341,6 @@ button:not(:disabled):active, a:active { transform: scale(0.97); transition: tra
 }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-thumb { background: rgba(0,240,255,.25); border-radius: 9999px; }
+
+:root{--dv-bottom-nav-height:calc(67px + env(safe-area-inset-bottom,0px));}
+.dv-screen{min-height:100vh;min-height:100dvh;}

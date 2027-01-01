@@ -80,7 +80,7 @@ export default function AuthCallback() {
   }, [navigate]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-5 text-center text-foreground">
+    <main className="flex dv-screen items-center justify-center bg-background px-5 text-center text-foreground">
       <div className="w-full max-w-md rounded-3xl border border-border bg-card p-8 shadow-2xl">
         {error ? (
           <>

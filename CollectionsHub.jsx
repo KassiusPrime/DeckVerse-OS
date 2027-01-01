@@ -268,7 +268,7 @@ export default function CollectionsHub() {
     return activeList.filter((entity) => {
       if (metaFilter !== 'all' && entity?.metadata?.category !== metaFilter) return false;
       if (!needle) return true;
-      return [getName(entity), entity.baseName, getSummary(entity), entity.rarity, entity.role, entity?.metadata?.category].some((value) => normalize(value).includes(needle));
+      return [getName(entity), entity.baseName, ...(Array.isArray(entity.aliases) ? entity.aliases : []), ...(Array.isArray(entity.tags) ? entity.tags : []), getSummary(entity), entity.rarity, entity.role, entity?.metadata?.category].some((value) => normalize(value).includes(needle));
     });
   }, [activeList, detailQuery, metaFilter]);
 

@@ -5,9 +5,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Versao (ex: v1.0.7)'
+        description: 'Versao (ex: v1.0.9)'
         required: true
-        default: 'v1.0.7'
+        default: 'v1.0.9'
 permissions:
   contents: write
 jobs:
@@ -16,16 +16,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: '22', cache: 'npm' }
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
+        with: { distribution: temurin, java-version: '21' }
       - name: Build Web
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
           VITE_APP_VERSION: ${{ github.event.inputs.version || github.ref_name }}
-        run: npm ci || npm install && npm run build
-      - name: Build APK Release Assinado
+        run: npm ci --no-audit --no-fund && npm run build
+      - name: Validar Keystore e Build APK Release
+        shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -34,48 +35,45 @@ jobs:
           VER: ${{ github.event.inputs.version || github.ref_name }}
           RUN_NUM: ${{ github.run_number }}
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor/browser @capacitor/status-bar @capacitor/assets
+          set -euo pipefail
+          for k in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD; do
+            [[ -n "${!k:-}" ]] || { echo "::error::Secret ausente: $k"; exit 1; }
+          done
+          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7 @capacitor/browser@7 @capacitor/status-bar@7 @capacitor/assets@3
           npx cap add android || true
           mkdir -p resources
           [ -f resources/icon.png ] || cp public/icon-512.png resources/icon.png
           npx capacitor-assets generate --android --iconBackgroundColor '#030305' --iconBackgroundColorDark '#030305' --splashBackgroundColor '#030305' --splashBackgroundColorDark '#030305' || true
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/deckverse-release.p12
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/deckverse-release.p12
+          keytool -list -storetype PKCS12 -keystore android/app/deckverse-release.p12 -storepass "$ANDROID_KEYSTORE_PASSWORD" >/dev/null
           python3 - <<'PY'
           import os, re
           from pathlib import Path
           m = Path("android/app/src/main/AndroidManifest.xml")
           t = m.read_text(encoding="utf-8")
-          intent = '\n            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="com.deckverse.os" android:host="auth" /></intent-filter>'
           if 'android:scheme="com.deckverse.os"' not in t:
+              intent = '\n            <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="com.deckverse.os" android:host="auth" android:path="/callback" /></intent-filter>'
               m.write_text(t.replace("</activity>", intent + "\n        </activity>", 1), encoding="utf-8")
           g = Path("android/app/build.gradle")
           gt = g.read_text(encoding="utf-8")
-          ver_name = os.environ["VER"].lstrip("v")
-          ver_code = str(int(os.environ["RUN_NUM"]) + 10)
-          gt = re.sub(r"versionCode\s+\d+", f"versionCode {ver_code}", gt)
-          gt = re.sub(r'versionName\s+"[^"]*"', f'versionName "{ver_name}"', gt)
-          sign_block = '''
-              signingConfigs {
-                  release {
-                      storeFile file("deckverse-release.p12")
-                      storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
-                      keyAlias System.getenv("ANDROID_KEY_ALIAS")
-                      keyPassword System.getenv("ANDROID_KEY_PASSWORD")
-                  }
-              }
-              buildTypes {
-                  release {
-                      signingConfig signingConfigs.release'''
-          gt = gt.replace("    buildTypes {\n        release {", sign_block, 1)
+          if "DECKVERSE_SIGN" not in gt:
+              sig = '\n    // DECKVERSE_SIGN\n    signingConfigs { release { storeFile file("deckverse-release.p12"); storeType "PKCS12"; storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD"); keyAlias System.getenv("ANDROID_KEY_ALIAS"); keyPassword System.getenv("ANDROID_KEY_PASSWORD") } }\n'
+              gt = re.sub(r"(?m)^(\s*buildTypes\s*\{)", sig + r"\1", gt, count=1)
+              gt = re.sub(r"(release\s*\{)", r"\1\n            signingConfig signingConfigs.release", gt, count=1)
+          gt = re.sub(r"(?m)(versionCode\s+)\d+", rf"\g<1>{int(os.environ['RUN_NUM']) + 10}", gt, count=1)
+          gt = re.sub(r'(?m)(versionName\s+)"[^"]*"', rf'\g<1>"{os.environ["VER"].lstrip("v")}"', gt, count=1)
           g.write_text(gt, encoding="utf-8")
           PY
           npx cap sync android
-          cd android && chmod +x gradlew && ./gradlew assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk "../DeckVerse-OS-${VER}-android-arm64-v8a.apk"
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleRelease
+          cd ..
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          "$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)/apksigner" verify --verbose "$APK"
+          cp "$APK" "DeckVerse-OS-${VER}-android-arm64-v8a.apk"
       - name: Publicar Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event.inputs.version || github.ref_name }}
           name: DeckVerse OS ${{ github.event.inputs.version || github.ref_name }}
-          body: "APK Release assinado (auto-update sem desinstalar), Hooks do CardDetail corrigidos, Cold-Start OAuth, lock no Gacha e icone tatico."
+          body: "APK Release assinado e verificado com apksigner, PKCE OAuth nativo, botao Voltar em modais e deduplicacao Marvel/DC/Ben 10."
           files: DeckVerse-OS-*-android-arm64-v8a.apk

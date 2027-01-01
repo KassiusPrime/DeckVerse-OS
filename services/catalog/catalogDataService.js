@@ -65,7 +65,7 @@ export async function loadCatalogSnapshot() {
   const collections = (catalog.collections || []).map((entry) => ({
     id: entry.id, code: entry.id, collectionCode: entry.id, name: entry.name,
     synopsis: entry.synopsis || '', description: entry.description || '', category: entry.category, media_type: entry.media_type || '', universe_slug: entry.universe_slug || '',
-    image_url: entry.coverUrl, cover_url: entry.coverUrl, tags: Array.isArray(entry.tags) ? entry.tags : [],
+    image_url: entry.coverUrl, cover_url: entry.coverUrl, tags: Array.isArray(entry.tags) ? entry.tags : [], aliases: Array.isArray(entry.aliases) ? entry.aliases : [],
   }));
 
   const formsByCard = new Map();

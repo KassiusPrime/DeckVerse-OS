@@ -48,7 +48,7 @@ test('Browser client uses only publishable/anon credentials', () => {
 });
 
 test('Discord OAuth is the product login path', () => {
-  assert.match(auth, /provider:\s*['"]discord['"]/);
+  assert.match(auth, /signInWithProvider\(['"]discord['"]\)|provider:\s*['"]discord['"]/);
   assert.match(auth, /signInWithOAuth/);
   assert.match(auth, /\/auth\/callback/);
   assert.doesNotMatch(auth, /signInWithEmailAndPassword|createUserWithEmailAndPassword/);
