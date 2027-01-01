@@ -37,7 +37,7 @@ async function fetchWithSchemaFallback(queries, label) {
 }
 
 export function toPublicCollection(row) {
-  return { id: row.id, name: row.name, synopsis: row.synopsis || '', description: row.description || '', category: row.category || '', coverUrl: row.cover_url || row.image_url || '', tags: Array.isArray(row.tags) ? row.tags : [] };
+  return { id: row.id, name: row.name, synopsis: row.synopsis || '', description: row.description || '', category: row.category || '', coverUrl: row.cover_url || row.image_url || '', tags: Array.isArray(row.tags) ? row.tags : [], parentCollectionId: row.parent_collection_id || row.parentCollectionId || null, parent_collection_id: row.parent_collection_id || row.parentCollectionId || null };
 }
 
 export function toPublicCard(row) {
@@ -65,7 +65,7 @@ export function toPublicForm(row) {
 
 const IDB_NAME = 'DeckVerseCatalogDB';
 const IDB_STORE = 'cache';
-const IDB_KEY = 'catalog_v11';
+const IDB_KEY = 'catalog_v12';
 
 function openCatalogDB() {
   return new Promise((resolve, reject) => {
@@ -132,7 +132,7 @@ export async function loadPublicCatalog() {
   }
 
   const supabase = getSupabaseBrowserClient();
-  const collectionsPrimary = () => supabase.from('collections').select('id, name, synopsis, description, category, cover_url, tags').eq('is_active', true).order('name').order('id');
+  const collectionsPrimary = () => supabase.from('collections').select('id, name, synopsis, description, category, cover_url, tags, parent_collection_id').eq('is_active', true).order('name').order('id');
   const collectionsLegacy = () => supabase.from('collections').select('id, name, description, category, cover_url').eq('is_active', true).order('name').order('id');
 
   const cardsExtended = () => supabase.from('cards').select('id, collection_id, name, entity_type, rarity, role, image_url, synopsis, description, era, tags, aliases, continuity, sub_group, is_non_canonical, linked_item_id, emblem_variant, accent_color, collections!inner(name, is_active)').eq('is_active', true).eq('collections.is_active', true).order('name').order('id');

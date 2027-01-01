@@ -213,6 +213,31 @@ export default function CollectionsHub() {
     [collections]
   );
 
+  const childCollectionsMap = useMemo(() => {
+    const map = new Map();
+    for (const col of uniqueCollections) {
+      const pid = col.parentCollectionId || col.parent_collection_id;
+      if (!pid) continue;
+      if (!map.has(pid)) map.set(pid, []);
+      map.get(pid).push(col);
+    }
+    return map;
+  }, [uniqueCollections]);
+
+  const matchesTree = (entity, col) => {
+    if (!col) return false;
+    if (collectionMatches(entity, col)) return true;
+    const kids = childCollectionsMap.get(col.id) || [];
+    return kids.some((kid) => collectionMatches(entity, kid));
+  };
+
+  const formMatchesTree = (form, col) => {
+    if (!col) return false;
+    if (formMatchesCollection(form, col)) return true;
+    const kids = childCollectionsMap.get(col.id) || [];
+    return kids.some((kid) => formMatchesCollection(form, kid));
+  };
+
   const selectedCollection = useMemo(() => {
     if (!routeCollectionKey) return null;
     const needle = normalize(decodeURIComponent(routeCollectionKey));
@@ -232,10 +257,10 @@ export default function CollectionsHub() {
     const map = new Map();
     for (const collection of uniqueCollections) {
       map.set(collection.id || getName(collection), {
-        characters: characters.filter((entity) => collectionMatches(entity, collection)).length,
-        forms: forms.filter((form) => formMatchesCollection(form, collection)).length,
-        items: items.filter((entity) => collectionMatches(entity, collection)).length,
-        bosses: bosses.filter((entity) => collectionMatches(entity, collection)).length,
+        characters: characters.filter((entity) => matchesTree(entity, collection)).length,
+        forms: forms.filter((form) => formMatchesTree(form, collection)).length,
+        items: items.filter((entity) => matchesTree(entity, collection)).length,
+        bosses: bosses.filter((entity) => matchesTree(entity, collection)).length,
       });
     }
     return map;
@@ -261,6 +286,7 @@ export default function CollectionsHub() {
   const filteredCollections = useMemo(() => {
     const tokens = normSearch(query).split(/\s+/).filter(Boolean);
     return uniqueCollections.filter((entry) => {
+      if (!tokens.length && (entry.parentCollectionId || entry.parent_collection_id)) return false;
       if (mediaTab !== 'all' && entry._meta.tab !== mediaTab) return false;
       if (publisherFilter !== 'all' && entry._meta.publisher !== publisherFilter) return false;
       if (!tokens.length) return true;
@@ -299,10 +325,10 @@ export default function CollectionsHub() {
     });
   }, [filteredCollections]);
 
-  const selectedCharacters = useMemo(() => selectedCollection ? characters.filter((entity) => collectionMatches(entity, selectedCollection)).sort(alphaCompare) : [], [characters, selectedCollection]);
-  const selectedForms = useMemo(() => selectedCollection ? forms.filter((form) => formMatchesCollection(form, selectedCollection)).sort(alphaCompare) : [], [forms, selectedCollection]);
-  const selectedItems = useMemo(() => selectedCollection ? items.filter((entity) => collectionMatches(entity, selectedCollection)).sort(alphaCompare) : [], [items, selectedCollection]);
-  const selectedBosses = useMemo(() => selectedCollection ? bosses.filter((entity) => collectionMatches(entity, selectedCollection)).sort(alphaCompare) : [], [bosses, selectedCollection]);
+  const selectedCharacters = useMemo(() => selectedCollection ? characters.filter((entity) => matchesTree(entity, selectedCollection)).sort(alphaCompare) : [], [characters, selectedCollection, childCollectionsMap]);
+  const selectedForms = useMemo(() => selectedCollection ? forms.filter((form) => formMatchesTree(form, selectedCollection)).sort(alphaCompare) : [], [forms, selectedCollection, childCollectionsMap]);
+  const selectedItems = useMemo(() => selectedCollection ? items.filter((entity) => matchesTree(entity, selectedCollection)).sort(alphaCompare) : [], [items, selectedCollection, childCollectionsMap]);
+  const selectedBosses = useMemo(() => selectedCollection ? bosses.filter((entity) => matchesTree(entity, selectedCollection)).sort(alphaCompare) : [], [bosses, selectedCollection, childCollectionsMap]);
 
   const activeList = activeTab === 'forms' ? selectedForms : activeTab === 'items' ? selectedItems : activeTab === 'bosses' ? selectedBosses : selectedCharacters;
 
@@ -524,13 +550,19 @@ export default function CollectionsHub() {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main className="mx-auto w-full max-w-[1480px] px-4 pb-28 pt-5 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={() => navigate('/collections')}
-          className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-extrabold text-muted-foreground hover:bg-muted/60 hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" /> Todas as coleções
-        </button>
+        {(() => {
+          const pid = selectedCollection.parentCollectionId || selectedCollection.parent_collection_id;
+          const parentCol = pid ? uniqueCollections.find((c) => c.id === pid) : null;
+          return (
+            <button
+              type="button"
+              onClick={() => navigate(parentCol ? `/collections/${encodeURIComponent(parentCol.id)}` : '/collections')}
+              className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-xl px-2 text-sm font-extrabold text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" /> {parentCol ? `Voltar para ${getName(parentCol)}` : 'Todas as coleções'}
+            </button>
+          );
+        })()}
 
         <section className="relative min-h-[290px] overflow-hidden rounded-3xl border border-border bg-card sm:min-h-[340px]">
           <CollectionCover src={cover} name={getName(selectedCollection)} className="absolute inset-0 h-full w-full object-cover object-top" />
@@ -543,6 +575,42 @@ export default function CollectionsHub() {
             {summary && <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">{summary}</p>}
           </div>
         </section>
+
+        {(childCollectionsMap.get(selectedCollection.id) || []).length > 0 && (
+          <section className="mt-6">
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="text-xs font-black uppercase tracking-[.18em] text-primary">
+                Subcoleções ({(childCollectionsMap.get(selectedCollection.id) || []).length})
+              </h2>
+              <span className="text-[11px] font-semibold text-muted-foreground">Toque em uma série ou navegue por tudo abaixo</span>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              {(childCollectionsMap.get(selectedCollection.id) || []).map((sub) => {
+                const sc = countsMap.get(sub.id || getName(sub)) || { characters: 0, forms: 0, items: 0, bosses: 0 };
+                const totalSub = sc.characters + sc.items + sc.bosses;
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    onClick={() => navigate(`/collections/${encodeURIComponent(sub.id)}`)}
+                    className="group relative aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-card text-left transition hover:border-primary/60"
+                  >
+                    <CollectionCover
+                      src={sub.coverUrl || sub.cover_url}
+                      name={getName(sub)}
+                      className="absolute inset-0 h-full w-full object-cover object-top transition duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
+                    <div className="relative flex h-full flex-col justify-end p-3">
+                      <span className="line-clamp-2 text-xs font-black text-white sm:text-sm">{getName(sub)}</span>
+                      <span className="mt-0.5 text-[10px] font-bold text-primary">{totalSub} cartas</span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <section className="mt-5 rounded-2xl border border-border bg-card p-3 sm:p-4">
           <div className="flex gap-2 overflow-x-auto pb-1">
