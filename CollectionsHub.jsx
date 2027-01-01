@@ -120,51 +120,67 @@ function CollectionGridCard({ collection, counts, meta }) {
 }
 
 function AssetCard({ entity, kind }) {
+  const [prefs] = useUiPrefs();
   const name = getName(entity);
   const isForm = kind === 'form';
   const isItem = kind === 'item';
   const isBoss = kind === 'boss';
+  const isOverlay = prefs.cardLayout === 'overlay';
+  const isCompact = prefs.gridColumns === '3';
   const image = entity.image_url || entity.imageUrl || '';
   const label = isForm ? (entity.baseName || 'Forma') : isItem ? 'Item' : isBoss ? 'Boss' : 'Personagem';
   const targetId = isForm ? entity.baseCharacterId : entity.id;
+  const ptAlias = prefs.showPtAlias && Array.isArray(entity.aliases)
+    ? entity.aliases.find((a) => a && a.toLowerCase() !== name.toLowerCase() && !name.toLowerCase().includes(a.toLowerCase()))
+    : '';
+  const borderClass = isBoss
+    ? 'border-destructive/45 hover:border-destructive'
+    : isItem
+      ? 'border-secondary/35 hover:border-secondary/70'
+      : 'border-border/80 hover:border-primary/50';
 
-  const content = (
-    <div
-      className={`group overflow-hidden rounded-2xl border bg-card text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgba(0,0,0,.3)] ${
-        isBoss
-          ? 'border-destructive/45 hover:border-destructive'
-          : isItem
-            ? 'border-secondary/35 hover:border-secondary/70'
-            : 'border-border/80 hover:border-primary/50'
-      }`}
-    >
+  const topBadge = (isBoss || isItem) && (
+    <div className="pointer-events-none absolute left-2 top-2 z-10">
+      {isBoss ? (
+        <span className="inline-flex items-center gap-1 rounded-md bg-destructive/90 px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-destructive-foreground shadow">
+          <Skull className="h-3 w-3" /> Boss
+        </span>
+      ) : (
+        <span className="inline-flex items-center gap-1 rounded-md bg-secondary/90 px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-secondary-foreground shadow">
+          <Package className="h-3 w-3" /> Item
+        </span>
+      )}
+    </div>
+  );
+
+  const content = isOverlay ? (
+    <div className={`group overflow-hidden rounded-2xl border bg-card text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgba(0,0,0,.3)] ${borderClass}`}>
       <div className="relative aspect-[2/3] overflow-hidden bg-muted">
-        <Media
-          src={image}
-          alt={name}
-          className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-[1.03] ${
-            isItem ? 'object-contain bg-background/85 p-3' : 'object-cover object-top'
-          }`}
-        />
-        {(isBoss || isItem) && (
-          <div className="pointer-events-none absolute left-2.5 top-2.5 z-10">
-            {isBoss ? (
-              <span className="inline-flex items-center gap-1 rounded-md bg-destructive/90 px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-destructive-foreground shadow">
-                <Skull className="h-3 w-3" /> Boss
-              </span>
-            ) : (
-              <span className="inline-flex items-center gap-1 rounded-md bg-secondary/90 px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider text-secondary-foreground shadow">
-                <Package className="h-3 w-3" /> Item
-              </span>
-            )}
-          </div>
-        )}
+        <Media src={image} alt={name} className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-[1.03] ${isItem ? 'object-contain bg-background/85 p-3' : 'object-cover object-top'}`} />
+        {topBadge}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
         <div className="absolute inset-x-3 bottom-3">
-          <div className="mb-1 text-[11px] font-bold uppercase tracking-[.1em] text-white/75">
-            {label}{entity.rarity ? ` · ${entity.rarity}` : ''}
-          </div>
+          <div className="mb-1 text-[10px] font-bold uppercase tracking-[.1em] text-white/75">{label}{entity.rarity ? ` · ${entity.rarity}` : ''}</div>
           <h3 className="line-clamp-2 text-sm font-black leading-tight text-white sm:text-base">{name}</h3>
+          {ptAlias && <p className="mt-0.5 truncate text-[11px] text-white/70">{ptAlias}</p>}
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(0,0,0,.3)] ${borderClass}`}>
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">
+        <Media src={image} alt={name} className={`h-full w-full transition duration-500 group-hover:scale-[1.03] ${isItem ? 'object-contain bg-background/85 p-3' : 'object-cover object-top'}`} />
+        {topBadge}
+      </div>
+      <div className={`flex flex-1 flex-col justify-between border-t border-border/70 bg-card ${isCompact ? 'p-2' : 'p-2.5 sm:p-3'}`}>
+        <div>
+          {!isCompact && (
+            <div className="mb-0.5 text-[10px] font-bold uppercase tracking-[.08em] text-muted-foreground">
+              {label}{entity.rarity ? ` · ${entity.rarity}` : ''}
+            </div>
+          )}
+          <h3 className={`line-clamp-2 font-black leading-snug text-foreground ${isCompact ? 'text-xs' : 'text-xs sm:text-sm'}`}>{name}</h3>
+          {ptAlias && !isCompact && <p className="mt-0.5 truncate text-[11px] text-muted-foreground">{ptAlias}</p>}
         </div>
       </div>
     </div>
@@ -260,14 +276,14 @@ export default function CollectionsHub() {
     const order = [
       'Animes & Mangás',
       'Games',
-      'HQs & Quadrinhos',
+      'HQs', 'HQs & Quadrinhos',
       'Animações',
-      'Séries & Cinema',
-      'Literatura, Mitologia & História',
+      'Séries & TV', 'Cinema', 'Séries & Cinema',
+      'Literatura & Mitologia', 'Literatura, Mitologia & História',
     ];
     const map = new Map();
     for (const col of filteredCollections) {
-      const group = col.media_type || tabLabels.get(col._meta.tab) || 'Outros';
+      const group = col.category || col.media_type || tabLabels.get(col._meta.tab) || 'Outros';
       if (!map.has(group)) map.set(group, []);
       map.get(group).push(col);
     }
