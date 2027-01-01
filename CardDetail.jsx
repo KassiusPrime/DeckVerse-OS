@@ -68,6 +68,7 @@ export default function CardDetail() {
   const { isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
   const [selectedFormId, setSelectedFormId] = useState('base');
+  const [formSearch, setFormSearch] = useState('');
   const [formTypeFilter, setFormTypeFilter] = useState('all');
   const [eraFilter, setEraFilter] = useState('all');
   const [editorOpen, setEditorOpen] = useState(false);
@@ -156,6 +157,7 @@ export default function CardDetail() {
     setSelectedFormId('base');
     setFormTypeFilter('all');
     setEraFilter('all');
+    setFormSearch('');
   }, [id]);
 
   const dbFormsQuery = useQuery({
@@ -184,6 +186,20 @@ export default function CardDetail() {
     return out;
   }, [dbForms, forms]);
 
+  const filteredForms = useMemo(() => {
+    const q = formSearch.trim().toLowerCase();
+    return mergedForms.filter((f) => {
+      if (formTypeFilter !== 'all' && f.formType !== formTypeFilter) return false;
+      if (eraFilter !== 'all' && (f.era || baseEra) !== eraFilter) return false;
+      if (q) {
+        const hay = `${f.name || ''} ${f.era || ''} ${f.formType || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [mergedForms, formTypeFilter, eraFilter, baseEra, formSearch]);
+  const isManyForms = mergedForms.length >= 7;
+
   if (snapshotQuery.isLoading) return <Loading />;
   if (!entity) return <NotFound />;
 
@@ -197,10 +213,15 @@ export default function CardDetail() {
   const collectionName = entity.collection || entity.series || 'DeckVerse';
   const collectionId = entity.collection_id || entity.collectionCode || '';
   const EntityIcon = entityIcon(entity);
-  const synopsis = selectedForm?.synopsis || entity.synopsis || '';
-  const extendedLore = selectedForm?.description || entity.description || entity.lore || '';
+  const formSynopsis = (selectedForm?.synopsis || selectedForm?.description || '').trim();
+  const synopsis = selectedForm
+    ? (formSynopsis || `Forma canônica de ${getName(entity)}${activeEra ? ` (${activeEra})` : ''}.`)
+    : (entity.synopsis || '');
+  const extendedLore = selectedForm
+    ? (selectedForm?.description && selectedForm.description.trim() !== formSynopsis ? selectedForm.description : '')
+    : (entity.description || entity.lore || '');
 
-  const cycleIds = ['base', ...visibleForms.filter((f) => !f.locked).map((f) => f.id)];
+  const cycleIds = ['base', ...filteredForms.filter((f) => !f.locked).map((f) => f.id)];
   const currentCycleIndex = Math.max(0, cycleIds.indexOf(selectedForm ? selectedForm.id : 'base'));
   const canCycle = cycleIds.length > 1;
   const stepForm = (delta) => {
@@ -220,7 +241,7 @@ export default function CardDetail() {
           >
             <ArrowLeft className="h-4 w-4" /> Voltar à coleção
           </Link>
-          {forms.length > 0 && (
+          {mergedForms.length > 0 && (
             <Link
               to="/forms"
               className="inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-bold text-muted-foreground hover:bg-muted/50 hover:text-primary"
@@ -347,7 +368,7 @@ export default function CardDetail() {
               <div className="mt-4 rounded-2xl border border-border bg-card p-3.5">
                 <div className="mb-2.5 flex items-center justify-between gap-2 px-1">
                   <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.14em] text-muted-foreground">
-                    <Sparkles className="h-4 w-4 text-primary" /> Formas &amp; Eras ({forms.length})
+                    <Sparkles className="h-4 w-4 text-primary" /> Formas &amp; Eras ({mergedForms.length})
                   </div>
                   {selectedForm && (
                     <button
@@ -396,26 +417,118 @@ export default function CardDetail() {
                   </div>
                 )}
 
-                <div className="flex gap-2 overflow-x-auto pb-1">
-                  <FormButton
-                    label="Base"
-                    sublabel={baseEra || entityLabel(entity)}
-                    thumb={playerArtwork?.effective_url || entity.image_url || entity.imageUrl || ''}
-                    active={selectedFormId === 'base'}
-                    onClick={() => setSelectedFormId('base')}
-                  />
-                  {visibleForms.map((form) => (
-                    <FormButton
-                      key={form.id}
-                      label={form.name}
-                      sublabel={form.era || formTypeLabel(form.formType)}
-                      thumb={form.image}
-                      locked={form.locked}
-                      active={selectedFormId === form.id}
-                      onClick={() => !form.locked && setSelectedFormId(form.id)}
+                {isManyForms && (
+                  <div className="relative mb-2.5">
+                    <input
+                      type="text"
+                      value={formSearch}
+                      onChange={(e) => setFormSearch(e.target.value)}
+                      placeholder={`Buscar entre ${mergedForms.length} formas...`}
+                      className="h-9 w-full rounded-xl border border-border bg-background px-3 pr-8 text-xs font-medium text-foreground placeholder:text-muted-foreground outline-none focus:border-primary"
                     />
-                  ))}
-                </div>
+                    {formSearch && (
+                      <button
+                        type="button"
+                        onClick={() => setFormSearch('')}
+                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md px-1.5 py-0.5 text-xs font-black text-muted-foreground hover:text-foreground"
+                        aria-label="Limpar busca de formas"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {isManyForms ? (
+                  <div className="grid max-h-[280px] grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
+                    {(!formSearch.trim() || 'base'.includes(formSearch.trim().toLowerCase())) && (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedFormId('base')}
+                        className={`flex flex-col items-center rounded-xl border p-1.5 text-center transition ${
+                          selectedFormId === 'base'
+                            ? 'border-primary bg-primary/15 ring-1 ring-primary'
+                            : 'border-border bg-background/70 hover:border-primary/40'
+                        }`}
+                      >
+                        <div className="aspect-square w-full overflow-hidden rounded-lg bg-muted">
+                          {(playerArtwork?.effective_url || entity.image_url || entity.imageUrl) && (
+                            <img
+                              src={playerArtwork?.effective_url || entity.image_url || entity.imageUrl}
+                              alt="Base"
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="h-full w-full object-cover object-top"
+                            />
+                          )}
+                        </div>
+                        <span className="mt-1 line-clamp-1 w-full text-[10px] font-black text-foreground">Base</span>
+                      </button>
+                    )}
+                    {filteredForms.map((form) => (
+                      <button
+                        key={form.id}
+                        type="button"
+                        disabled={form.locked}
+                        onClick={() => !form.locked && setSelectedFormId(form.id)}
+                        className={`flex flex-col items-center rounded-xl border p-1.5 text-center transition ${
+                          selectedFormId === form.id
+                            ? 'border-primary bg-primary/15 ring-1 ring-primary'
+                            : 'border-border bg-background/70 hover:border-primary/40'
+                        } ${form.locked ? 'opacity-45' : ''}`}
+                      >
+                        <div className="aspect-square w-full overflow-hidden rounded-lg bg-muted">
+                          {form.image && (
+                            <img
+                              src={form.image}
+                              alt={form.name}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="h-full w-full object-cover object-top"
+                            />
+                          )}
+                        </div>
+                        <span className="mt-1 line-clamp-1 w-full text-[10px] font-bold text-foreground">{form.name}</span>
+                      </button>
+                    ))}
+                    {!filteredForms.length && (
+                      <div className="col-span-full py-6 text-center text-xs text-muted-foreground">
+                        Nenhuma forma encontrada para "{formSearch}".
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex gap-2 overflow-x-auto pb-1">
+                    <FormButton
+                      label="Base"
+                      sublabel={baseEra || entityLabel(entity)}
+                      thumb={playerArtwork?.effective_url || entity.image_url || entity.imageUrl || ''}
+                      active={selectedFormId === 'base'}
+                      onClick={() => setSelectedFormId('base')}
+                    />
+                    {filteredForms.map((form) => (
+                      <FormButton
+                        key={form.id}
+                        label={form.name}
+                        sublabel={form.era || formTypeLabel(form.formType)}
+                        thumb={form.image}
+                        locked={form.locked}
+                        active={selectedFormId === form.id}
+                        onClick={() => !form.locked && setSelectedFormId(form.id)}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {selectedForm && (
+                  <div className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-3 lg:hidden">
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-black uppercase tracking-[.12em] text-primary">
+                      <span className="truncate">{selectedForm.name}</span>
+                      {activeEra && <span className="shrink-0 opacity-80">{activeEra}</span>}
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-foreground/90">{synopsis}</p>
+                  </div>
+                )}
               </div>
             )}
           </section>
