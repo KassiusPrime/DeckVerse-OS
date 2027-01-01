@@ -15,20 +15,29 @@ export default function Login() {
 
   if (isAuthenticated) return <Navigate to="/profile" replace />;
 
+  // dv-oauth-permanent-listener
+  useEffect(() => {
+    const onOAuthErr = (e) => { setError(String(e?.detail || 'Erro no login OAuth.')); setBusy(''); };
+    const onOAuthInfo = (e) => { setInfo(String(e?.detail || '')); };
+    window.addEventListener('deckverse:oauth-error', onOAuthErr);
+    window.addEventListener('deckverse:oauth-info', onOAuthInfo);
+    return () => {
+      window.removeEventListener('deckverse:oauth-error', onOAuthErr);
+      window.removeEventListener('deckverse:oauth-info', onOAuthInfo);
+    };
+  }, []);
+
   useEffect(() => {
     if (!busy || busy === 'email') return undefined;
     const clearBusy = () => setBusy('');
     const onVisible = () => { if (document.visibilityState === 'visible') setBusy(''); };
     const timer = window.setTimeout(clearBusy, 8000);
     window.addEventListener('focus', clearBusy);
-    const onOAuthErr = (e) => { setError(String(e?.detail || 'Erro no login OAuth.')); setBusy(''); };
-    window.addEventListener('deckverse:oauth-error', onOAuthErr);
     window.addEventListener('deckverse:oauth-closed', clearBusy);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       window.clearTimeout(timer);
       window.removeEventListener('focus', clearBusy);
-      window.removeEventListener('deckverse:oauth-error', onOAuthErr);
       window.removeEventListener('deckverse:oauth-closed', clearBusy);
       document.removeEventListener('visibilitychange', onVisible);
     };

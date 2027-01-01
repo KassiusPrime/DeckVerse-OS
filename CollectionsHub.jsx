@@ -156,7 +156,7 @@ function AssetCard({ entity, kind }) {
   const content = isOverlay ? (
     <div className={`group overflow-hidden rounded-2xl border bg-card text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_48px_rgba(0,0,0,.3)] ${borderClass}`}>
       <div className="relative aspect-[2/3] overflow-hidden bg-muted">
-        <Media src={image} alt={name} className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-[1.03] ${isItem ? 'object-contain bg-background/85 p-3' : 'object-cover object-top'}`} />
+        <Media src={image} alt={name} className={`absolute inset-0 h-full w-full transition duration-500 group-hover:scale-[1.03] ${isItem ? 'object-cover object-center' : 'object-cover object-top'}`} />
         {topBadge}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
         <div className="absolute inset-x-3 bottom-3">
@@ -169,7 +169,7 @@ function AssetCard({ entity, kind }) {
   ) : (
     <div className={`group flex h-full flex-col overflow-hidden rounded-2xl border bg-card text-left transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(0,0,0,.3)] ${borderClass}`}>
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-muted">
-        <Media src={image} alt={name} className={`h-full w-full transition duration-500 group-hover:scale-[1.03] ${isItem ? 'object-contain bg-background/85 p-3' : 'object-cover object-top'}`} />
+        <Media src={image} alt={name} className={`h-full w-full transition duration-500 group-hover:scale-[1.03] ${isItem ? 'object-cover object-center' : 'object-cover object-top'}`} />
         {topBadge}
       </div>
       <div className={`flex flex-1 flex-col justify-between border-t border-border/70 bg-card ${isCompact ? 'p-2' : 'p-2.5 sm:p-3'}`}>

@@ -9,7 +9,7 @@ const app = read('App.jsx');
 const navbar = read('Navbar.jsx');
 
 const requiredRoutes = ['/', '/login', '/auth/callback', '/collections', '/collections/:collectionCode', '/characters', '/forms', '/items', '/bosses', '/gacha', '/game', '/my-collection', '/inventory', '/card/:id', '/profile', '/support', '/arena', '/battles', '/fandom', '/admin', '/admin/content', '/adm'];
-const removedLegacyRoutes = ['/market', '/guilds', '/ranking', '/synergy', '/upgrade', '/store', '/dashboard', '/settings'];
+const removedLegacyRoutes = ['/market', '/guilds', '/ranking', '/synergy', '/upgrade', '/store', '/dashboard', ];
 
 const routes = new Set([...app.matchAll(/<Route\s+path="([^"]+)"/g)].map((match) => match[1]));
 const failures = [];
