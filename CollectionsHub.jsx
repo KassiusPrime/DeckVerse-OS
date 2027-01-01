@@ -37,7 +37,8 @@ function CollectionCover({ src, name, className = '' }) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [src]);
   if (src && !failed) {
-    return <img src={src} alt={name} loading="lazy" decoding="async" className={className} onError={() => setFailed(true)} />;
+    const fitClass = `${String(className || '').replace(/\bobject-contain\b/g, 'object-cover')} object-cover`.trim();
+    return <img src={src} alt={name} loading="lazy" decoding="async" className={fitClass} onError={() => setFailed(true)} />;
   }
 
   return (
