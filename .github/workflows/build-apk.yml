@@ -71,7 +71,7 @@ jobs:
           if "DECKVERSE_SIGN" not in gt:
               sig = '\n    // DECKVERSE_SIGN\n    signingConfigs { release { storeFile file("deckverse-release.p12"); storeType "PKCS12"; storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD"); keyAlias System.getenv("ANDROID_KEY_ALIAS"); keyPassword System.getenv("ANDROID_KEY_PASSWORD") } }\n'
               gt = re.sub(r"(?m)^(\s*buildTypes\s*\{)", sig + r"\1", gt, count=1)
-              gt = re.sub(r"(release\s*\{)", r"\1\n            signingConfig signingConfigs.release", gt, count=1)
+              gt = re.sub(r"(buildTypes\s*\{\s*release\s*\{)", r"\1\n            signingConfig signingConfigs.release", gt, count=1)
           gt = re.sub(r"(?m)(versionCode\s+)\d+", rf"\g<1>{int(os.environ['RUN_NUM']) + 10}", gt, count=1)
           gt = re.sub(r'(?m)(versionName\s+)"[^"]*"', rf'\g<1>"{os.environ["VER"].lstrip("v")}"', gt, count=1)
           g.write_text(gt, encoding="utf-8")
