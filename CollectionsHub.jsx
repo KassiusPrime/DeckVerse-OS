@@ -198,6 +198,8 @@ export default function CollectionsHub() {
   const [publisherFilter, setPublisherFilter] = useState('all');
   const [detailQuery, setDetailQuery] = useState('');
   const [metaFilter, setMetaFilter] = useState('all');
+  const [subGroupFilter, setSubGroupFilter] = useState('all');
+  const [colorFilter, setColorFilter] = useState('all');
   const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') || 'characters');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -223,7 +225,7 @@ export default function CollectionsHub() {
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-    setMetaFilter('all');
+    setMetaFilter('all'); setSubGroupFilter('all'); setColorFilter('all');
   }, [routeCollectionKey, activeTab, detailQuery]);
 
   const countsMap = useMemo(() => {
@@ -313,14 +315,37 @@ export default function CollectionsHub() {
     return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   }, [activeList]);
 
+  const subGroups = useMemo(() => {
+    const set = new Set();
+    for (const entity of activeList) {
+      const sg = String(entity?.sub_group || entity?.subGroup || '').trim();
+      if (sg && sg !== 'Geral') set.add(sg);
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }, [activeList]);
+
+  const colorTags = useMemo(() => {
+    const set = new Set();
+    for (const entity of activeList) {
+      for (const tg of (Array.isArray(entity?.tags) ? entity.tags : [])) {
+        if (String(tg).startsWith('Cor: ')) set.add(String(tg).slice(5));
+      }
+    }
+    return [...set].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  }, [activeList]);
+
+  const COLOR_DOT = { Vermelho:'#ef4444', Azul:'#3b82f6', Amarelo:'#eab308', Preto:'#3f3f46', Rosa:'#ec4899', Verde:'#22c55e', Branco:'#e4e4e7', Dourado:'#f59e0b', Prata:'#94a3b8', Sombra:'#6366f1', Carmesim:'#b91c1c', Roxo:'#a855f7' };
+
   const visibleList = useMemo(() => {
     const needle = normalize(detailQuery);
     return activeList.filter((entity) => {
       if (metaFilter !== 'all' && entity?.metadata?.category !== metaFilter) return false;
+      if (subGroupFilter !== 'all' && (entity?.sub_group || entity?.subGroup) !== subGroupFilter) return false;
+      if (colorFilter !== 'all' && !(Array.isArray(entity?.tags) && entity.tags.includes(`Cor: ${colorFilter}`))) return false;
       if (!needle) return true;
       return [getName(entity), entity.baseName, ...(Array.isArray(entity.aliases) ? entity.aliases : []), ...(Array.isArray(entity.tags) ? entity.tags : []), getSummary(entity), entity.rarity, entity.role, entity?.metadata?.category].some((value) => normalize(value).includes(needle));
     });
-  }, [activeList, detailQuery, metaFilter]);
+  }, [activeList, detailQuery, metaFilter, subGroupFilter, colorFilter]);
 
   const chooseTab = (tab) => {
     setActiveTab(tab);
@@ -598,6 +623,35 @@ export default function CollectionsHub() {
               Carregar mais
             </button>
           </div>
+          {subGroups.length > 1 && (
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <button type="button" onClick={() => setSubGroupFilter('all')}
+                className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${subGroupFilter === 'all' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card/80 text-muted-foreground hover:text-foreground'}`}>
+                Todas as equipes
+              </button>
+              {subGroups.map((sg) => (
+                <button key={sg} type="button" onClick={() => setSubGroupFilter(sg)}
+                  className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${subGroupFilter === sg ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card/80 text-muted-foreground hover:text-foreground'}`}>
+                  {sg}
+                </button>
+              ))}
+            </div>
+          )}
+          {colorTags.length > 0 && (
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <button type="button" onClick={() => setColorFilter('all')}
+                className={`rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${colorFilter === 'all' ? 'border-primary bg-primary/20 text-foreground' : 'border-border bg-card/70 text-muted-foreground'}`}>
+                Todas as cores
+              </button>
+              {colorTags.map((col) => (
+                <button key={col} type="button" onClick={() => setColorFilter(col)}
+                  className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${colorFilter === col ? 'border-primary bg-primary/20 text-foreground' : 'border-border bg-card/70 text-muted-foreground hover:text-foreground'}`}>
+                  <span className="h-2.5 w-2.5 rounded-full border border-white/30" style={{ backgroundColor: COLOR_DOT[col] || '#8b5cf6' }} />
+                  {col}
+                </button>
+              ))}
+            </div>
+          )}
         )}
 
         {!visibleList.length && (
